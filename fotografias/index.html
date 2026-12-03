@@ -226,7 +226,16 @@ $("#ficheiro").onchange = async (ev) => {
       empresaNome: emp.nome,
       nota, foto, tiradaEm: new Date().toISOString(), estado: "espera", ...onde,
     });
-    OREX.guardarUltimoAlvo({ ownerId: emp.ownerId, obraId: obra.id });
+    //   SEM OBRA TAMBÉM SE GUARDA O ALVO, e é por isto que esta linha existe
+    //   assim: quando a obra passou a ser opcional, a linha de cima ficou
+    //   protegida (`obra ? obra.id : null`) e esta NÃO. Fotografar sem obra
+    //   rebentava aqui — DEPOIS de a fotografia já estar na fila. A pessoa via
+    //   um erro numa fotografia que tinha sido guardada, a mensagem «Guardada»
+    //   nunca aparecia, e o envio só acontecia no gatilho seguinte.
+    //
+    //   Corrigido por ordem dele de 03-12-2026, como excepção única à regra de
+    //   que os defeitos desta ordem se registam e não se corrigem.
+    OREX.guardarUltimoAlvo({ ownerId: emp.ownerId, obraId: obra ? obra.id : null });
     filaCache = await OREX.fila();
     aviso(navigator.onLine ? "Guardada. A enviar…" : "Guardada. Sobe assim que houver rede.", "ok");
     OREX.escoarFila();
