@@ -32,6 +32,21 @@
   .abas button.on{background:#fff;color:var(--ink);border-color:var(--line);}
   .conta{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:9px;
          background:var(--ink);color:var(--paper);font-size:11px;line-height:17px;text-align:center;}
+  /* O segundo botão da barra. Tem o tamanho do primeiro — em obra, com luvas,
+     um botão pequeno é um botão que não se acerta —, mas não é o disparo: a
+     fotografia continua a ser o gesto de todos os dias. */
+  .documento{margin-top:8px;background:var(--paper-2);color:var(--ink);border:1px solid var(--line);}
+  /* A marca é UM GESTO, e é o gesto que envia. Dois botões grandes, lado a
+     lado, com cores que não se confundem: quem está a receber material sabe
+     se está certo antes de fotografar. */
+  .marcas{display:flex;gap:8px;margin-top:4px;}
+  .marcas button{flex:1;padding:15px 8px;font-size:15.5px;font-weight:700;}
+  .marcas .bom{background:var(--ok,#2E6B3E);color:#fff;border:none;}
+  .marcas .mau{background:var(--erro);color:#fff;border:none;}
+  .cartaz{display:inline-block;padding:1px 7px;border-radius:9px;font-size:10.5px;
+          font-weight:700;margin-left:6px;vertical-align:middle;}
+  .cartaz.bom{background:var(--ok,#2E6B3E);color:#fff;}
+  .cartaz.mau{background:var(--erro);color:#fff;}
 </style>
 
 <header>
@@ -50,6 +65,16 @@
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 let vista = "camara", filaCache = [], recado = null;
+// Qual dos dois botões abriu a câmara. O `<input type=file>` é um só — e sem
+// isto a fotografia de um documento seguia como fotografia normal.
+let _paraOnde = "fotografia";
+// O documento fotografado e ainda não marcado. Não está na fila: ainda não foi
+// enviado, porque falta o gesto que o marca.
+let _porMarcar = null, _urlPorMarcar = null;
+function largarPorMarcar() {
+  if (_urlPorMarcar) { URL.revokeObjectURL(_urlPorMarcar); _urlPorMarcar = null; }
+  _porMarcar = null;
+}
 function aviso(txt, tipo = "nota") { recado = txt ? { txt, tipo } : null; pintar(); }
 const barraRecado = () => recado ? `<div class="aviso ${recado.tipo}">${esc(recado.txt)}</div>` : "";
 
@@ -73,6 +98,7 @@ function pintar() {
   // delas para trabalhar; precisa de saber que é ELE que está ligado.
   $("#quem").textContent = c ? (c.nome || c.utilizador || "") : "";
   if (!c) { $("#barra").hidden = true; return semCredencial(); }
+  if (vista === "marcar") return pintarMarcar();
   return vista === "fila" ? pintarFila() : pintarCamara();
 }
 
@@ -137,8 +163,22 @@ function pintarCamara() {
 
   $("#barra").hidden = false;
   // Sem obras activas fotografa-se na mesma — vai para a empresa.
-  $("#barra").innerHTML = `<button class="disparo" id="btFoto">📷 Fotografar</button>`;
-  $("#btFoto").onclick = () => $("#ficheiro").click();
+  //
+  // DOIS BOTÕES, e o primeiro não muda uma linha (D1). O segundo é outro
+  // gesto: fotografar uma guia ou uma factura que CHEGOU à obra, para ela
+  // entrar na caixa do financeiro em vez de ir para o dossier.
+  $("#barra").innerHTML = `
+    <button class="disparo" id="btFoto">📷 Fotografar</button>
+    <button class="disparo documento" id="btDoc">🧾 Documento financeiro</button>`;
+  $("#btFoto").onclick = () => { _paraOnde = "fotografia"; $("#ficheiro").click(); };
+  // A OBRA É OBRIGATÓRIA, e diz-se ANTES de abrir a câmara (D2). Deixar
+  // fotografar e recusar depois é fazer a pessoa tirar uma fotografia para
+  // nada, em pé, à chuva, com o camião à espera.
+  $("#btDoc").onclick = () => {
+    if (!$("#obra").value) return aviso(
+      "Num documento financeiro a obra é obrigatória: escolhe de que obra veio o papel.", "erro");
+    _paraOnde = "documento"; $("#ficheiro").click();
+  };
   document.querySelectorAll(".abas button[data-v]").forEach(b =>
     b.onclick = () => { vista = b.dataset.v; recado = null; pintar(); });
   const se = $("#emp");
@@ -159,6 +199,23 @@ $("#ficheiro").onchange = async (ev) => {
   if (!emp) return aviso("Escolhe primeiro a empresa.", "erro");
   const nota = ($("#nota") || {}).value || "";
 
+  // ── O DOCUMENTO FINANCEIRO NÃO VAI DIRECTO À FILA ───────────────────────
+  //
+  //   Falta o gesto que o marca, e é esse gesto que o envia (D2). Aqui só se
+  //   prepara a imagem e se guarda em mão: nada foi enviado, e deitar fora
+  //   ainda não perde nada.
+  if (_paraOnde === "documento") {
+    if (!obra) return aviso("Num documento financeiro a obra é obrigatória.", "erro");
+    aviso("A preparar o documento…", "nota");
+    try {
+      const [foto, onde] = await Promise.all([OREX.encolher(f), OREX.ondeEstou()]);
+      largarPorMarcar();
+      _porMarcar = { foto, onde, emp, obra, nota };
+      recado = null; vista = "marcar"; pintar();
+    } catch (e) { aviso(e.message, "erro"); }
+    return;
+  }
+
   aviso("A preparar a fotografia…", "nota");
   try {
     const [foto, onde] = await Promise.all([OREX.encolher(f), OREX.ondeEstou()]);
@@ -175,6 +232,76 @@ $("#ficheiro").onchange = async (ev) => {
     OREX.escoarFila();
   } catch (e) { aviso(e.message, "erro"); }
 };
+
+/* ── Marcar o documento ───────────────────────────────────────────────────── */
+//
+//   D2: «quem envia marca, NUM GESTO SÓ, "Verificado" (quantidades e
+//   conformidade) ou "Com erro". Com erro, a nota é obrigatória, no ecrã e na
+//   base.»
+//
+//   Por isso não há aqui um botão «enviar»: o botão da marca É o envio. Quem
+//   chega a este ecrã já fotografou; o que falta é dizer o que viu, e dizer
+//   isso é mandar.
+function pintarMarcar() {
+  const m = _porMarcar;
+  if (!m) { vista = "camara"; return pintar(); }
+  if (!_urlPorMarcar) _urlPorMarcar = URL.createObjectURL(m.foto);
+
+  $("#ecra").innerHTML = `
+    ${barraRecado()}
+    <div class="cartao">
+      <h2 style="font-size:19px;margin-bottom:10px;">Documento financeiro</h2>
+      <img src="${_urlPorMarcar}" alt=""
+           style="width:100%;border-radius:8px;display:block;margin-bottom:10px;" />
+      <p style="font-size:13.5px;color:var(--ink-2);margin:0 0 2px;">
+        <b>${esc(m.obra.num ? m.obra.num + " · " : "")}${esc(m.obra.nome)}</b></p>
+      <p style="font-size:12px;color:var(--steel);margin:0 0 12px;">${esc(m.emp.nome)}</p>
+
+      <div class="campo">
+        <label for="notaDoc">Nota <span style="font-weight:400;color:var(--steel);">(obrigatória com erro)</span></label>
+        <textarea id="notaDoc" placeholder="ex.: faltam duas paletes de blocos">${esc(m.nota || "")}</textarea>
+      </div>
+
+      <label style="display:block;font-size:12.5px;color:var(--steel);margin-bottom:4px;">
+        Conferiste as quantidades e a conformidade?</label>
+      <div class="marcas">
+        <button class="bom" id="btVerif">✓ Verificado</button>
+        <button class="mau" id="btErro">✗ Com erro</button>
+      </div>
+    </div>
+    <div class="cartao">
+      <button class="secundario" id="btDeita" style="width:100%;">Deitar fora, não enviar</button>
+    </div>`;
+
+  $("#barra").hidden = true;
+
+  //   o que está escrito fica guardado em mão: um aviso repinta o ecrã, e
+  //   perder a nota de quem a acabou de escrever era o pior que podia fazer
+  $("#notaDoc").oninput = (ev) => { m.nota = ev.target.value; };
+
+  const enviar = async (marca) => {
+    m.nota = $("#notaDoc").value;
+    try {
+      await OREX.documentoFinanceiro({
+        ownerId: m.emp.ownerId, obraId: m.obra.id,
+        obraNome: `${m.obra.num ? m.obra.num + " · " : ""}${m.obra.nome}`,
+        empresaNome: m.emp.nome, marca, nota: m.nota,
+        foto: m.foto, onde: m.onde });
+      largarPorMarcar();
+      filaCache = await OREX.fila();
+      vista = "camara"; _paraOnde = "fotografia";
+      aviso(navigator.onLine ? "Documento guardado. A enviar…"
+                             : "Documento guardado. Sobe assim que houver rede.", "ok");
+    } catch (e) { aviso(e.message, "erro"); }
+  };
+  $("#btVerif").onclick = () => enviar("verificado");
+  $("#btErro").onclick  = () => enviar("com_erro");
+  $("#btDeita").onclick = () => {
+    if (!confirm("Deitar fora este documento sem o enviar?")) return;
+    largarPorMarcar();
+    vista = "camara"; _paraOnde = "fotografia"; recado = null; pintar();
+  };
+}
 
 /* ── Ditar ────────────────────────────────────────────────────────────────── */
 const Reconhecimento = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -235,7 +362,9 @@ function pintarFila() {
                     display:flex;align-items:center;justify-content:center;font-size:22px;">📍</div>`
             : `<img src="${miniatura(it)}" alt="" />`}
           <div class="txt">
-            <b>${esc(it.obraNome)}</b>
+            <b>${esc(it.obraNome)}</b>${it.marca ? `<span class="cartaz ${
+              it.marca === "com_erro" ? "mau" : "bom"}">${
+              it.marca === "com_erro" ? "com erro" : "verificado"}</span>` : ""}
             <small>${esc(it.empresaNome)} · ${new Date(it.tiradaEm).toLocaleString("pt-PT",
               { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</small>
             ${it.erro ? `<small style="color:var(--erro);display:block;">${esc(it.erro)}</small>` : ""}

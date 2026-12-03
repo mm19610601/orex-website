@@ -292,9 +292,22 @@ async function enviarUm(it) {
       // SEM OBRA, O DESTINO É A EMPRESA. Uma localização traz sempre obra — marcar
       // onde estou só quer dizer alguma coisa em relação a um estaleiro. Uma
       // fotografia pode não trazer, e aí é do dossier da empresa.
-      Destino: posicao ? "rtls" : (it.obraId ? "obra" : "empresa"),
+      //
+      // O DOCUMENTO FINANCEIRO É O TERCEIRO CASO, e diz o seu próprio destino.
+      // Quem o põe na fila já decidiu que aquilo é um documento, e já escolheu
+      // a obra — que ali é obrigatória. Deduzir «obra» da existência de uma
+      // obra, como nos outros dois, mandava-o para o dossier da obra e nunca
+      // para a caixa do financeiro.
+      Destino: posicao ? "rtls"
+             : it.destino === "documento" ? "documento"
+             : (it.obraId ? "obra" : "empresa"),
       RefID: it.obraId ?? null, TiradaEm: it.tiradaEm,
       Lat: it.lat ?? null, Lng: it.lng ?? null, PrecisaoM: it.precisao ?? null,
+      // A MARCA É DE QUEM ESTÁ EM OBRA, e só existe no documento financeiro.
+      // «verificado» ou «com_erro», e nada mais: a base fecha-a num CHECK
+      // (migração 409), e com «com_erro» exige a nota — por isso uma captura
+      // marcada com erro e sem nota é recusada aqui e não lá à frente.
+      Marca: it.marca || null,
       Nota: it.nota || null, Ficheiro: caminho,
     }),
   });
@@ -444,6 +457,31 @@ return {
   async darPorFeito(assunto, nota) {
     const it = { idLocal: uuid(), tipo: "feito", assunto, texto: nota || null,
                  tiradaEm: new Date().toISOString(), estado: "por enviar" };
+    await filaGrav(it); avisar("fila");
+    escoarFila().catch(() => {});
+    return it;
+  },
+  // ── UM DOCUMENTO FINANCEIRO, FOTOGRAFADO EM OBRA ────────────────────────
+  //
+  //   A obra é OBRIGATÓRIA e a marca é obrigatória: é de onde o papel veio e o
+  //   que quem o recebeu diz dele. Com «com_erro» a nota também é obrigatória,
+  //   e recusa-se AQUI — antes de a captura entrar na fila. Deixá-la entrar
+  //   para a base a recusar daí a uma hora era perder a fotografia e não dizer
+  //   a ninguém, porque em obra ninguém está a olhar para a fila.
+  //
+  //   Não guarda último alvo nem mexe no da fotografia: quem fotografa uma
+  //   factura numa obra não está a dizer que vai passar a fotografar ali.
+  async documentoFinanceiro({ ownerId, obraId, obraNome, empresaNome, marca, nota, foto, onde }) {
+    if (!ownerId) throw new Error("Escolhe primeiro a empresa.");
+    if (!obraId) throw new Error("Num documento financeiro a obra é obrigatória.");
+    if (marca !== "verificado" && marca !== "com_erro")
+      throw new Error("Marca o documento como verificado ou com erro.");
+    if (marca === "com_erro" && !String(nota || "").trim())
+      throw new Error("Com erro, a nota é obrigatória: diz o que está errado.");
+    const it = { idLocal: uuid(), destino: "documento", ownerId, obraId,
+                 obraNome, empresaNome, marca, nota: String(nota || "").trim() || null,
+                 foto, tiradaEm: new Date().toISOString(), estado: "espera",
+                 ...(onde || {}) };
     await filaGrav(it); avisar("fila");
     escoarFila().catch(() => {});
     return it;
