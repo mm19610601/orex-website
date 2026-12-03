@@ -46,7 +46,12 @@ const PORTAS = [
 
 function pintar() {
   const c = OREX.cred();
-  $("#quem").innerHTML = c ? `${esc(c.utilizador || "")}<br>${esc(c.nome || "")}` : "";
+  // O NOME DA PESSOA CHEGA. O `utilizador` é como a máquina lhe chama, e
+  // estava por cima do nome, nas quatro páginas: «jsilva» e logo abaixo
+  // «Joaquim Silva». Duas linhas do cabeçalho de um telemóvel gastas a dizer
+  // a mesma coisa duas vezes — e quem está em obra não precisa de nenhuma
+  // delas para trabalhar; precisa de saber que é ELE que está ligado.
+  $("#quem").textContent = c ? (c.nome || c.utilizador || "") : "";
   return c ? pintarIndice(c) : pintarEmparelhar();
 }
 
@@ -75,11 +80,19 @@ function pintarIndice(c) {
       instala só as que usares. Esta página é só para ligar o telemóvel.
     </p>
 
+    <!-- O QUE APAGA NÃO FICA ENCOSTADO AO QUE SE USA TODOS OS DIAS.
+         «Actualizar obras» e «Desligar» estavam lado a lado, do mesmo tamanho, num
+         ecrã que se usa com luvas. Um deles perde a lista de obras E a fila de
+         envios por fazer. Separam-se: o de rotina fica inteiro e à mão, o outro
+         fica pequeno, longe, e continua a pedir confirmação. -->
     <div class="cartao" style="margin-top:14px;">
-      <div class="linha">
-        <button class="secundario" id="btActualiza">Actualizar obras</button>
-        <button class="perigo" id="btDesliga">Desligar</button>
-      </div>
+      <button class="secundario" id="btActualiza" style="width:100%;">Actualizar obras</button>
+    </div>
+    <div style="text-align:center;margin-top:18px;">
+      <button class="perigo" id="btDesliga"
+              style="width:auto;padding:8px 18px;font-size:13px;opacity:.75;">
+        Desligar este telemóvel
+      </button>
     </div>
     <div class="rodape">orexerp.pt</div>`;
 
@@ -114,9 +127,18 @@ function pintarEmparelhar() {
     <div class="cartao">
       <div class="eyebrow">Primeiro passo</div>
       <h2 style="font-size:21px;margin-bottom:8px;">Ligar este telemóvel</h2>
+      <!-- QUEM ESTÁ A LER ISTO NÃO TEM «ADMIN».
+           A instrução mandava ir a «Admin → Aparelhos móveis» — e quem abre esta
+           página é quem está em obra, com o telefone na mão e sem acesso nenhum a
+           Administração. Estava a explicar a uma pessoa o que a OUTRA tem de
+           fazer, e a deixar a primeira sem saber a quem pedir. -->
       <p style="font-size:14px;color:var(--ink-2);margin:0;">
-        Aponta a <b>câmara normal</b> deste telefone ao código que aparece no computador,
-        em <b>Admin → Aparelhos móveis</b>. Abre já ligado.
+        <b>Pede o código</b> a quem trata do OREX na tua empresa — o encarregado ou
+        o escritório. Depois aponta-lhe a <b>câmara normal</b> deste telefone:
+        abre já ligado, sem escrever nada.
+      </p>
+      <p style="font-size:12.5px;color:var(--steel);margin:8px 0 0;">
+        Quem o gera abre-o em <b>Administração → Aparelhos móveis</b>.
       </p>
       <p style="font-size:12px;color:var(--steel);margin:8px 0 0;">
         O código serve uma vez e caduca em 1 hora.

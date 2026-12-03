@@ -66,7 +66,12 @@ function esquecerMiniatura(id) { const u = _mini.get(id); if (u) { URL.revokeObj
 function pintar() {
   pararDitado();
   const c = OREX.cred();
-  $("#quem").innerHTML = c ? `${esc(c.utilizador || "")}<br>${esc(c.nome || "")}` : "";
+  // O NOME DA PESSOA CHEGA. O `utilizador` é como a máquina lhe chama, e
+  // estava por cima do nome, nas quatro páginas: «jsilva» e logo abaixo
+  // «Joaquim Silva». Duas linhas do cabeçalho de um telemóvel gastas a dizer
+  // a mesma coisa duas vezes — e quem está em obra não precisa de nenhuma
+  // delas para trabalhar; precisa de saber que é ELE que está ligado.
+  $("#quem").textContent = c ? (c.nome || c.utilizador || "") : "";
   if (!c) { $("#barra").hidden = true; return semCredencial(); }
   return vista === "fila" ? pintarFila() : pintarCamara();
 }
@@ -104,12 +109,19 @@ function pintarCamara() {
           `<option value="${e.ownerId}" ${emp && e.ownerId === emp.ownerId ? "selected" : ""}>${esc(e.nome)}</option>`
         ).join("")}</select>
       </div>` : ""}
+      <!-- A OBRA É OPCIONAL NUMA FOTOGRAFIA, E É OBRIGATÓRIA NUMA LOCALIZAÇÃO.
+           Marcar onde estou só quer dizer alguma coisa em relação a um estaleiro.
+           Fotografar não: fotografa-se o material que chegou ao armazém, um
+           documento em papel, a matrícula de um camião. Exigir obra aqui era
+           impedir a captura — ou obrigar a menti-la, escolhendo uma qualquer.
+           Sem obra, a fotografia vai para o dossier da EMPRESA. -->
       <div class="campo">
-        <label for="obra">Obra</label>
+        <label for="obra">Obra <span style="font-weight:400;color:var(--steel);">(opcional)</span></label>
         <select id="obra">
-          ${obras.length ? obras.map(o =>
+          <option value="" ${!u.obraId ? "selected" : ""}>— sem obra, fica na empresa —</option>
+          ${obras.map(o =>
             `<option value="${o.id}" ${o.id === u.obraId ? "selected" : ""}>${o.num ? o.num + " · " : ""}${esc(o.nome)}</option>`
-          ).join("") : `<option value="">— sem obras activas —</option>`}
+          ).join("")}
         </select>
       </div>
       <div class="campo" style="margin-bottom:0;">
@@ -124,13 +136,15 @@ function pintarCamara() {
     </p>`;
 
   $("#barra").hidden = false;
-  $("#barra").innerHTML = `<button class="disparo" id="btFoto" ${obras.length ? "" : "disabled"}>📷 Fotografar</button>`;
+  // Sem obras activas fotografa-se na mesma — vai para a empresa.
+  $("#barra").innerHTML = `<button class="disparo" id="btFoto">📷 Fotografar</button>`;
   $("#btFoto").onclick = () => $("#ficheiro").click();
   document.querySelectorAll(".abas button[data-v]").forEach(b =>
     b.onclick = () => { vista = b.dataset.v; recado = null; pintar(); });
   const se = $("#emp");
   if (se) se.onchange = () => { OREX.guardarUltimoAlvo({ ownerId: +se.value }); pintar(); };
-  $("#obra").onchange = () => OREX.guardarUltimoAlvo({ ownerId: emp?.ownerId, obraId: +$("#obra").value });
+  $("#obra").onchange = () => OREX.guardarUltimoAlvo({ ownerId: emp?.ownerId,
+                              obraId: $("#obra").value ? +$("#obra").value : null });
   ligarDitado();
 }
 
@@ -142,15 +156,17 @@ $("#ficheiro").onchange = async (ev) => {
   const empresas = OREX.empresas();
   const emp = empresas.find(e => e.ownerId === +(($("#emp") || {}).value || OREX.ultimoAlvo().ownerId)) || empresas[0];
   const obra = emp?.obras.find(o => o.id === +($("#obra") || {}).value);
-  if (!emp || !obra) return aviso("Escolhe primeiro a obra.", "erro");
+  if (!emp) return aviso("Escolhe primeiro a empresa.", "erro");
   const nota = ($("#nota") || {}).value || "";
 
   aviso("A preparar a fotografia…", "nota");
   try {
     const [foto, onde] = await Promise.all([OREX.encolher(f), OREX.ondeEstou()]);
     await OREX.filaGrav({
-      idLocal: OREX.uuid(), ownerId: emp.ownerId, obraId: obra.id,
-      obraNome: `${obra.num ? obra.num + " · " : ""}${obra.nome}`, empresaNome: emp.nome,
+      idLocal: OREX.uuid(), ownerId: emp.ownerId, obraId: obra ? obra.id : null,
+      // Sem obra, a fila mostra para onde vai — e não um espaço em branco.
+      obraNome: obra ? `${obra.num ? obra.num + " · " : ""}${obra.nome}` : "Dossier da empresa",
+      empresaNome: emp.nome,
       nota, foto, tiradaEm: new Date().toISOString(), estado: "espera", ...onde,
     });
     OREX.guardarUltimoAlvo({ ownerId: emp.ownerId, obraId: obra.id });

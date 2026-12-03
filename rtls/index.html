@@ -58,7 +58,12 @@ const barraRecado = () => recado ? `<div class="aviso ${recado.tipo}">${esc(reca
 
 function pintar() {
   const c = OREX.cred();
-  $("#quem").innerHTML = c ? `${esc(c.utilizador || "")}<br>${esc(c.nome || "")}` : "";
+  // O NOME DA PESSOA CHEGA. O `utilizador` é como a máquina lhe chama, e
+  // estava por cima do nome, nas quatro páginas: «jsilva» e logo abaixo
+  // «Joaquim Silva». Duas linhas do cabeçalho de um telemóvel gastas a dizer
+  // a mesma coisa duas vezes — e quem está em obra não precisa de nenhuma
+  // delas para trabalhar; precisa de saber que é ELE que está ligado.
+  $("#quem").textContent = c ? (c.nome || c.utilizador || "") : "";
   if (!c) { $("#barra").hidden = true; return semCredencial(); }
   return principal();
 }

@@ -289,7 +289,11 @@ async function enviarUm(it) {
                Prefer: "return=minimal" },
     body: JSON.stringify({
       IdLocal: it.idLocal, AparelhoID: c.aparelhoId, OwnerID: it.ownerId,
-      Destino: posicao ? "rtls" : "obra", RefID: it.obraId, TiradaEm: it.tiradaEm,
+      // SEM OBRA, O DESTINO É A EMPRESA. Uma localização traz sempre obra — marcar
+      // onde estou só quer dizer alguma coisa em relação a um estaleiro. Uma
+      // fotografia pode não trazer, e aí é do dossier da empresa.
+      Destino: posicao ? "rtls" : (it.obraId ? "obra" : "empresa"),
+      RefID: it.obraId ?? null, TiradaEm: it.tiradaEm,
       Lat: it.lat ?? null, Lng: it.lng ?? null, PrecisaoM: it.precisao ?? null,
       Nota: it.nota || null, Ficheiro: caminho,
     }),
