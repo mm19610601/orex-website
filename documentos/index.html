@@ -1,0 +1,361 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>OREX Documentos</title>
+<meta name="description" content="Fotografar uma guia ou uma factura que chegou à obra, e dizer o que se viu." />
+<meta name="theme-color" content="#0F0F0D" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="Documentos" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="../app/apple-touch-icon.png" />
+<link rel="icon" href="../app/icone-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" />
+<link rel="stylesheet" href="../app/comum.css" />
+
+<!--
+  /documentos — uma coisa só: o papel que CHEGOU à obra entrar na caixa do
+  financeiro, com a obra de onde veio e com o que quem o recebeu diz dele.
+
+    «A app muda de forma. O "Documento financeiro" sai de dentro da página das
+     fotografias e passa a ser uma página própria, ao nível de Fotografia,
+     Localização e Agenda, com o que a D2 pede: empresa, obra obrigatória,
+     fotografar, "Verificado" ou "Com erro", e nota obrigatória no erro.»
+                                                   — ele, ponto 18, 04-12-2026
+
+  PORQUE É UMA PÁGINA E NÃO UM BOTÃO: enquanto era um segundo botão na barra
+  das fotografias, a página tinha duas regras de obra ao mesmo tempo — a obra é
+  OPCIONAL numa fotografia e OBRIGATÓRIA num documento — e um só `<select>` a
+  servir as duas. Quem fotografava uma parede escolhia a obra para nada; quem
+  fotografava uma guia era recusado por um campo que lhe dizia «(opcional)».
+
+  O que é comum às páginas vive em /app/orex.js. Esta página não tem uma só
+  linha de fila, de envio ou de credencial: usa a de lá. O que é só dela está
+  escrito ao lado de cada parte.
+-->
+
+<style>
+  .abas{display:flex;gap:6px;margin-bottom:14px;}
+  .abas button{flex:1;background:transparent;color:var(--steel);border:1px solid transparent;
+               padding:8px;font-size:13.5px;font-weight:700;border-radius:8px;}
+  .abas button.on{background:#fff;color:var(--ink);border-color:var(--line);}
+  .conta{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:9px;
+         background:var(--ink);color:var(--paper);font-size:11px;line-height:17px;text-align:center;}
+  /* A marca é UM GESTO, e é o gesto que envia. Dois botões grandes, lado a
+     lado, com cores que não se confundem: quem está a receber material sabe
+     se está certo antes de fotografar. */
+  .marcas{display:flex;gap:8px;margin-top:4px;}
+  .marcas button{flex:1;padding:15px 8px;font-size:15.5px;font-weight:700;}
+  .marcas .bom{background:var(--ok,#2E6B3E);color:#fff;border:none;}
+  .marcas .mau{background:var(--erro);color:#fff;border:none;}
+  .cartaz{display:inline-block;padding:1px 7px;border-radius:9px;font-size:10.5px;
+          font-weight:700;margin-left:6px;vertical-align:middle;}
+  .cartaz.bom{background:var(--ok,#2E6B3E);color:#fff;}
+  .cartaz.mau{background:var(--erro);color:#fff;}
+</style>
+
+<header>
+  <div class="marca">OREX</div>
+  <div style="font-size:13px;color:#9A9A90;">documentos</div>
+  <div class="quem" id="quem"></div>
+</header>
+
+<main id="ecra"></main>
+<div class="barra" id="barra" hidden></div>
+<input type="file" id="ficheiro" accept="image/*" capture="environment" style="display:none" />
+
+<script src="../app/orex.js?v=2"></script>
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+let vista = "camara", filaCache = [], recado = null;
+
+//   O documento fotografado e ainda não marcado. NÃO ESTÁ NA FILA: ainda não
+//   foi enviado, porque falta o gesto que o marca. Deitar fora aqui não perde
+//   nada, e é por isso que o botão de deitar fora existe.
+let _porMarcar = null, _urlPorMarcar = null;
+function largarPorMarcar() {
+  if (_urlPorMarcar) { URL.revokeObjectURL(_urlPorMarcar); _urlPorMarcar = null; }
+  _porMarcar = null;
+}
+function aviso(txt, tipo = "nota") { recado = txt ? { txt, tipo } : null; pintar(); }
+const barraRecado = () => recado ? `<div class="aviso ${recado.tipo}">${esc(recado.txt)}</div>` : "";
+
+//   As miniaturas são URLs para blobs em memória. Criar um por repintura e
+//   nunca o libertar é o caminho para a app ser morta pelo sistema ao fim de
+//   meia hora. Igual ao das fotografias, e pela mesma razão.
+const _mini = new Map();
+function miniatura(it) {
+  if (!it.foto) return "";
+  if (!_mini.has(it.idLocal)) _mini.set(it.idLocal, URL.createObjectURL(it.foto));
+  return _mini.get(it.idLocal);
+}
+function esquecerMiniatura(id) { const u = _mini.get(id); if (u) { URL.revokeObjectURL(u); _mini.delete(id); } }
+
+//   A FILA É UMA SÓ, e é a de /app/orex.js — a mesma que as fotografias usam.
+//   Esta página mostra nela SÓ os documentos: quem está a conferir material
+//   não quer a fotografia da parede do P1 pelo meio. O que é de cada página
+//   lê-se do `destino`, que a própria `documentoFinanceiro` escreve.
+const soDocumentos = (lista) => lista.filter(it => it.destino === "documento");
+
+function pintar() {
+  const c = OREX.cred();
+  $("#quem").textContent = c ? (c.nome || c.utilizador || "") : "";
+  if (!c) { $("#barra").hidden = true; return semCredencial(); }
+  if (vista === "marcar") return pintarMarcar();
+  return vista === "fila" ? pintarFila() : pintarCamara();
+}
+
+function semCredencial() {
+  $("#ecra").innerHTML = `
+    ${barraRecado()}
+    <div class="cartao">
+      <h2 style="font-size:20px;margin-bottom:8px;">Este telemóvel ainda não está ligado</h2>
+      <p style="font-size:14px;color:var(--ink-2);">Liga-o uma vez e serve para todas as páginas.</p>
+      <a href="../app/" style="text-decoration:none;"><button style="margin-top:10px;">Ligar o telemóvel</button></a>
+    </div>`;
+}
+
+/* ── Fotografar o papel ───────────────────────────────────────────────────── */
+function pintarCamara() {
+  const empresas = OREX.empresas();
+  const u = OREX.ultimoAlvo();
+  const emp = empresas.find(e => e.ownerId === u.ownerId) || empresas[0] || null;
+  const obras = emp ? emp.obras : [];
+
+  $("#ecra").innerHTML = `
+    <div class="abas">
+      <button class="on">Documento</button>
+      <button data-v="fila">Por enviar${filaCache.length ? `<span class="conta">${filaCache.length}</span>` : ""}</button>
+    </div>
+    ${barraRecado()}
+    ${!empresas.length ? `<div class="aviso nota">Ainda não tenho a lista de obras.
+        Liga-te à rede e volta a abrir.</div>` : ""}
+    ${empresas.length && !obras.length ? `<div class="aviso erro">Esta empresa não tem obras activas.
+        Um documento financeiro tem de vir de uma obra — escolhe outra empresa.</div>` : ""}
+    <div class="cartao">
+      ${empresas.length > 1 ? `
+      <div class="campo">
+        <label for="emp">Empresa</label>
+        <select id="emp">${empresas.map(e =>
+          `<option value="${e.ownerId}" ${emp && e.ownerId === emp.ownerId ? "selected" : ""}>${esc(e.nome)}</option>`
+        ).join("")}</select>
+      </div>` : ""}
+      <!-- A OBRA É OBRIGATÓRIA, E AQUI NÃO DIZ «(opcional)».
+           É a diferença toda entre esta página e a das fotografias: um papel
+           que chegou veio de algum sítio, e esse sítio é a obra que o vai
+           pagar. Sem ele a captura não tem para onde ir, e a base recusa-a
+           (a restrição Mov_Captura_documento_tem_obra_e_marca).
+           Não há opção «sem obra»: uma lista que oferece o que vai ser
+           recusado é uma lista que engana. -->
+      <div class="campo" style="margin-bottom:0;">
+        <label for="obra">Obra de onde veio o papel</label>
+        <select id="obra">
+          ${!u.obraDoc || !obras.some(o => o.id === u.obraDoc)
+            ? `<option value="" selected>— escolhe a obra —</option>` : ""}
+          ${obras.map(o =>
+            `<option value="${o.id}" ${o.id === u.obraDoc ? "selected" : ""}>${o.num ? o.num + " · " : ""}${esc(o.nome)}</option>`
+          ).join("")}
+        </select>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--steel);text-align:center;">
+      Fotografa a guia ou a factura. Dizes o que viste no ecrã seguinte, e é isso que a envia.
+    </p>`;
+
+  $("#barra").hidden = false;
+  $("#barra").innerHTML = `<button class="disparo" id="btDoc">🧾 Fotografar o documento</button>`;
+
+  //   A OBRA DIZ-SE ANTES DE ABRIR A CÂMARA (D2). Deixar fotografar e recusar
+  //   depois é fazer a pessoa tirar uma fotografia para nada, em pé, à chuva,
+  //   com o camião à espera.
+  $("#btDoc").onclick = () => {
+    if (!$("#obra") || !$("#obra").value) return aviso(
+      "Escolhe de que obra veio o papel: num documento financeiro a obra é obrigatória.", "erro");
+    $("#ficheiro").click();
+  };
+
+  document.querySelectorAll(".abas button[data-v]").forEach(b =>
+    b.onclick = () => { vista = b.dataset.v; recado = null; pintar(); });
+  const se = $("#emp");
+  if (se) se.onchange = () => { OREX.guardarUltimoAlvo({ ownerId: +se.value }); pintar(); };
+  //   GUARDA A OBRA NUM CAMPO PRÓPRIO, `obraDoc`, e não no `obraId` das
+  //   fotografias: quem fotografa uma factura de uma obra não está a dizer que
+  //   vai passar a fotografar ali. Era isso que o /app/orex.js já dizia por
+  //   escrito, e com um campo só as duas páginas mexiam uma na outra.
+  $("#obra").onchange = () => OREX.guardarUltimoAlvo({
+    ownerId: emp?.ownerId, obraId: u.obraId ?? null,
+    obraDoc: $("#obra").value ? +$("#obra").value : null });
+}
+
+$("#ficheiro").onchange = async (ev) => {
+  const f = ev.target.files?.[0];
+  ev.target.value = "";
+  if (!f) return;
+  const empresas = OREX.empresas();
+  const emp = empresas.find(e => e.ownerId === +(($("#emp") || {}).value || OREX.ultimoAlvo().ownerId)) || empresas[0];
+  if (!emp) return aviso("Escolhe primeiro a empresa.", "erro");
+  const obra = emp.obras.find(o => o.id === +($("#obra") || {}).value);
+  if (!obra) return aviso("Num documento financeiro a obra é obrigatória.", "erro");
+
+  aviso("A preparar o documento…", "nota");
+  try {
+    const [foto, onde] = await Promise.all([OREX.encolher(f), OREX.ondeEstou()]);
+    largarPorMarcar();
+    _porMarcar = { foto, onde, emp, obra, nota: "" };
+    recado = null; vista = "marcar"; pintar();
+  } catch (e) { aviso(e.message, "erro"); }
+};
+
+/* ── Marcar, que é o mesmo que enviar ─────────────────────────────────────── */
+//
+//   D2: «quem envia marca, NUM GESTO SÓ, "Verificado" (quantidades e
+//   conformidade) ou "Com erro". Com erro, a nota é obrigatória, no ecrã e na
+//   base.»
+//
+//   Por isso não há aqui um botão «enviar»: o botão da marca É o envio. Quem
+//   chega a este ecrã já fotografou; o que falta é dizer o que viu, e dizer
+//   isso é mandar.
+function pintarMarcar() {
+  const m = _porMarcar;
+  if (!m) { vista = "camara"; return pintar(); }
+  if (!_urlPorMarcar) _urlPorMarcar = URL.createObjectURL(m.foto);
+
+  $("#ecra").innerHTML = `
+    ${barraRecado()}
+    <div class="cartao">
+      <h2 style="font-size:19px;margin-bottom:10px;">O que viste neste documento?</h2>
+      <img src="${_urlPorMarcar}" alt=""
+           style="width:100%;border-radius:8px;display:block;margin-bottom:10px;" />
+      <p style="font-size:13.5px;color:var(--ink-2);margin:0 0 2px;">
+        <b>${esc(m.obra.num ? m.obra.num + " · " : "")}${esc(m.obra.nome)}</b></p>
+      <p style="font-size:12px;color:var(--steel);margin:0 0 12px;">${esc(m.emp.nome)}</p>
+
+      <div class="campo">
+        <label for="notaDoc">Nota <span style="font-weight:400;color:var(--steel);">(obrigatória com erro)</span></label>
+        <textarea id="notaDoc" placeholder="ex.: faltam duas paletes de blocos">${esc(m.nota || "")}</textarea>
+      </div>
+
+      <label style="display:block;font-size:12.5px;color:var(--steel);margin-bottom:4px;">
+        Conferiste as quantidades e a conformidade?</label>
+      <div class="marcas">
+        <button class="bom" id="btVerif">✓ Verificado</button>
+        <button class="mau" id="btErro">✗ Com erro</button>
+      </div>
+    </div>
+    <div class="cartao">
+      <button class="secundario" id="btDeita" style="width:100%;">Deitar fora, não enviar</button>
+    </div>`;
+
+  $("#barra").hidden = true;
+
+  //   o que está escrito fica guardado em mão: um aviso repinta o ecrã, e
+  //   perder a nota de quem a acabou de escrever era o pior que podia fazer
+  $("#notaDoc").oninput = (ev) => { m.nota = ev.target.value; };
+
+  const enviar = async (marca) => {
+    m.nota = $("#notaDoc").value;
+    try {
+      //   as regras todas estão no /app/orex.js, UMA VEZ: a obra, a marca, e a
+      //   nota obrigatória no erro. Esta página não as repete — repeti-las era
+      //   deixar duas verdades a divergir.
+      await OREX.documentoFinanceiro({
+        ownerId: m.emp.ownerId, obraId: m.obra.id,
+        obraNome: `${m.obra.num ? m.obra.num + " · " : ""}${m.obra.nome}`,
+        empresaNome: m.emp.nome, marca, nota: m.nota,
+        foto: m.foto, onde: m.onde });
+      largarPorMarcar();
+      filaCache = soDocumentos(await OREX.fila());
+      vista = "camara";
+      aviso(navigator.onLine ? "Documento guardado. A enviar…"
+                             : "Documento guardado. Sobe assim que houver rede.", "ok");
+    } catch (e) { aviso(e.message, "erro"); }
+  };
+  $("#btVerif").onclick = () => enviar("verificado");
+  $("#btErro").onclick  = () => enviar("com_erro");
+  $("#btDeita").onclick = () => {
+    if (!confirm("Deitar fora este documento sem o enviar?")) return;
+    largarPorMarcar();
+    vista = "camara"; recado = null; pintar();
+  };
+}
+
+/* ── Fila ─────────────────────────────────────────────────────────────────── */
+function pintarFila() {
+  const rot = { espera: "em espera", enviando: "a enviar", falhou: "falhou" };
+  $("#ecra").innerHTML = `
+    <div class="abas">
+      <button data-v="camara">Documento</button>
+      <button class="on">Por enviar${filaCache.length ? `<span class="conta">${filaCache.length}</span>` : ""}</button>
+    </div>
+    ${barraRecado()}
+    <div class="cartao">
+      ${filaCache.length ? filaCache.sort((a, b) => b.tiradaEm.localeCompare(a.tiradaEm)).map(it => `
+        <div class="item">
+          <img src="${miniatura(it)}" alt="" />
+          <div class="txt">
+            <b>${esc(it.obraNome)}</b>${it.marca ? `<span class="cartaz ${
+              it.marca === "com_erro" ? "mau" : "bom"}">${
+              it.marca === "com_erro" ? "com erro" : "verificado"}</span>` : ""}
+            <small>${esc(it.empresaNome)} · ${new Date(it.tiradaEm).toLocaleString("pt-PT",
+              { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</small>
+            ${it.nota ? `<small style="display:block;">${esc(it.nota)}</small>` : ""}
+            ${it.erro ? `<small style="color:var(--erro);display:block;">${esc(it.erro)}</small>` : ""}
+          </div>
+          <span class="estado ${it.estado === "falhou" ? "falhou" : it.estado === "enviando" ? "envio" : "espera"}">
+            ${rot[it.estado] || it.estado}</span>
+          <button class="perigo pequeno" data-apaga="${it.idLocal}" style="flex:none;padding:6px 9px;">✕</button>
+        </div>`).join("")
+        : `<div class="vazio">Nada por enviar.<br>Todos os documentos que fotografaste já chegaram ao OREX.</div>`}
+    </div>
+    <div class="cartao">
+      <div class="linha">
+        <button class="secundario" id="btEnvia">Tentar agora</button>
+        <a href="../app/" style="flex:1;text-decoration:none;"><button class="secundario" style="width:100%;">Este telemóvel</button></a>
+      </div>
+    </div>
+    <div class="rodape">orexerp.pt</div>`;
+
+  $("#barra").hidden = true;
+  document.querySelectorAll(".abas button[data-v]").forEach(b =>
+    b.onclick = () => { vista = b.dataset.v; recado = null; pintar(); });
+  document.querySelectorAll("[data-apaga]").forEach(b => b.onclick = async () => {
+    if (!confirm("Apagar este documento sem o enviar?")) return;
+    await OREX.filaTira(b.dataset.apaga); esquecerMiniatura(b.dataset.apaga);
+    filaCache = soDocumentos(await OREX.fila()); pintar();
+  });
+  $("#btEnvia").onclick = async () => {
+    if (!navigator.onLine) return aviso("Sem rede. Fica na fila.", "nota");
+    aviso("A enviar…", "nota");
+    //   tira o «proxima» a TODA a fila, documentos e fotografias: o «tentar
+    //   agora» é um acto da pessoa, e ela não está a pedir para esperar mais
+    //   por nada do que esteja atrasado.
+    for (const it of await OREX.fila()) { delete it.proxima; await OREX.filaGrav(it); }
+    await OREX.escoarFila(true);
+    filaCache = soDocumentos(await OREX.fila());
+    aviso(filaCache.length ? "Ainda ficaram alguns por enviar." : "Está tudo enviado.",
+          filaCache.length ? "nota" : "ok");
+  };
+}
+
+/* ── Arranque ─────────────────────────────────────────────────────────────── */
+(async function () {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  OREX.aoMudar(async (que, d) => {
+    if (que === "fila") { filaCache = soDocumentos(await OREX.fila()); pintar(); }
+    if (que === "revogado") { recado = null; pintar(); aviso(d.porque, "erro"); }
+  });
+  filaCache = soDocumentos(await OREX.fila().catch(() => []));
+  pintar();
+  if (OREX.cred()) {
+    OREX.escoarFila();
+    OREX.buscarDestinos().then(() => pintar()).catch(() => {});
+  }
+  window.addEventListener("online", () => OREX.escoarFila());
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) OREX.escoarFila(); });
+  setInterval(() => { if (filaCache.length) OREX.escoarFila(); }, 60000);
+})();
+</script>
