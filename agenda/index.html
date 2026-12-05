@@ -620,3 +620,16 @@ async function gravarMarcacao() {
   if (OREX.cred()) { OREX.buscarDestinos().catch(() => {}); carregar(); talvezLigar(); }
 })();
 </script>
+<script>
+/* «‹ OREX» — A-02, D4: o toque não perde sem aviso o que está no ecrã por
+   gravar. Só pergunta quando há alguma coisa; sem nada por gravar, sai logo —
+   uma pergunta a cada toque ensinava a carregar em «OK» sem ler.
+   A fila de envio vive no IndexedDB: sair da página não lhe toca. */
+document.getElementById("voltar").addEventListener("click", function (ev) {
+  var escrito = ["mTitulo", "mLocal", "cTexto"].some(function (id) {
+    var e = document.getElementById(id); return e && e.value.trim();
+  });
+  if (escrito && !confirm("O que escreveste ainda não foi gravado. Sair na mesma?")) ev.preventDefault();
+});
+</script>
+

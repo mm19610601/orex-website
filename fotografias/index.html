@@ -316,3 +316,15 @@ function pintarFila() {
   setInterval(() => { if (filaCache.length) OREX.escoarFila(); }, 60000);
 })();
 </script>
+<script>
+/* «‹ OREX» — A-02, D4: o toque não perde sem aviso o que está no ecrã por
+   gravar. Só pergunta quando há alguma coisa; sem nada por gravar, sai logo —
+   uma pergunta a cada toque ensinava a carregar em «OK» sem ler.
+   A fila de envio vive no IndexedDB: sair da página não lhe toca. */
+document.getElementById("voltar").addEventListener("click", function (ev) {
+  var n = (document.getElementById("nota") || {}).value || "";
+  if (n.trim() && !confirm("A nota que escreveste ainda não foi gravada — só vai com uma fotografia. Sair na mesma?")) { ev.preventDefault(); return; }
+  pararDitado();
+});
+</script>
+
