@@ -15,6 +15,30 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" />
 <link rel="stylesheet" href="comum.css" />
 
+<style>
+/*  O ECRÃ DE CARREGAMENTO — ORDEM A-01, D5 e emenda 4.
+    A imagem inteira, dentro da página, igual no Android e no iPhone.
+    A cor é CSS e aparece logo: se o desenho ainda não chegou, vê-se o fundo
+    certo, nunca um ecrã branco. Não se espera pela imagem. */
+#arranque{
+  position:fixed; inset:0; z-index:9999;
+  background:#FCFAF3;
+  display:flex; align-items:center; justify-content:center;
+  transition:opacity .2s linear;
+}
+#arranque.sai{opacity:0;}
+#arranque img{width:min(86vw,64vh,360px);height:auto;display:block;}
+html.sem-arranque #arranque{display:none;}
+@media (prefers-reduced-motion:reduce){#arranque{transition:none;}}
+</style>
+<script>
+/*  Só na ABERTURA da app (emenda 4). Quem volta ao lançador vindo de uma das
+    páginas, na mesma utilização, não o vê. A marca fica em sessionStorage, que
+    morre quando a app se fecha. Decide-se aqui, no <head>, para o bloco nem
+    chegar a pintar-se quando não é para se ver. */
+try { if (sessionStorage.getItem("orex.abriu")) document.documentElement.classList.add("sem-arranque"); } catch (e) {}
+</script>
+
 <!--
   /app — a porta de entrada, e desde a ORDEM A-01 (05-12-2026) também O ATALHO.
 
@@ -31,6 +55,40 @@
   partilhados por ORIGEM e não por caminho — no Android. No iPhone, a app do
   ecrã principal tem arrecadação própria, separada da do Safari.
 -->
+
+<div id="arranque" aria-hidden="true">
+  <img src="orex-desenho.webp" alt="" decoding="async" />
+</div>
+<script>
+/*  Sai sozinho, e nunca prende ninguém (D5, emenda 4).
+
+      MÍNIMO 0,7 s, contados desde o início da navegação, e só na abertura.
+      MÁXIMO 1,5 s, haja o que houver: sem rede, o `load` pode nunca chegar.
+      Entre os dois, sai quando a página estiver pronta — o lançador pintado
+      (window.arranqueSai, chamado a seguir ao primeiro pintar()) ou o `load`.
+
+    Depois de sair, desvanece em 0,2 s e é removido do documento. */
+(function () {
+  var el = document.getElementById("arranque");
+  window.arranqueSai = function () {};
+  if (!el) return;
+  var html = document.documentElement;
+  if (html.classList.contains("sem-arranque")) { el.parentNode.removeChild(el); return; }
+  try { sessionStorage.setItem("orex.abriu", "1"); } catch (e) {}
+  var MIN = 700, MAX = 1500, fui = false;
+  var agora = function () { return (window.performance && performance.now) ? performance.now() : 0; };
+  function tirar() {
+    if (fui) return;
+    fui = true;
+    el.classList.add("sai");
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 220);
+  }
+  function pronto() { setTimeout(tirar, Math.max(0, MIN - agora())); }
+  window.arranqueSai = pronto;
+  addEventListener("load", pronto);
+  setTimeout(tirar, Math.max(0, MAX - agora()));
+})();
+</script>
 
 <header>
   <div class="marca">OREX</div>
@@ -374,6 +432,7 @@ function bilheteDoEndereco() {
 /* ── Arranque ─────────────────────────────────────────────────────────────── */
 OREX.aoMudar((que, d) => { if (que === "revogado") { recado = null; pintar(); aviso(d.porque, "erro"); } });
 pintar();
+window.arranqueSai();   // o lançador está pintado: o ecrã de carregamento pode sair (D5)
 
 const doEndereco = bilheteDoEndereco();
 if (doEndereco && !OREX.cred()) {
