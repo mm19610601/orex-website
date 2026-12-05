@@ -106,6 +106,85 @@ let recado = null, leitor = null;
 function aviso(txt, tipo = "nota") { recado = txt ? { txt, tipo } : null; pintar(); }
 const barraRecado = () => recado ? `<div class="aviso ${recado.tipo}">${esc(recado.txt)}</div>` : "";
 
+/* ── Pôr no ecrã principal — ORDEM A-01, D3 e emenda 3 ─────────────────────── */
+//
+// Android: oferece-se a seguir ao emparelhamento, com o pedido do próprio
+// sistema (beforeinstallprompt). iPhone: não há pedido do sistema, só as
+// instruções — e a ordem é a inversa: instalar primeiro, emparelhar depois,
+// dentro da app, porque a app do ecrã principal tem arrecadação própria e não
+// vê o que se fez no Safari.
+//
+// Não se repete a quem já instalou ou recusou: a resposta fica em
+// localStorage. No iPhone o Safari não sabe se a pessoa instalou; é ela que o
+// diz, no botão «Já está».
+const INSTALAR = "orex.instalar";                       // "instalado" | "recusado"
+const EM_APP = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent)
+  || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+let pedidoInstalar = null;
+const jaDecidiu = () => { try { return localStorage.getItem(INSTALAR); } catch { return null; } };
+const decidir = (v) => { try { localStorage.setItem(INSTALAR, v); } catch {} };
+// Só se volta a pintar quando o índice está à vista: no ecrã de emparelhar,
+// pintar apagava o que a pessoa estivesse a colar — e a oferta só lá aparece
+// depois de ela emparelhar.
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); pedidoInstalar = e; if (OREX.cred()) pintar(); });
+addEventListener("appinstalled", () => { decidir("instalado"); pedidoInstalar = null; pintar(); });
+
+// O que se faz no iPhone, dito como se faz.
+const passosIphone = `
+  <ol style="font-size:14px;color:var(--ink-2);margin:6px 0 0;padding-left:20px;line-height:1.7;">
+    <li>Toca em <b>Partilhar</b> — o quadrado com a seta para cima, em baixo no Safari.</li>
+    <li>Escolhe <b>«Adicionar ao ecrã principal»</b> e depois <b>Adicionar</b>.</li>
+    <li>Fecha o Safari e abre o OREX <b>pelo ícone</b>.</li>
+  </ol>`;
+
+function cartaoInstalar() {
+  if (EM_APP || jaDecidiu()) return "";
+  if (IPHONE) return `
+    <div class="cartao" id="cxInstalar">
+      <div class="eyebrow">Pôr o OREX no ecrã principal</div>
+      ${passosIphone}
+      <p style="font-size:12.5px;color:var(--steel);margin:8px 0 0;">
+        No iPhone, a app do ecrã principal não vê o que foi feito aqui no Safari:
+        ao abri-la, vais ter de ligar o telemóvel outra vez, com um código novo.
+      </p>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button class="secundario" id="btInstJa">Já está</button>
+        <button class="secundario" id="btInstNao">Agora não</button>
+      </div>
+    </div>`;
+  if (!pedidoInstalar) return "";
+  return `
+    <div class="cartao" id="cxInstalar">
+      <div class="eyebrow">Pôr o OREX no ecrã principal</div>
+      <p style="font-size:14px;color:var(--ink-2);margin:0 0 12px;">
+        Um atalho só, para as Fotografias, os Documentos, a Localização e a Agenda.
+      </p>
+      <div style="display:flex;gap:8px;">
+        <button id="btInstalar">Instalar</button>
+        <button class="secundario" id="btInstNao">Agora não</button>
+      </div>
+    </div>`;
+}
+
+function ligarCartaoInstalar() {
+  const nao = $("#btInstNao"), ja = $("#btInstJa"), sim = $("#btInstalar");
+  if (nao) nao.onclick = () => { decidir("recusado"); pintar(); };
+  if (ja)  ja.onclick  = () => { decidir("instalado"); pintar(); };
+  if (sim) sim.onclick = async () => {
+    const p = pedidoInstalar; pedidoInstalar = null;
+    if (!p) return pintar();
+    p.prompt();
+    try { const r = await p.userChoice; decidir(r && r.outcome === "accepted" ? "instalado" : "recusado"); } catch {}
+    pintar();
+  };
+}
+
+// iPhone, no Safari, ainda por instalar e por emparelhar: instalar vem primeiro.
+const iphoneInstalaPrimeiro = () => IPHONE && !EM_APP && !jaDecidiu();
+// iPhone, dentro da app: a câmara normal abre o Safari, não a app — liga-se colando.
+const iphoneNaApp = () => IPHONE && EM_APP;
+
 const PORTAS = [
   { href: "../fotografias/", ic: "📷", nome: "Fotografias", desc: "Fotografar a obra e enviar" },
   { href: "../documentos/",  ic: "🧾", nome: "Documentos",  desc: "Guias e facturas que chegaram à obra" },
@@ -144,10 +223,10 @@ function pintarIndice(c) {
         <span class="ic">${p.ic}</span><b>${p.nome}</b><small>${p.desc}</small></a>`).join("")}
     </div>
 
-    <p style="font-size:12px;color:var(--steel);margin:14px 0 0;line-height:1.6;">
-      Cada uma destas pode ser <b>adicionada ao ecrã principal</b> como aplicação própria —
-      instala só as que usares. Esta página é só para ligar o telemóvel.
-    </p>
+    <!-- A frase que aqui estava mandava instalar cada página à parte. A A-01
+         (D2) fez o contrário — um atalho só — e a frase passou a ser falsa.
+         O lugar dela é agora a oferta de instalação (D3). -->
+    <div style="margin-top:14px;">${cartaoInstalar()}</div>
 
     <!-- O QUE APAGA NÃO FICA ENCOSTADO AO QUE SE USA TODOS OS DIAS.
          «Actualizar obras» e «Desligar» estavam lado a lado, do mesmo tamanho, num
@@ -165,6 +244,7 @@ function pintarIndice(c) {
     </div>
     <div class="rodape">orexerp.pt</div>`;
 
+  ligarCartaoInstalar();
   $("#btActualiza").onclick = async () => {
     aviso("A actualizar…", "nota");
     try { await OREX.buscarDestinos(); aviso("Lista de obras actualizada.", "ok"); }
@@ -191,11 +271,43 @@ function pintarEmparelhar() {
   //   Fica UMA instrucao a` vista — a que resolve o caso de 9 em 10 vezes — e o
   //   resto dobrado. Quem precisar do resto abre-o; quem nao precisar nunca
   //   soube que existia.
-  $("#ecra").innerHTML = `
-    ${barraRecado()}
-    <div class="cartao">
-      <div class="eyebrow">Primeiro passo</div>
-      <h2 style="font-size:21px;margin-bottom:8px;">Ligar este telemóvel</h2>
+  // iPHONE NO SAFARI, POR INSTALAR: instalar vem primeiro (emenda 3). O
+  // emparelhamento não se mostra — feito aqui, ficava no Safari e a app
+  // instalada não o via. Quem não quiser instalar diz que não, e liga aqui.
+  if (iphoneInstalaPrimeiro()) {
+    $("#ecra").innerHTML = `
+      ${barraRecado()}
+      <div class="cartao">
+        <div class="eyebrow">Primeiro passo</div>
+        <h2 style="font-size:21px;margin-bottom:8px;">Pôr o OREX no ecrã principal</h2>
+        ${passosIphone}
+        <p style="font-size:12.5px;color:var(--steel);margin:10px 0 0;">
+          No iPhone, liga-se o telemóvel <b>dentro da app</b>, depois de instalada:
+          o que se fizer aqui no Safari não passa para lá.
+        </p>
+      </div>
+      <div style="text-align:center;margin-top:14px;">
+        <button class="secundario" id="btInstNao" style="width:auto;padding:8px 18px;font-size:13px;">
+          Não quero instalar — ligar aqui no Safari
+        </button>
+      </div>
+      <div class="rodape">orexerp.pt</div>`;
+    ligarCartaoInstalar();
+    return;
+  }
+
+  // iPHONE, DENTRO DA APP: a câmara normal abre o Safari e não a app, por isso
+  // aqui liga-se colando a ligação. E diz-se porque é que se liga outra vez.
+  const naApp = iphoneNaApp();
+  const comoLigar = naApp ? `
+      <p style="font-size:14px;color:var(--ink-2);margin:0;">
+        O que foi feito no Safari não passa para aqui: liga este telemóvel outra vez, dentro da app.
+      </p>
+      <p style="font-size:14px;color:var(--ink-2);margin:8px 0 0;">
+        <b>Pede a ligação</b> a quem trata do OREX na tua empresa: no computador,
+        <b>Copiar a ligação</b>, e manda-ta por mensagem. Copia-a e <b>cola-a em baixo</b>.
+        A câmara normal não serve aqui — abre o Safari, não esta app.
+      </p>` : `
       <!-- QUEM ESTÁ A LER ISTO NÃO TEM «ADMIN».
            A instrução mandava ir a «Admin → Aparelhos móveis» — e quem abre esta
            página é quem está em obra, com o telefone na mão e sem acesso nenhum a
@@ -205,7 +317,14 @@ function pintarEmparelhar() {
         <b>Pede o código</b> a quem trata do OREX na tua empresa — o encarregado ou
         o escritório. Depois aponta-lhe a <b>câmara normal</b> deste telefone:
         abre já ligado, sem escrever nada.
-      </p>
+      </p>`;
+
+  $("#ecra").innerHTML = `
+    ${barraRecado()}
+    <div class="cartao">
+      <div class="eyebrow">Primeiro passo</div>
+      <h2 style="font-size:21px;margin-bottom:8px;">Ligar este telemóvel</h2>
+      ${comoLigar}
       <p style="font-size:12.5px;color:var(--steel);margin:8px 0 0;">
         Quem o gera abre-o em <b>Administração → Aparelhos móveis</b>.
       </p>
@@ -214,12 +333,14 @@ function pintarEmparelhar() {
       </p>
     </div>
 
-    <details class="cartao" style="padding-top:12px;">
+    <details class="cartao" style="padding-top:12px;"${naApp ? " open" : ""}>
       <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2);">
         A câmara não pega, ou não estou ao pé do computador
       </summary>
 
-      <div style="margin-top:14px;">
+      <!-- Na app do iPhone, ler por dentro não funciona (não há BarcodeDetector)
+           e a câmara normal abre o Safari: aqui só serve colar. -->
+      <div style="margin-top:14px;"${naApp ? " hidden" : ""}>
         <button id="btLer">Ler o QR aqui dentro</button>
         <video id="video" playsinline muted hidden style="width:100%;border-radius:10px;background:#000;aspect-ratio:3/4;object-fit:cover;margin-top:12px;"></video>
         <p style="font-size:12px;color:var(--steel);margin:8px 0 0;" id="dicaLeitor">
@@ -230,8 +351,9 @@ function pintarEmparelhar() {
       <div style="margin-top:18px;border-top:1px solid var(--linha,#e5e7eb);padding-top:14px;">
         <label for="colado">Colar a ligação</label>
         <p style="font-size:12px;color:var(--steel);margin:0 0 8px;">
-          No computador, ao lado do código: <b>Copiar a ligação</b>. Manda-a para aqui por
-          mensagem — clicar nela faz o mesmo que ler o código.
+          ${naApp
+            ? "No computador, ao lado do código: <b>Copiar a ligação</b>. Recebida por mensagem, <b>não toques nela</b> — abria o Safari: mantém o dedo em cima, <b>Copiar</b>, e cola aqui."
+            : "No computador, ao lado do código: <b>Copiar a ligação</b>. Manda-a para aqui por mensagem — clicar nela faz o mesmo que ler o código."}
         </p>
         <textarea id="colado" placeholder="https://orexerp.pt/app/#p=…"></textarea>
         <button class="secundario" id="btColar" style="margin-top:8px;">Emparelhar com este texto</button>
@@ -435,7 +557,12 @@ pintar();
 window.arranqueSai();   // o lançador está pintado: o ecrã de carregamento pode sair (D5)
 
 const doEndereco = bilheteDoEndereco();
-if (doEndereco && !OREX.cred()) {
+if (doEndereco && !OREX.cred() && iphoneInstalaPrimeiro()) {
+  // iPhone, no Safari, por instalar (emenda 3): o código NÃO se gasta aqui. Serve
+  // uma vez — gasto no Safari, a app instalada ficava sem ele e sem ligação.
+  aviso("O código ainda não foi usado: no iPhone liga-se dentro da app. Põe primeiro o OREX "
+      + "no ecrã principal, abre-o pelo ícone e cola lá a ligação — no computador, «Copiar a ligação».", "nota");
+} else if (doEndereco && !OREX.cred()) {
   aviso("A ligar este telemóvel…", "nota");
   emparelhar(doEndereco);
 } else if (doEndereco) {
