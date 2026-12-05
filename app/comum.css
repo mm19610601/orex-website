@@ -26,6 +26,16 @@ header{
 header .marca{font-family:"Archivo",system-ui,sans-serif;font-weight:900;letter-spacing:0.16em;font-size:15px;}
 header .quem{margin-left:auto;font-size:11px;color:#9A9A90;text-align:right;line-height:1.25;}
 header a{color:#9A9A90;text-decoration:none;font-size:12px;}
+/* O «‹ OREX» das quatro páginas leva ao lançador (A-02). Na app instalada não
+   há barra do browser, e no iPhone não há voltar do sistema.
+   Mesma cara do «OREX» de antes: a regra de cima pô-lo-ia cinzento e a 12 px.
+   A área de toque chega aos 44 px, para se acertar de luvas, alargada com
+   enchimento e compensada com margem negativa IGUAL: o cabeçalho não cresce
+   nem encolhe. O texto ocupa 23 px; 23 + 2 × 10,5 = 44. */
+header a.marca{
+  color:var(--paper); font-size:15px;
+  display:block; padding:10.5px 12px; margin:-10.5px -12px;
+}
 
 main{flex:1;overflow-y:auto;padding:16px;padding-bottom:96px;}
 .cartao{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;}
