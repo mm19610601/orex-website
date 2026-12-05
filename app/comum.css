@@ -61,6 +61,10 @@ button.pequeno{padding:8px 12px;font-size:13px;width:auto;}
   display:flex;gap:10px;align-items:center;
 }
 .barra button{flex:1;font-size:17px;padding:16px;}
+/* A barra esconde-se quando a página a esconde (A-01, D6 = §7.10 do F-02).
+   O display:flex de cima ganhava ao atributo hidden, e o
+   $("#barra").hidden = true das quatro páginas não fazia nada. */
+.barra[hidden]{display:none;}
 
 .item{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line-2);}
 .item:first-child{border-top:none;}
