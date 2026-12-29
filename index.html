@@ -353,6 +353,7 @@
     #betaForm{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;} #betaForm>:not(.field){grid-column:1/-1;}
     #beta .field{margin-bottom:12px;min-width:0;} #beta .field label{margin-bottom:3px;} #beta .field input,#beta .field select{padding:7px 11px;font-size:.9rem;} #beta .offer-right .btn-primary{padding:10px 16px;} #beta .fineprint{font-size:.72rem;line-height:1.4;margin:8px 0 0;}
   }
+  .escura .note strong{color:var(--paper);}
   .em-obra{display:inline-block;margin-top:14px;font-size:.9rem;color:var(--ink-2);}
   @media (max-width:640px){.tabela table{min-width:0;} .tabela table,.tabela tbody,.tabela tr,.tabela th,.tabela td{display:block;width:auto!important;border-left:none;} .tabela thead{display:none;} .tabela tbody th{font-size:1.08rem;border-top:1px solid var(--ink);padding:18px 16px 8px;} .tabela tr:first-child th{border-top:none;} .tabela td{padding:9px 16px;} .tabela td::before{content:attr(data-l);display:block;font-family:"JetBrains Mono",monospace;font-size:.68rem;opacity:.75;}}
   @media (max-width:1080px){.nav-links a:not(.cta-nav){display:none;}}
@@ -603,7 +604,7 @@
       <div><span class="n">QUANDO PRECISARES</span><h3>Ligas mais um passo</h3><p>As consultas aos fornecedores, a obra e os autos, o telemóvel. O que já lá está serve.</p></div>
       <div><span class="n">QUANDO TE INTERESSAR</span><h3>Vais mais longe</h3><p>O controlo de custos por atividade, o BIM 4D/5D, a revisão de preços, a IA.</p></div>
     </div>
-    <p class="note reveal">A contabilidade fica onde está. A orex.ia não a substitui: controla o custo da obra e entrega os dados em CSV.</p>
+    <p class="note reveal">A contabilidade fica onde está. A orex.ia não a substitui: controla o custo da obra e <strong>entrega os dados na forma que o teu programa precisar, ou liga-se a ele por API</strong>. A ligação prepara-se contigo.</p>
   </div>
 </section>
 
@@ -628,9 +629,9 @@
       <div class="band">
         <div>
           <p><strong>O que entra:</strong> a fatura do fornecedor chega por email ou por fotografia e é lida — pelo <strong>QR</strong> quando o tem, pela regra a seguir, e só o que sobra vai à IA. Fica numa folha de conferência onde se confirma o emitente, as linhas e o imposto, imputa-se <strong>à obra e ao artigo</strong>, e passa a contar no custo.</p>
-          <p><strong>O que sai:</strong> a fatura ao dono de obra <strong>nasce dos autos</strong>, com o cliente e a conta certos e as duas retenções pelo nome que têm. Sai em PDF — ou em CSV para a contabilidade.</p>
-          <p>Contas correntes de cliente e de fornecedor, pagamentos e tesouraria, ligados às obras e às encomendas. E o que tens na contabilidade não se perde: a orex.ia <strong>produz os documentos ou integra-se com os programas do mercado</strong>.</p>
-          <p class="note">A integração com cada programa de contabilidade é configurada caso a caso.</p>
+          <p><strong>O que sai:</strong> a fatura ao dono de obra <strong>nasce dos autos</strong>, com o cliente e a conta certos e as duas retenções pelo nome que têm. Sai em PDF, com os dados na forma que o programa de contabilidade precisar.</p>
+          <p>Contas correntes de cliente e de fornecedor, pagamentos e tesouraria, ligados às obras e às encomendas. E o que tens na contabilidade não se perde: a orex.ia <strong>entrega os dados na forma que o teu programa precisar, ou liga-se a ele por API</strong>.</p>
+          <p class="note">Hoje os dados da fatura saem em CSV. O formato de cada programa, ou a ligação por API, prepara-se caso a caso.</p>
         </div>
         <div class="diag">
           <div class="ledger">
@@ -640,8 +641,8 @@
             <div><span>Imputação à obra e ao artigo</span><b>&#10003;</b></div>
             <div><span>Faturas ao dono de obra</span><b>&#10003;</b></div>
             <div><span>Contas correntes e tesouraria</span><b>&#10003;</b></div>
-            <div><span>CSV para a contabilidade</span><b>&#10003;</b></div>
-            <div><span>Integração contabilidade</span><b>&#8646;</b></div>
+            <div><span>Dados para a contabilidade</span><b>&#10003;</b></div>
+            <div><span>Ligação por API, caso a caso</span><b>&#8646;</b></div>
           </div>
         </div>
       </div>
@@ -845,7 +846,7 @@
       </div>
       <div class="grupo nos">
         <div class="cab"><span class="n">OREX.IA</span><b>Parte da obra de uma empresa portuguesa de 1 a 8 milhões</b></div>
-        <p>Do concurso à conta final, com o custo visto por atividade, por recurso e por encomenda. Não faz contabilidade: trabalha ao lado do programa que já tens.</p>
+        <p>Do concurso à conta final, com o custo visto por atividade, por recurso e por encomenda. Não faz contabilidade: entrega os dados ao programa que já tens, ou liga-se a ele.</p>
       </div>
     </div>
     <h3 class="tab-tit reveal">Em geral, por tipo de produto</h3>
@@ -858,7 +859,7 @@
           <tr><th scope="row">Contratação pública portuguesa</th><td data-l="Folhas de cálculo e email">À mão</td><td data-l="Programas nacionais">Autos e retenções, em geral sim; revisão de preços, em alguns</td><td data-l="Plataformas internacionais">Em geral, por adaptar</td><td data-l="orex.ia" class="nos">Portal BASE, autos e índices do IMPIC incluídos</td></tr>
           <tr><th scope="row">BIM</th><td data-l="Folhas de cálculo e email">Não</td><td data-l="Programas nacionais">Varia</td><td data-l="Plataformas internacionais">Ponto forte de várias</td><td data-l="orex.ia" class="nos">Modelo IFC ligado ao artigo do mapa</td></tr>
           <tr><th scope="row">IA</th><td data-l="Folhas de cálculo e email">À parte</td><td data-l="Programas nacionais">Varia</td><td data-l="Plataformas internacionais">Varia</td><td data-l="orex.ia" class="nos">Dentro do trabalho, com o custo dito antes</td></tr>
-          <tr><th scope="row">Contabilidade oficial</th><td data-l="Folhas de cálculo e email">À parte</td><td data-l="Programas nacionais">Ponto forte de vários</td><td data-l="Plataformas internacionais">Ponto forte da SAP; nas outras, por ligação</td><td data-l="orex.ia" class="nos">Não faz: entrega os dados ao teu programa</td></tr>
+          <tr><th scope="row">Contabilidade oficial</th><td data-l="Folhas de cálculo e email">À parte</td><td data-l="Programas nacionais">Ponto forte de vários</td><td data-l="Plataformas internacionais">Ponto forte da SAP; nas outras, por ligação</td><td data-l="orex.ia" class="nos">Não faz: entrega os dados na forma do teu programa, ou liga-se por API</td></tr>
           <tr><th scope="row">Arranque</th><td data-l="Folhas de cálculo e email">Imediato</td><td data-l="Programas nacionais">Em geral, com implementação</td><td data-l="Plataformas internacionais">Em geral, com implementação</td><td data-l="orex.ia" class="nos">Com o que já tens, por partes</td></tr>
           <tr><th scope="row">Maturidade</th><td data-l="Folhas de cálculo e email">—</td><td data-l="Programas nacionais">Produtos consolidados</td><td data-l="Plataformas internacionais">Produtos consolidados</td><td data-l="orex.ia" class="nos">Protótipo: moldas o que vem a seguir</td></tr>
         </tbody>
@@ -1026,7 +1027,7 @@
             <span class="chip">Leitura das peças</span><span class="chip">Mapeamento de mapas</span><span class="chip">Requisitos do concurso</span>
             <span class="chip">Divergências de medição</span><span class="chip">Medições por artigo</span><span class="chip">Peças da proposta</span>
             <span class="chip">Faturas que entram e que saem</span><span class="chip">Conferência de faturas</span><span class="chip">Leitura do QR</span>
-            <span class="chip">Contas correntes</span><span class="chip">Tesouraria</span><span class="chip">CSV para a contabilidade</span>
+            <span class="chip">Contas correntes</span><span class="chip">Tesouraria</span><span class="chip">Dados para a contabilidade</span>
             <span class="chip">Revisão de preços</span><span class="chip">Índices do IMPIC</span><span class="chip">Registo da legislação</span>
             <span class="chip">Painel da obra</span><span class="chip">Encargos contratuais</span><span class="chip">OREX-WBS</span>
             <span class="chip">Impressões do estudo</span>
