@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- orex.ia · site · v18 · 2026-12-29 -->
+<!-- orex.ia · site · v19 · 2026-12-29 -->
 <html lang="pt-PT">
 <head>
 <meta charset="UTF-8" />
@@ -362,6 +362,7 @@
   .colab-pe{padding:18px 22px;border-top:1px solid var(--line-2);}
   #colab{width:min(440px,calc(100vw - 32px));border:1px solid var(--ink);background:var(--paper-2);color:var(--ink);padding:26px;} #colab::backdrop{background:rgba(15,15,13,.55);}
   #colab h3{margin:0 0 8px;} #colab .intro{margin:0 0 18px;color:var(--ink-2);} #colab .accoes{display:flex;gap:10px;flex-wrap:wrap;}
+  @media (min-width:641px){#ligacoes .tabela td:last-child{white-space:nowrap;}}
   .em-obra{display:inline-block;margin-top:14px;font-size:.9rem;color:var(--ink-2);}
   @media (max-width:640px){.tabela table{min-width:0;} .tabela table,.tabela tbody,.tabela tr,.tabela th,.tabela td{display:block;width:auto!important;border-left:none;} .tabela thead{display:none;} .tabela tbody th{font-size:1.08rem;border-top:1px solid var(--ink);padding:18px 16px 8px;} .tabela tr:first-child th{border-top:none;} .tabela td{padding:9px 16px;} .tabela td::before{content:attr(data-l);display:block;font-family:"JetBrains Mono",monospace;font-size:.68rem;opacity:.75;}}
   @media (max-width:1080px){.nav-links a:not(.cta-nav){display:none;}}
@@ -785,15 +786,44 @@
 
       <div class="seguir">
         <div><span class="code">PROCUREMENT AUTÓNOMO</span><h3>A seguir: as compras tratam-se sozinhas.</h3><p>Agentes que enriquecem fornecedores, lançam cotações, vigiam as respostas e devolvem o mapa comparativo, fora de horas.</p><span class="pill">Em desenvolvimento</span></div>
-        <div><span class="code">PASSAPORTE DO PRODUTO</span><h3>Preparado para o passaporte do produto.</h3><p>O recurso da obra já se liga ao <strong>produto</strong> e à ficha técnica dele, e o boletim de materiais enche-se a partir da lista da obra. Quando o passaporte digital for exigido, entra por aqui.</p><span class="pill">Preparado para incluir</span></div>
+        <div><span class="code">PASSAPORTE DO PRODUTO</span><h3>A seguir: o passaporte do produto.</h3><p>O recurso da obra liga-se ao <strong>produto</strong>, à ficha técnica e ao boletim de materiais pelo APCMC Datacheck, em teste. Quando o passaporte digital for exigido, entra por aqui.</p><span class="pill">Em preparação</span></div>
       </div>
     </div>
   </div>
 </section>
 
+<section id="ligacoes">
+  <div class="wrap">
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">05</span><span class="ttl">Ligações</span></div><div class="r">De onde vem a informação</div></div>
+    <div class="sec-head reveal">
+      <h2>A orex.ia liga-se a quem produz a informação.</h2>
+      <p>A informação de uma obra já existe: nos concursos públicos, nos fabricantes, nos registos das empresas, nas faturas. A orex.ia vai buscá-la e liga-a à obra.</p>
+    </div>
+    <div class="tabela reveal" tabindex="0" role="region" aria-label="Ligações da orex.ia">
+      <table>
+        <thead><tr><th scope="col">Fonte</th><th scope="col">O que traz</th><th scope="col">Para que serve na obra</th><th scope="col">Estado</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Portal BASE (IMPIC)</th><td data-l="O que traz">Os anúncios e os contratos de empreitada e, quando a plataforma do concurso deixa, as peças</td><td data-l="Para que serve na obra">Escolher concursos e abrir o estudo com o que o anúncio já diz</td><td data-l="Estado">Em funcionamento</td></tr>
+          <tr><th scope="row">APCMC Datacheck: produto</th><td data-l="O que traz">A informação completa dos produtos de construção usados como recursos</td><td data-l="Para que serve na obra">Escolhes o produto uma vez; a informação dele passa a ler-se sozinha</td><td data-l="Estado">Em teste</td></tr>
+          <tr><th scope="row">APCMC Datacheck: ficha técnica</th><td data-l="O que traz">A ficha técnica, aberta a partir do produto</td><td data-l="Para que serve na obra">Ter a ficha à mão, sem a procurar no site do fabricante</td><td data-l="Estado">Em teste</td></tr>
+          <tr><th scope="row">APCMC Datacheck: BAME</th><td data-l="O que traz">A identificação do produto e os documentos dele</td><td data-l="Para que serve na obra">Produzir o boletim de materiais para a fiscalização sem copiar dados</td><td data-l="Estado">Em teste</td></tr>
+          <tr><th scope="row">APCMC Datacheck: distribuidores</th><td data-l="O que traz">Quem distribui os produtos do fabricante, com os contactos</td><td data-l="Para que serve na obra">Saber a quem pedir preço</td><td data-l="Estado">Em teste</td></tr>
+          <tr><th scope="row">nif.pt</th><td data-l="O que traz">O nome, a morada e a atividade de uma empresa, pelo NIF ou pelo nome</td><td data-l="Para que serve na obra">Criar clientes e fornecedores sem copiar dados</td><td data-l="Estado">Em funcionamento</td></tr>
+          <tr><th scope="row">Índices do IMPIC</th><td data-l="O que traz">Os índices de mão de obra, materiais e equipamentos, assim que são publicados</td><td data-l="Para que serve na obra">Calcular a revisão de preços de cada obra</td><td data-l="Estado">Em funcionamento</td></tr>
+          <tr><th scope="row">Legislação (PGD Lisboa)</th><td data-l="O que traz">Os diplomas da revisão de preços e as alterações que lhes fazem</td><td data-l="Para que serve na obra">Saber quando a lei muda, antes de fechar uma revisão</td><td data-l="Estado">Em funcionamento</td></tr>
+          <tr><th scope="row">QR das faturas</th><td data-l="O que traz">O emitente, o número, a data, os valores e o IVA, lidos da própria fatura</td><td data-l="Para que serve na obra">Conferir a fatura e imputá-la à obra sem a voltar a escrever</td><td data-l="Estado">Em funcionamento</td></tr>
+          <tr><th scope="row">GeoAPI.pt e OpenStreetMap</th><td data-l="O que traz">Códigos postais, moradas e coordenadas</td><td data-l="Para que serve na obra">Preencher moradas e pôr a obra no mapa</td><td data-l="Estado">Em funcionamento</td></tr>
+          <tr><th scope="row">IPMA</th><td data-l="O que traz">A previsão do tempo para a zona da obra</td><td data-l="Para que serve na obra">Preparar os trabalhos dos dias seguintes</td><td data-l="Estado">Em funcionamento</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note reveal">Cada nova ligação acrescenta informação a todas as obras.</p>
+  </div>
+</section>
+
 <section id="precos">
   <div class="wrap">
-    <div class="tab reveal"><div class="l"><span class="sheet-no exp">05</span><span class="ttl">Preços padrão</span></div><div class="r">Biblioteca comum</div></div>
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">06</span><span class="ttl">Preços padrão</span></div><div class="r">Biblioteca comum</div></div>
     <div class="target reveal">
       <div>
         <h2>Orçamentar sem partir da folha em branco.</h2>
@@ -814,7 +844,7 @@
 
 <section id="telemovel" class="escura">
   <div class="wrap">
-    <div class="tab reveal"><div class="l"><span class="sheet-no exp">06</span><span class="ttl">No telemóvel</span></div><div class="r">Em obra</div></div>
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">07</span><span class="ttl">No telemóvel</span></div><div class="r">Em obra</div></div>
     <div class="sec-head reveal">
       <h2>A obra regista-se na obra.</h2>
       <p>Aponta-se o telemóvel a um código QR e fica ligado à empresa. Sem loja de aplicações. Sem rede também funciona: fica guardado e sobe quando houver.</p>
@@ -831,7 +861,7 @@
 
 <section id="comparar">
   <div class="wrap">
-    <div class="tab reveal"><div class="l"><span class="sheet-no exp">07</span><span class="ttl">Comparar</span></div><div class="r">De onde parte cada um</div></div>
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">08</span><span class="ttl">Comparar</span></div><div class="r">De onde parte cada um</div></div>
     <div class="sec-head reveal">
       <h2>Onde a orex.ia se encaixa.</h2>
       <p>Há bons produtos no mercado. O que muda é <strong>de onde partem</strong>. Quem parte da contabilidade organiza a obra à volta da conta. A orex.ia organiza a conta à volta da obra: o artigo, o recurso, a encomenda.</p>
@@ -864,7 +894,7 @@
 
 <section id="ia">
   <div class="wrap">
-    <div class="tab reveal"><div class="l"><span class="sheet-no exp">08</span><span class="ttl">IA à tua medida</span></div><div class="r">Configurável</div></div>
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">09</span><span class="ttl">IA à tua medida</span></div><div class="r">Configurável</div></div>
     <div class="sec-head reveal">
       <h2>IA onde ela vale a pena — e a regra primeiro.</h2>
       <p>A conta que interessa não é quanta IA se usa. É quanto trabalho se faz sem ter de a chamar — e saber o preço antes de carregar no botão.</p>
@@ -905,7 +935,7 @@
 
 <section id="paraquem">
   <div class="wrap">
-    <div class="tab reveal"><div class="l"><span class="sheet-no exp">09</span><span class="ttl">Para quem</span></div><div class="r">Segmento</div></div>
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">10</span><span class="ttl">Para quem</span></div><div class="r">Segmento</div></div>
     <div class="target reveal">
       <div>
         <div class="band-num exp">1&ndash;10 M&euro;<small>Faturação anual</small></div>
@@ -930,7 +960,7 @@
 
 <section id="evolucao">
   <div class="wrap">
-    <div class="tab reveal"><div class="l"><span class="sheet-no exp">10</span><span class="ttl">Evolução</span></div><div class="r">Produto vivo</div></div>
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">11</span><span class="ttl">Evolução</span></div><div class="r">Produto vivo</div></div>
     <div class="sec-head reveal">
       <h2>O que já funciona, e desde quando.</h2>
       <p>Cada linha diz o mês em que a capacidade ficou disponível na versão distribuída.</p>
@@ -960,7 +990,7 @@
 
 <section id="beta">
   <div class="wrap">
-    <div class="tab reveal"><div class="l"><span class="sheet-no exp">11</span><span class="ttl">Testar</span></div><div class="r">Um compromisso dos dois lados</div></div>
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">12</span><span class="ttl">Testar</span></div><div class="r">Um compromisso dos dois lados</div></div>
     <div class="offer-card reveal">
       <div class="offer-top">
         <h2>Tu dás a obra. Nós damos a equipa.</h2>
@@ -1010,7 +1040,7 @@
       <div class="cell brandcell"><span class="wm" role="img" aria-label="orex.ia">orex<i>.ia</i></span><div class="k">Plataforma Inteligente da Construção</div><div class="v mono">Portugal · 2026</div></div>
       <div class="cell"><div class="k">Estado</div><div class="v" >Em teste</div></div>
       <div class="cell"><div class="k">Escala</div><div class="v">1:1</div></div>
-      <div class="cell"><div class="k">Folha</div><div class="v">01 / 11</div></div>
+      <div class="cell"><div class="k">Folha</div><div class="v">01 / 12</div></div>
       <div class="cell"><div class="k">Contacto</div><div class="v mono">beta@orexerp.pt</div></div>
     </div>
     <div class="colab-pe"><button type="button" class="btn btn-ghost" data-colab>Disponível para colaborar</button></div>
