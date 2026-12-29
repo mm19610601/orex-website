@@ -327,6 +327,9 @@
   .seguir{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:var(--paper);} .seguir>div{padding:30px 28px;} .seguir>div+div{border-left:1px solid rgba(255,255,255,.2);} .seguir .code{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;color:#b5b5ab;} .seguir h3{margin:12px 0 10px;} .seguir p{color:#c7c7bf;font-size:.94rem;} .seguir .pill{font-family:"JetBrains Mono",monospace;font-size:.68rem;border:1px solid rgba(255,255,255,.34);padding:6px 12px;display:inline-block;}
   .caixa{border:1px solid var(--ink);background:var(--paper-2);padding:18px 26px;font-family:"JetBrains Mono",monospace;font-size:.84rem;} .caixa div{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-top:1px solid var(--line-2);} .caixa div:first-child{border-top:none;}
   .tabela{overflow-x:auto;border:1px solid var(--ink);background:var(--paper-2);} .tabela table{border-collapse:collapse;width:100%;min-width:860px;font-size:.92rem;line-height:1.4;} .tabela th,.tabela td{padding:14px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--line-2);border-left:1px solid var(--line-2);} .tabela tr>:first-child{border-left:none;} .tabela thead th{border-top:none;font-family:"Archivo",sans-serif;} .tabela tbody th{width:170px;} .tabela td{color:var(--ink-2);} .tabela .nos{background:var(--ink);color:var(--paper);border-color:rgba(255,255,255,.18);}
+  .origens{display:grid;grid-template-columns:1fr 1fr;gap:22px;} .grupo{border:1px solid var(--ink);background:var(--paper-2);padding:24px 26px;} .grupo .n{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;} .grupo .cab b{display:block;font-family:"Archivo",sans-serif;font-size:1.22rem;line-height:1.2;margin-top:8px;} .grupo dl{margin:14px 0 0;} .grupo dl>div{border-top:1px solid var(--line-2);padding:13px 0;} .grupo dt{font-weight:600;} .grupo dd{margin:4px 0 0;color:var(--ink-2);font-size:.94rem;line-height:1.5;} .grupo dd strong{color:var(--ink);}
+  .grupo.nos{grid-column:1/-1;background:var(--ink);color:var(--paper);} .grupo.nos p{margin:10px 0 0;color:#c7c7bf;max-width:75ch;} .tab-tit{margin:34px 0 14px;}
+  @media (max-width:800px){.origens{grid-template-columns:1fr;}}
   .em-obra{display:inline-block;margin-top:14px;font-size:.9rem;color:var(--ink-2);}
   @media (max-width:640px){.tabela table{min-width:0;} .tabela table,.tabela tbody,.tabela tr,.tabela th,.tabela td{display:block;width:auto!important;border-left:none;} .tabela thead{display:none;} .tabela tbody th{font-size:1.08rem;border-top:1px solid var(--ink);padding:18px 16px 8px;} .tabela tr:first-child th{border-top:none;} .tabela td{padding:9px 16px;} .tabela td::before{content:attr(data-l);display:block;font-family:"JetBrains Mono",monospace;font-size:.68rem;opacity:.75;}}
   @media (max-width:1080px){.nav-links a:not(.cta-nav){display:none;}}
@@ -796,27 +799,49 @@
 
 <section id="comparar">
   <div class="wrap">
-    <div class="tab reveal"><div class="l"><span class="sheet-no exp">07</span><span class="ttl">Comparar</span></div><div class="r">Em geral, por tipo de produto</div></div>
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">07</span><span class="ttl">Comparar</span></div><div class="r">De onde parte cada um</div></div>
     <div class="sec-head reveal">
       <h2>Onde a orex.ia se encaixa.</h2>
-      <p>Há bons produtos no mercado. Partem é de sítios diferentes: uns da contabilidade, outros da gestão de grandes projetos. A orex.ia parte da obra de uma empresa portuguesa de 1 a 8 milhões.</p>
+      <p>Há bons produtos no mercado. O que muda é <strong>de onde partem</strong>. Quem parte da contabilidade organiza a obra à volta da conta. A orex.ia organiza a conta à volta da obra: o artigo, o recurso, a encomenda.</p>
     </div>
+    <div class="origens reveal">
+      <div class="grupo">
+        <div class="cab"><span class="n">NACIONAIS</span><b>Partem da contabilidade e da gestão</b></div>
+        <dl>
+          <div><dt>Cegid Primavera</dt><dd>O primeiro produto da Primavera foi o Contalib, um programa de <strong>contabilidade</strong>. Hoje é um ERP com módulo de construção: orçamento, autos, custos e revisão de preços.</dd></div>
+          <div><dt>PHC</dt><dd>Software de <strong>gestão</strong> desde 1989, hoje também do grupo Cegid. Um ERP para muitos setores, com contabilidade; a construção é um deles, com orçamento e autos.</dd></div>
+        </dl>
+      </div>
+      <div class="grupo">
+        <div class="cab"><span class="n">INTERNACIONAIS</span><b>Partem do projeto, da obra ou das finanças</b></div>
+        <dl>
+          <div><dt>Autodesk Forma</dt><dd>Parte do <strong>projeto e do modelo BIM</strong>. Junta desde 2026 o antigo Autodesk Construction Cloud, com gestão de obra e de custos.</dd></div>
+          <div><dt>Procore</dt><dd>Parte da <strong>gestão de obra</strong>. O preço é anual, por orçamento, conforme o volume de obra da empresa. A contabilidade liga-se a outros programas.</dd></div>
+          <div><dt>SAP</dt><dd>O primeiro sistema, nos anos 70, foi de <strong>contabilidade financeira</strong>. É hoje um ERP para todos os setores, com soluções e parceiros para a construção.</dd></div>
+        </dl>
+      </div>
+      <div class="grupo nos">
+        <div class="cab"><span class="n">OREX.IA</span><b>Parte da obra de uma empresa portuguesa de 1 a 8 milhões</b></div>
+        <p>Do concurso à conta final, com o custo visto por atividade, por recurso e por encomenda. Não faz contabilidade: trabalha ao lado do programa que já tens.</p>
+      </div>
+    </div>
+    <h3 class="tab-tit reveal">Em geral, por tipo de produto</h3>
     <div class="tabela reveal" tabindex="0" role="region" aria-label="Comparação por tipo de produto">
       <table>
         <thead><tr><th scope="col"></th><th scope="col">Folhas de cálculo e email</th><th scope="col">Programas nacionais</th><th scope="col">Plataformas internacionais</th><th scope="col" class="nos">orex.ia</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Ponto de partida</th><td data-l="Folhas de cálculo e email">O método de cada um</td><td data-l="Programas nacionais">Gestão e contabilidade, ou orçamentação</td><td data-l="Plataformas internacionais">Gestão de projetos e colaboração</td><td data-l="orex.ia" class="nos">A obra, do concurso à conta final</td></tr>
+          <tr><th scope="row">Ponto de partida</th><td data-l="Folhas de cálculo e email">O método de cada um</td><td data-l="Programas nacionais">Gestão e contabilidade, ou orçamentação</td><td data-l="Plataformas internacionais">Projeto, gestão de obra ou finanças</td><td data-l="orex.ia" class="nos">A obra, do concurso à conta final</td></tr>
           <tr><th scope="row">Orçamento, autos e custos</th><td data-l="Folhas de cálculo e email">À mão, em folhas separadas</td><td data-l="Programas nacionais">Sim, muitas vezes por módulos</td><td data-l="Plataformas internacionais">Sim, muitas vezes por módulos</td><td data-l="orex.ia" class="nos">Na mesma base, sem voltar a escrever</td></tr>
-          <tr><th scope="row">Contratação pública portuguesa</th><td data-l="Folhas de cálculo e email">À mão</td><td data-l="Programas nacionais">Autos e retenções, em geral sim; o resto varia</td><td data-l="Plataformas internacionais">Em geral, por adaptar</td><td data-l="orex.ia" class="nos">Portal BASE, autos e índices do IMPIC incluídos</td></tr>
+          <tr><th scope="row">Contratação pública portuguesa</th><td data-l="Folhas de cálculo e email">À mão</td><td data-l="Programas nacionais">Autos e retenções, em geral sim; revisão de preços, em alguns</td><td data-l="Plataformas internacionais">Em geral, por adaptar</td><td data-l="orex.ia" class="nos">Portal BASE, autos e índices do IMPIC incluídos</td></tr>
           <tr><th scope="row">BIM</th><td data-l="Folhas de cálculo e email">Não</td><td data-l="Programas nacionais">Varia</td><td data-l="Plataformas internacionais">Ponto forte de várias</td><td data-l="orex.ia" class="nos">Modelo IFC ligado ao artigo do mapa</td></tr>
           <tr><th scope="row">IA</th><td data-l="Folhas de cálculo e email">À parte</td><td data-l="Programas nacionais">Varia</td><td data-l="Plataformas internacionais">Varia</td><td data-l="orex.ia" class="nos">Dentro do trabalho, com o custo dito antes</td></tr>
-          <tr><th scope="row">Contabilidade oficial</th><td data-l="Folhas de cálculo e email">À parte</td><td data-l="Programas nacionais">Ponto forte de vários</td><td data-l="Plataformas internacionais">Em geral, à parte</td><td data-l="orex.ia" class="nos">Não faz: entrega os dados ao teu programa</td></tr>
+          <tr><th scope="row">Contabilidade oficial</th><td data-l="Folhas de cálculo e email">À parte</td><td data-l="Programas nacionais">Ponto forte de vários</td><td data-l="Plataformas internacionais">Ponto forte da SAP; nas outras, por ligação</td><td data-l="orex.ia" class="nos">Não faz: entrega os dados ao teu programa</td></tr>
           <tr><th scope="row">Arranque</th><td data-l="Folhas de cálculo e email">Imediato</td><td data-l="Programas nacionais">Em geral, com implementação</td><td data-l="Plataformas internacionais">Em geral, com implementação</td><td data-l="orex.ia" class="nos">Com o que já tens, por partes</td></tr>
           <tr><th scope="row">Maturidade</th><td data-l="Folhas de cálculo e email">—</td><td data-l="Programas nacionais">Produtos consolidados</td><td data-l="Plataformas internacionais">Produtos consolidados</td><td data-l="orex.ia" class="nos">Protótipo: moldas o que vem a seguir</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note reveal">Comparação genérica, por tipo de produto e não por marca. Cada produto é um caso: confirma com quem o vende. Dezembro de 2026.</p>
+    <p class="note reveal">Comparação feita com informação pública, em dezembro de 2026. A tabela é geral: cada produto é um caso, confirma com quem o vende. As marcas pertencem aos seus donos. Fontes: <a href="https://www.cegid.com/ib/pt/solucoes/software-construcao-civil/" target="_blank" rel="noopener">Cegid Construção</a>, <a href="https://rhmagazine.pt/jose-dionisio-co-ceo-da-primavera-software-solutions/" target="_blank" rel="noopener">origem da Primavera</a>, <a href="https://www.cegid.com/ib/pt/produtos/cegid-phc-software-gestao/" target="_blank" rel="noopener">Cegid PHC</a>, <a href="https://phc.ergostek.com/construcao-civil/" target="_blank" rel="noopener">PHC Construção Civil</a>, <a href="https://www.autodesk.com/blogs/construction/autodesk-construction-cloud-is-now-forma/" target="_blank" rel="noopener">Autodesk</a>, <a href="https://www.procore.com/pricing" target="_blank" rel="noopener">Procore</a>, <a href="https://www.sap.com/about/company/history/1972-1980.html" target="_blank" rel="noopener">SAP</a>.</p>
   </div>
 </section>
 
