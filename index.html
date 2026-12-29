@@ -330,6 +330,9 @@
   .origens{display:grid;grid-template-columns:1fr 1fr;gap:22px;} .grupo{border:1px solid var(--ink);background:var(--paper-2);padding:24px 26px;} .grupo .n{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;} .grupo .cab b{display:block;font-family:"Archivo",sans-serif;font-size:1.22rem;line-height:1.2;margin-top:8px;} .grupo dl{margin:14px 0 0;} .grupo dl>div{border-top:1px solid var(--line-2);padding:13px 0;} .grupo dt{font-weight:600;} .grupo dd{margin:4px 0 0;color:var(--ink-2);font-size:.94rem;line-height:1.5;} .grupo dd strong{color:var(--ink);}
   .grupo.nos{grid-column:1/-1;background:var(--ink);color:var(--paper);} .grupo.nos p{margin:10px 0 0;color:#c7c7bf;max-width:75ch;} .tab-tit{margin:34px 0 14px;}
   @media (max-width:800px){.origens{grid-template-columns:1fr;}}
+  .evo{align-items:stretch;} .evo .now{height:100%;} .evo .now .split{padding:0;} .evo .now .split>div{padding:15px 16px;} .evo .now .split>div>div{padding:0;}
+  .evo .vlog{height:100%;display:flex;flex-direction:column;} .evo .vlog .row{flex:1;align-content:center;}
+  .evo-baixo .caps{margin-top:34px;} .evo-baixo .caps .lbl{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:12px;}
   .em-obra{display:inline-block;margin-top:14px;font-size:.9rem;color:var(--ink-2);}
   @media (max-width:640px){.tabela table{min-width:0;} .tabela table,.tabela tbody,.tabela tr,.tabela th,.tabela td{display:block;width:auto!important;border-left:none;} .tabela thead{display:none;} .tabela tbody th{font-size:1.08rem;border-top:1px solid var(--ink);padding:18px 16px 8px;} .tabela tr:first-child th{border-top:none;} .tabela td{padding:9px 16px;} .tabela td::before{content:attr(data-l);display:block;font-family:"JetBrains Mono",monospace;font-size:.68rem;opacity:.75;}}
   @media (max-width:1080px){.nav-links a:not(.cta-nav){display:none;}}
@@ -932,29 +935,6 @@
             <div><div class="k">Sistema</div><div class="n">Win</div></div>
           </div>
         </div>
-
-        <div class="caps">
-          <div class="lbl">Já instalado, além dos 9 módulos</div>
-          <div class="chips">
-            <span class="chip">Consultas / RFQ</span><span class="chip">Cotações</span><span class="chip">Preços Padrão</span>
-            <span class="chip">Gestão Contratual</span><span class="chip">Análise de Riscos IA</span><span class="chip">Planeamento 4D</span>
-            <span class="chip">Curva-S</span><span class="chip">Estaleiro</span><span class="chip">KPIs & Carteira</span>
-            <span class="chip">QTO</span><span class="chip">COBie</span><span class="chip">IDS</span>
-            <span class="chip">Sustentabilidade</span><span class="chip">RTLS</span><span class="chip">Gestão documental</span>
-            <span class="chip">Multi-empresa</span><span class="chip">Pedido rápido com IA</span><span class="chip">App de obra (telemóvel)</span>
-            <span class="chip">Dossier da obra</span><span class="chip">Correspondência</span><span class="chip">Submissões ao Dono de Obra</span>
-            <span class="chip">Concursos públicos (BASE)</span><span class="chip">Remessas de projeto</span><span class="chip">ISO 19650</span>
-            <span class="chip">Autos por email</span><span class="chip">Agenda</span>
-            <span class="chip">Leitura das peças</span><span class="chip">Mapeamento de mapas</span><span class="chip">Requisitos do concurso</span>
-            <span class="chip">Divergências de medição</span><span class="chip">Medições por artigo</span><span class="chip">Peças da proposta</span>
-            <span class="chip">Faturas que entram e que saem</span><span class="chip">Conferência de faturas</span><span class="chip">Leitura do QR</span>
-            <span class="chip">Contas correntes</span><span class="chip">Tesouraria</span><span class="chip">CSV para a contabilidade</span>
-            <span class="chip">Revisão de preços</span><span class="chip">Índices do IMPIC</span><span class="chip">Registo da legislação</span>
-            <span class="chip">Painel da obra</span><span class="chip">Encargos contratuais</span><span class="chip">OREX-WBS</span>
-            <span class="chip">Impressões do estudo</span>
-            <span class="chip">Passaporte do produto (preparado)</span>
-          </div>
-        </div>
       </div>
 
       <div>
@@ -964,6 +944,9 @@
           <div class="row"><span class="v">1.262</span><span class="d">O registo da legislação: a aplicação confere sozinha se a lei da revisão mudou — e avisa</span><span class="dt">23 nov</span></div>
           <div class="row"><span class="v">1.261</span><span class="d">Revisão de preços em Tabelas: os índices, as fórmulas-tipo e as simulações</span><span class="dt">22 nov</span></div>
           <div class="row"><span class="v">1.260</span><span class="d">A revisão de preços da obra: o cálculo, os acertos e o rascunho de fatura</span><span class="dt">21 nov</span></div></div>
+      </div>
+    </div>
+    <div class="evo-baixo reveal">
         <details class="dobra solta"><summary><span class="code">DESDE JUNHO</span><span class="tit">Ver todos os marcos</span></summary><div class="vlog">
           <div class="row"><span class="v">1.259</span><span class="d">O boletim de materiais enche-se a partir da lista da obra</span><span class="dt">19 nov</span></div>
           <div class="row"><span class="v">1.256</span><span class="d">A fatura reconhece a encomenda, e o recurso liga-se ao produto</span><span class="dt">19 nov</span></div>
@@ -1008,7 +991,28 @@
           <div class="row"><span class="v">1.01</span><span class="d">Primeira versão em obra: presença, versões, sessões</span><span class="dt">7 jun</span></div>
         </div></details>
         <div class="vlog-note">Os marcos. Entre eles vão mais de duzentas versões — correções e afinações a pedido de quem usa.</div>
-      </div>
+        <div class="caps">
+          <div class="lbl">Já instalado, além dos 9 módulos</div>
+          <div class="chips">
+            <span class="chip">Consultas / RFQ</span><span class="chip">Cotações</span><span class="chip">Preços Padrão</span>
+            <span class="chip">Gestão Contratual</span><span class="chip">Análise de Riscos IA</span><span class="chip">Planeamento 4D</span>
+            <span class="chip">Curva-S</span><span class="chip">Estaleiro</span><span class="chip">KPIs & Carteira</span>
+            <span class="chip">QTO</span><span class="chip">COBie</span><span class="chip">IDS</span>
+            <span class="chip">Sustentabilidade</span><span class="chip">RTLS</span><span class="chip">Gestão documental</span>
+            <span class="chip">Multi-empresa</span><span class="chip">Pedido rápido com IA</span><span class="chip">App de obra (telemóvel)</span>
+            <span class="chip">Dossier da obra</span><span class="chip">Correspondência</span><span class="chip">Submissões ao Dono de Obra</span>
+            <span class="chip">Concursos públicos (BASE)</span><span class="chip">Remessas de projeto</span><span class="chip">ISO 19650</span>
+            <span class="chip">Autos por email</span><span class="chip">Agenda</span>
+            <span class="chip">Leitura das peças</span><span class="chip">Mapeamento de mapas</span><span class="chip">Requisitos do concurso</span>
+            <span class="chip">Divergências de medição</span><span class="chip">Medições por artigo</span><span class="chip">Peças da proposta</span>
+            <span class="chip">Faturas que entram e que saem</span><span class="chip">Conferência de faturas</span><span class="chip">Leitura do QR</span>
+            <span class="chip">Contas correntes</span><span class="chip">Tesouraria</span><span class="chip">CSV para a contabilidade</span>
+            <span class="chip">Revisão de preços</span><span class="chip">Índices do IMPIC</span><span class="chip">Registo da legislação</span>
+            <span class="chip">Painel da obra</span><span class="chip">Encargos contratuais</span><span class="chip">OREX-WBS</span>
+            <span class="chip">Impressões do estudo</span>
+            <span class="chip">Passaporte do produto (preparado)</span>
+          </div>
+        </div>
     </div>
   </div>
 </section>
