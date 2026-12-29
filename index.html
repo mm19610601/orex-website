@@ -334,6 +334,24 @@
   .evo .vlog{height:100%;display:flex;flex-direction:column;} .evo .vlog .row{flex:1;align-content:center;}
   .evo-baixo .caps{margin-top:34px;} .evo-baixo .caps .lbl{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:12px;}
   .comp{margin:28px 0 0;} .comp.topo{margin-top:0;} .offer-right .offer-perks{margin-bottom:26px;} .comp+.offer-perks{margin-top:8px;}
+  .tab{gap:18px;} .tab .r{text-align:right;}
+  .offer-top{grid-column:1/-1;padding:32px 50px 0;background:var(--paper-2);} .offer-top p{color:var(--ink-2);max-width:75ch;margin:12px 0 0;}
+  .offer-mid{padding:28px 50px;background:var(--paper-2);border-bottom:1px solid var(--line);} .offer-left .comp{margin-top:0;}
+  /* o numero da seccao fica a' vista enquanto se le */
+  @media (min-width:801px){.tab{position:sticky;top:58px;z-index:40;background:var(--paper);padding-top:12px;} .escura .tab{background:var(--ink);}}
+  @media (max-width:960px){.offer-left,.offer-top,.offer-mid{border:none;}.offer-left{padding-bottom:0;}}
+  @media (max-width:560px){.offer-top,.offer-mid{padding-left:26px;padding-right:26px;}}
+  /* a 11 cabe inteira num ecra de portatil */
+  @media (min-width:961px){
+    #beta{padding:0 0 16px;} #beta .tab{margin-bottom:14px;padding-bottom:10px;}
+    #beta .offer-card{grid-template-columns:1.12fr .9fr 1.1fr;}
+    #beta .offer-top{padding:18px 26px 12px;border-bottom:1px solid var(--line);} #beta h2{font-size:1.75rem;margin:0;} #beta .offer-top p{font-size:.92rem;line-height:1.45;margin-top:6px;max-width:none;}
+    #beta .offer-left,#beta .offer-mid,#beta .offer-right{padding:16px 24px;border-bottom:none;} #beta .offer-mid{border-right:1px solid var(--line);}
+    #beta .comp{font-size:1.02rem;} #beta .offer-perks li{padding:7px 0;font-size:.86rem;line-height:1.4;gap:10px;} #beta .offer-perks .chk{width:16px;height:16px;} #beta .offer-perks .chk::after{left:4px;top:1px;width:4px;height:8px;}
+    #beta .note{font-size:.82rem;line-height:1.45;margin-top:10px;}
+    #betaForm{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;} #betaForm>:not(.field){grid-column:1/-1;}
+    #beta .field{margin-bottom:12px;min-width:0;} #beta .field label{margin-bottom:3px;} #beta .field input,#beta .field select{padding:7px 11px;font-size:.9rem;} #beta .offer-right .btn-primary{padding:10px 16px;} #beta .fineprint{font-size:.72rem;line-height:1.4;margin:8px 0 0;}
+  }
   .em-obra{display:inline-block;margin-top:14px;font-size:.9rem;color:var(--ink-2);}
   @media (max-width:640px){.tabela table{min-width:0;} .tabela table,.tabela tbody,.tabela tr,.tabela th,.tabela td{display:block;width:auto!important;border-left:none;} .tabela thead{display:none;} .tabela tbody th{font-size:1.08rem;border-top:1px solid var(--ink);padding:18px 16px 8px;} .tabela tr:first-child th{border-top:none;} .tabela td{padding:9px 16px;} .tabela td::before{content:attr(data-l);display:block;font-family:"JetBrains Mono",monospace;font-size:.68rem;opacity:.75;}}
   @media (max-width:1080px){.nav-links a:not(.cta-nav){display:none;}}
@@ -1022,10 +1040,11 @@
   <div class="wrap">
     <div class="tab reveal"><div class="l"><span class="sheet-no exp">11</span><span class="ttl">Testar</span></div><div class="r">Um compromisso dos dois lados</div></div>
     <div class="offer-card reveal">
-      <div class="offer-left">
-        <span class="eyebrow">Convite a empresas de construção</span>
+      <div class="offer-top">
         <h2>Tu dás a obra. Nós damos a equipa.</h2>
         <p>A orex.ia é um protótipo a funcionar. Procuramos empresas de 1 a 8 milhões que se disponham a testá-lo <strong>numa obra ou num concurso a sério</strong>. A quem o fizer, assumimos um compromisso.</p>
+      </div>
+      <div class="offer-left">
         <h3 class="comp">O nosso compromisso contigo</h3>
         <ul class="offer-perks">
           <li><span class="chk"></span><span><strong>A equipa da orex.ia acompanha-te:</strong> no arranque, com os teus dados, e durante o teste.</span></li>
@@ -1033,22 +1052,24 @@
           <li><span class="chk"></span><span><strong>Tens sempre a última versão</strong> (Windows). O link segue por email, após uma validação rápida.</span></li>
           <li><span class="chk"></span><span><strong>Países de expressão portuguesa:</strong> a testers credíveis, distribuímos versão na moeda local.</span></li>
         </ul>
-        <p class="note">As condições do teste combinam-se contigo antes de começar. No fim, és tu que decides se continuas.</p>
       </div>
-      <div class="offer-right">
+      <div class="offer-mid">
         <h3 class="comp topo">O que te pedimos</h3>
         <ul class="offer-perks">
           <li><span class="chk"></span><span><strong>Um caso real:</strong> uma obra ou um concurso em curso.</span></li>
           <li><span class="chk"></span><span><strong>Alguém da tua equipa</strong> que use a orex.ia no dia a dia.</span></li>
           <li><span class="chk"></span><span><strong>Franqueza:</strong> dizer-nos o que serve, o que falha e o que falta.</span></li>
         </ul>
+        <p class="note">As condições do teste combinam-se contigo antes de começar. No fim, és tu que decides se continuas.</p>
+      </div>
+      <div class="offer-right">
         <form id="betaForm" novalidate>
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
           <div class="field"><label for="nome">Nome</label><input type="text" id="nome" name="Nome" placeholder="O teu nome" required /></div>
           <div class="field"><label for="empresa">Empresa</label><input type="text" id="empresa" name="Empresa" placeholder="Nome da empresa" required /></div>
           <div class="field"><label for="email">Email</label><input type="email" id="email" name="Email" placeholder="nome@empresa.pt" required /></div>
           <div class="field"><label for="perfil">Especialidade</label>
-            <select id="perfil" name="Especialidade" required><option value="" disabled selected>Seleciona uma opção</option><option>Empreiteiro geral</option><option>Estruturas</option><option>Instalações hidráulicas</option><option>Instalações elétricas</option><option>Outra</option></select>
+            <select id="perfil" name="Especialidade" required><option value="" disabled selected>Escolhe</option><option>Empreiteiro geral</option><option>Estruturas</option><option>Instalações hidráulicas</option><option>Instalações elétricas</option><option>Outra</option></select>
           </div>
           <button type="submit" class="btn btn-primary">Pedir acesso à orex.ia <span class="arrow">&rarr;</span></button>
           <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
