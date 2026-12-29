@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- orex.ia · site · v17 · 2026-12-29 -->
+<!-- orex.ia · site · v18 · 2026-12-29 -->
 <html lang="pt-PT">
 <head>
 <meta charset="UTF-8" />
@@ -352,12 +352,16 @@
     #beta .field{margin-bottom:12px;min-width:0;} #beta .field label{margin-bottom:3px;} #beta .field input,#beta .field select{padding:7px 11px;font-size:.9rem;} #beta .offer-right .btn-primary{padding:10px 16px;} #beta .fineprint{font-size:.72rem;line-height:1.4;margin:8px 0 0;}
   }
   .escura .note strong{color:var(--paper);}
-  .funciona{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;} .vlog.funciona .row{grid-template-columns:1fr auto;} .funciona .row:nth-child(7){border-top:none;} .funciona .row:nth-child(n+7){border-left:1px solid var(--line-2);} .funciona .d{color:var(--ink);}
+  .funciona{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(8,auto);grid-auto-flow:column;} .vlog.funciona .row{grid-template-columns:1fr auto;} .funciona .row:nth-child(9){border-top:none;} .funciona .row:nth-child(n+9){border-left:1px solid var(--line-2);} .funciona .d{color:var(--ink);}
   .hist{margin:10px 0 0;font-size:.88rem;color:var(--ink-2);}
   .field textarea{width:100%;padding:13px 14px;border:1px solid var(--line);background:#fff;font-family:"Inter",sans-serif;font-size:.96rem;color:var(--ink);resize:vertical;display:block;} .field textarea:focus{outline:none;border-color:var(--ink);}
-  @media (max-width:800px){.funciona{display:block;} .funciona .row:nth-child(7){border-top:1px solid var(--line-2);} .funciona .row:nth-child(n+7){border-left:none;} .vlog.funciona .row .dt{grid-column:auto;}}
+  @media (max-width:800px){.funciona{display:block;} .funciona .row:nth-child(9){border-top:1px solid var(--line-2);} .funciona .row:nth-child(n+9){border-left:none;} .vlog.funciona .row .dt{grid-column:auto;}}
   @media (min-width:961px){#beta #betaForm .larga{grid-column:1/-1;} #beta .field textarea{padding:7px 11px;font-size:.9rem;line-height:1.35;} #beta .offer-top{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:22px;padding:14px 26px 10px;} #beta .offer-top .piloto{color:var(--ink);margin:0;} #beta .offer-top p:last-child{flex-basis:100%;} #beta .field{margin-bottom:8px;} #beta .field textarea{padding:5px 11px;font-size:.85rem;line-height:1.3;} #beta .offer-left,#beta .offer-mid,#beta .offer-right{padding-top:14px;padding-bottom:12px;}}
   .offer-top .piloto{color:var(--ink);}
+  .colab-lig{background:none;border:none;padding:0;margin-top:10px;font:inherit;font-size:.8rem;color:var(--ink-2);text-decoration:underline;cursor:pointer;}
+  .colab-pe{padding:18px 22px;border-top:1px solid var(--line-2);}
+  #colab{width:min(440px,calc(100vw - 32px));border:1px solid var(--ink);background:var(--paper-2);color:var(--ink);padding:26px;} #colab::backdrop{background:rgba(15,15,13,.55);}
+  #colab h3{margin:0 0 8px;} #colab .intro{margin:0 0 18px;color:var(--ink-2);} #colab .accoes{display:flex;gap:10px;flex-wrap:wrap;}
   .em-obra{display:inline-block;margin-top:14px;font-size:.9rem;color:var(--ink-2);}
   @media (max-width:640px){.tabela table{min-width:0;} .tabela table,.tabela tbody,.tabela tr,.tabela th,.tabela td{display:block;width:auto!important;border-left:none;} .tabela thead{display:none;} .tabela tbody th{font-size:1.08rem;border-top:1px solid var(--ink);padding:18px 16px 8px;} .tabela tr:first-child th{border-top:none;} .tabela td{padding:9px 16px;} .tabela td::before{content:attr(data-l);display:block;font-family:"JetBrains Mono",monospace;font-size:.68rem;opacity:.75;}}
   @media (max-width:1080px){.nav-links a:not(.cta-nav){display:none;}}
@@ -527,11 +531,11 @@
     <!-- O PERCURSO DEITADO. Em pe eram cinco linhas e meia folha; deitado sao
          cinco colunas e quatro centimetros. O texto e o mesmo. -->
     <ol class="percurso reveal">
-      <li><span class="n">01</span><p>O concurso chega numa pasta com <b>centenas de ficheiros</b>, com nomes que ninguém combinou.</p></li>
-      <li><span class="n">02</span><p>O mapa de quantidades <b>escreve-se outra vez</b>, num Excel.</p></li>
-      <li><span class="n">03</span><p>Os preços vivem <b>noutro sítio</b>: no email, em PDF, na folha de alguém.</p></li>
-      <li><span class="n">04</span><p>Ganha-se a obra — e <b>escreve-se tudo de novo</b>.</p></li>
-      <li><span class="n">05</span><p>No fim do mês: <b>onde é que o dinheiro se foi?</b></p></li>
+      <li><span class="n">01</span><p>O orçamentista passa o mapa de quantidades, do PDF do concurso, <b>para um Excel</b>.</p></li>
+      <li><span class="n">02</span><p>Quem faz as consultas copia os mesmos artigos <b>para o email</b> de cada fornecedor.</p></li>
+      <li><span class="n">03</span><p>Quem fecha a proposta escreve-os outra vez, com os preços, <b>no modelo do dono de obra</b>.</p></li>
+      <li><span class="n">04</span><p>Ganha-se a obra, e o diretor de obra passa-os <b>para a folha de controlo dele</b>.</p></li>
+      <li><span class="n">05</span><p>No fim do mês, quem mede os trabalhos volta a escrevê-los <b>no auto</b>.</p></li>
     </ol>
 
     <!-- A PROVA. Numeros medidos a 01-10-2026 num dossier de concurso que o
@@ -757,11 +761,11 @@
       </div>
       </details>
 
-      <details class="dobra" id="localizacao"><summary><span class="code">LOCALIZAÇÃO / RTLS</span><span class="tit">Onde está cada pessoa, em tempo real.</span></summary>
+      <details class="dobra" id="localizacao"><summary><span class="code">LOCALIZAÇÃO / RTLS</span><span class="tit">Onde está cada pessoa, em tempo real: demonstrador em preparação.</span></summary>
       <div class="band">
         <div>
-          <p><strong>RTLS</strong> (Real-Time Locating System) mostra, a cada momento, a posição de pessoas, equipamentos e materiais na obra — para segurança (zonas de risco, evacuações), proteger equipamento e medir deslocações.</p>
-          <p class="note">Há localização de pessoas integrada nas obras (por GPS) num mapa; a seguir, equipamentos e materiais e o RTLS interior (antenas).</p>
+          <p><strong>RTLS</strong> (Real-Time Locating System) vai mostrar, a cada momento, a posição de pessoas, equipamentos e materiais na obra — para segurança (zonas de risco, evacuações), proteger equipamento e medir deslocações.</p>
+          <p class="note"><strong>Demonstrador em preparação:</strong> primeiro as pessoas, por GPS, no mapa da obra; depois, equipamentos e materiais e o RTLS interior (antenas).</p>
         </div>
         <div class="diag">
           <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Antenas nos cantos da obra a localizar etiquetas em pessoas e equipamentos">
@@ -819,7 +823,7 @@
       <div><span class="n">FOTOGRAFIAS</span><p>Ficam <b>de imediato na pasta da obra</b>, com a data e o sítio onde foram tiradas.</p></div>
       <div><span class="n">DOCUMENTOS</span><p>Fotografa-se a <b>fatura ou a guia</b> à chegada do material. Segue para conferência no escritório.</p></div>
       <div><span class="n">AGENDA</span><p>O que está marcado e o que aconteceu, <b>na mesma linha de tempo</b>.</p></div>
-      <div><span class="n">LOCALIZAÇÃO</span><p>Onde está a equipa, por GPS, <b>no mapa da obra</b>.</p></div>
+      <div><span class="n">LOCALIZAÇÃO</span><p><b>Demonstrador em preparação:</b> vai mostrar onde está a equipa, por GPS, no mapa da obra.</p></div>
     </div>
     <div class="hero-cta reveal"><a href="/app/" class="btn claro">Ligar o telemóvel</a><a href="/agenda/" class="btn contorno">Abrir a agenda</a></div>
   </div>
@@ -933,20 +937,23 @@
     </div>
 
     <div class="vlog funciona reveal">
+      <div class="row"><span class="d">Orçamentação: composições e proposta em PDF</span><span class="dt">junho de 2026</span></div>
       <div class="row"><span class="d">Consultas a fornecedores</span><span class="dt">junho de 2026</span></div>
       <div class="row"><span class="d">Gestão de obra</span><span class="dt">junho de 2026</span></div>
-      <div class="row"><span class="d">Localização em tempo real, RTLS (demonstrador)</span><span class="dt">junho de 2026</span></div>
       <div class="row"><span class="d">Modelo BIM (IFC) e COBie</span><span class="dt">junho de 2026</span></div>
       <div class="row"><span class="d">Preços padrão</span><span class="dt">junho de 2026</span></div>
       <div class="row"><span class="d">App de obra no telemóvel, por QR e sem rede</span><span class="dt">agosto de 2026</span></div>
       <div class="row"><span class="d">Dossier da obra</span><span class="dt">agosto de 2026</span></div>
       <div class="row"><span class="d">Concursos públicos do Portal BASE</span><span class="dt">agosto de 2026</span></div>
       <div class="row"><span class="d">Mapa de quantidades importado inteiro</span><span class="dt">agosto de 2026</span></div>
+      <div class="row"><span class="d">Contas correntes e tesouraria</span><span class="dt">setembro de 2026</span></div>
       <div class="row"><span class="d">Conferência das faturas que entram</span><span class="dt">novembro de 2026</span></div>
       <div class="row"><span class="d">Revisão de preços da obra</span><span class="dt">novembro de 2026</span></div>
       <div class="row"><span class="d">Captura de faturas e guias pelo telemóvel</span><span class="dt">dezembro de 2026</span></div>
+      <div class="row"><span class="d">Leitura do QR das faturas</span><span class="dt">dezembro de 2026</span></div>
+      <div class="row"><span class="d">Custos por atividade, recurso e encomenda</span><span class="dt">dezembro de 2026</span></div>
     </div>
-    <p class="note reveal"><strong>Em desenvolvimento:</strong> compras tratadas por agentes; aviso de preço envelhecido e pedido de cotação nos preços padrão.</p>
+    <p class="note reveal"><strong>Em desenvolvimento:</strong> compras tratadas por agentes; aviso de preço envelhecido e pedido de cotação nos preços padrão; localização em tempo real, RTLS (demonstrador em preparação).</p>
     <p class="hist reveal"><a href="/historico/">Ver o histórico completo</a></p>
   </div>
 </section>
@@ -958,20 +965,20 @@
       <div class="offer-top">
         <h2>Tu dás a obra. Nós damos a equipa.</h2>
         <p class="piloto"><strong>Programa piloto 2027 — cinco empresas, uma obra cada.</strong></p>
-        <p>Procuramos empresas de 1 a 10 milhões que se disponham a testar a orex.ia <strong>numa obra ou num concurso a sério</strong>. A quem o fizer, assumimos um compromisso.</p>
+        <p>Procuramos empresas de 1 a 10 milhões que se disponham a testar a orex.ia <strong>numa obra a sério</strong>. A quem o fizer, assumimos um compromisso.</p>
       </div>
       <div class="offer-left">
         <h3 class="comp">O nosso compromisso contigo</h3>
         <ul class="offer-perks">
           <li><span class="chk"></span><span><strong>A equipa da orex.ia acompanha-te:</strong> no arranque, com os teus dados, e durante o teste.</span></li>
           <li><span class="chk"></span><span><strong>Ouvimos quem usa:</strong> linha aberta às tuas sugestões, e decides connosco o que entra primeiro.</span></li>
-          <li><span class="chk"></span><span><strong>Tens sempre a última versão</strong> (Windows). O link segue por email, após uma validação rápida.</span></li>
+          <li><span class="chk"></span><span><strong>Tens sempre a última versão</strong> (Windows).</span></li>
         </ul>
       </div>
       <div class="offer-mid">
         <h3 class="comp topo">O que te pedimos</h3>
         <ul class="offer-perks">
-          <li><span class="chk"></span><span><strong>Um caso real:</strong> uma obra ou um concurso em curso.</span></li>
+          <li><span class="chk"></span><span><strong>Um caso real:</strong> uma obra em curso ou a iniciar.</span></li>
           <li><span class="chk"></span><span><strong>Alguém da tua equipa</strong> que use a orex.ia no dia a dia.</span></li>
           <li><span class="chk"></span><span><strong>Franqueza:</strong> dizer-nos o que serve, o que falha e o que falta.</span></li>
         </ul>
@@ -991,6 +998,7 @@
           <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
           <p class="fineprint">Cada candidatura é analisada e respondida pessoalmente. A ligação de descarga segue por email depois da validação.</p>
         </form>
+        <button type="button" class="colab-lig" data-colab>Disponível para colaborar</button>
       </div>
     </div>
   </div>
@@ -1005,8 +1013,22 @@
       <div class="cell"><div class="k">Folha</div><div class="v">01 / 11</div></div>
       <div class="cell"><div class="k">Contacto</div><div class="v mono">beta@orexerp.pt</div></div>
     </div>
+    <div class="colab-pe"><button type="button" class="btn btn-ghost" data-colab>Disponível para colaborar</button></div>
   </div>
 </footer>
+
+<dialog id="colab" aria-labelledby="colabTit">
+  <h3 id="colabTit">Disponível para colaborar</h3>
+  <p class="intro">Queres colaborar com a orex.ia? Deixa o teu contacto e falamos contigo.</p>
+  <form id="colabForm" novalidate>
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
+    <div class="field"><label for="cnome">Nome</label><input type="text" id="cnome" name="Nome" autocomplete="name" required /></div>
+    <div class="field"><label for="cemail">Email</label><input type="email" id="cemail" name="Email" autocomplete="email" required /></div>
+    <div class="accoes"><button type="submit" class="btn btn-primary">Enviar</button><button type="button" class="btn btn-ghost" id="colabFechar">Fechar</button></div>
+    <p class="fineprint">Usamos estes dados só para te contactar sobre a colaboração.</p>
+    <div class="form-msg" id="colabMsg" role="status" aria-live="polite"></div>
+  </form>
+</dialog>
 
 <script>
   // uma ligação para uma secção dobrada abre-a
@@ -1027,8 +1049,25 @@
       await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:new URLSearchParams({Nome:nome,Empresa:empresa,Email:email,Especialidade:perfil,Processo:form.Processo.value.trim(),_honey:honey}).toString()});
     }catch(e){}
     msg.className='form-msg ok';msg.style.display='';
-    msg.textContent='Obrigado, '+nome+'! Recebemos o teu pedido — enviamos-te o link de descarga por email, após uma validação rápida.';
+    msg.textContent='Obrigado, '+nome+'! Recebemos a tua candidatura. Respondemos-te pessoalmente, por email.';
     form.reset();btn.disabled=false;
+  });
+
+  // «Disponível para colaborar»: formulário à parte, pelo mesmo envio do piloto.
+  // O Tipo é o que deixa o script da conta Google distinguir os dois.
+  const colab=document.getElementById('colab'),cform=document.getElementById('colabForm'),cmsg=document.getElementById('colabMsg');
+  document.querySelectorAll('[data-colab]').forEach(b=>b.addEventListener('click',()=>{cmsg.className='form-msg';colab.showModal();}));
+  document.getElementById('colabFechar').addEventListener('click',()=>colab.close());
+  cform.addEventListener('submit',async(ev)=>{
+    ev.preventDefault();
+    const nome=cform.Nome.value.trim(),email=cform.Email.value.trim();
+    if(!nome||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){cmsg.className='form-msg err';cmsg.textContent='Preenche o nome e um email válido.';return;}
+    const btn=cform.querySelector('button[type=submit]');btn.disabled=true;
+    try{
+      await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:new URLSearchParams({Tipo:'Colaboracao',Nome:nome,Email:email,_honey:cform._honey.value}).toString()});
+      cmsg.className='form-msg ok';cmsg.textContent='Obrigado. Entramos em contacto contigo.';cform.reset();
+    }catch(e){cmsg.className='form-msg err';cmsg.textContent='Não foi possível enviar. Tenta outra vez.';}
+    btn.disabled=false;
   });
 </script>
 </body>
