@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>OREX — As ferramentas das grandes, na tua equipa</title>
-<meta name="description" content="OREX junta concursos públicos, orçamentação, BIM, fornecedores, obra, documentos, financeiro e fiscalização num só lugar, com IA — para uma equipa pequena produzir como as grandes. Programa-piloto: 6 meses grátis." />
+<title>orex.ia — Plataforma Inteligente da Construção</title>
+<meta name="description" content="orex.ia é a Plataforma Inteligente da Construção: concurso, orçamento, compras, obra, custos e faturas ligados, com IA e telemóvel. Protótipo à procura de empresas para testar em situação real: 6 meses grátis." />
 <!-- Formulario (Nome/Empresa/Email/Especialidade) faz POST no-cors para um Apps Script (/exec) que envia email a beta@orexerp.pt; a seguir arranca a descarga do bucket publico Supabase (chave fixa OREX-ERP-Setup-latest.exe). Figura = ilustracao SVG. -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -301,6 +301,37 @@
   }
   @media (max-width:560px){ .percurso{grid-template-columns:1fr;gap:10px;} }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.reveal{opacity:1;transform:none;}.draw{stroke-dashoffset:0;}}
+
+  /* -- orex.ia · PIC -- */
+  .wm{font-family:"Archivo Expanded","Archivo",sans-serif;font-weight:900;font-size:1.35rem;letter-spacing:-.02em;line-height:1;display:inline-block;}
+  .wm i{font-style:normal;opacity:.55;} nav .wm{color:var(--paper);} .platform .wm{margin-bottom:18px;} .brandcell .wm{margin-bottom:12px;}
+  .nav-links{gap:22px;} section{padding:72px 0;} [id]{scroll-margin-top:58px;}
+  .note{font-size:.88rem;color:var(--ink-2);line-height:1.55;max-width:75ch;margin:20px 0 0;}
+  .txt{color:var(--ink-2);margin-top:18px;}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);}
+  .ganhos{list-style:none;margin:14px 0 0;padding:0;} .ganhos li{padding:11px 0;border-top:1px solid var(--line-2);color:var(--ink-2);line-height:1.45;} .ganhos li:first-child{border-top:none;} .ganhos b{color:var(--ink);}
+  .tempo{border:1px solid var(--ink);background:var(--paper-2);padding:28px 30px;margin-top:22px;}
+  .tempo .lbl{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);}
+  .tempo-g{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:18px;} .tempo-g b.exp{display:block;font-weight:900;font-size:2.1rem;line-height:1;margin-bottom:10px;} .tempo-g span{color:var(--ink-2);font-size:.94rem;line-height:1.5;display:block;} .tempo-g strong{color:var(--ink);}
+  .escura{background:var(--ink);color:var(--paper);} .escura .tab{border-color:rgba(255,255,255,.3);} .escura .tab .ttl,.escura .tab .r{color:#b5b5ab;} .escura .sec-head p,.escura .note{color:#c7c7bf;}
+  .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.2);} .passos.quatro{grid-template-columns:repeat(4,1fr);}
+  .passos>div{background:var(--ink);padding:26px 24px;} .passos p{color:#c7c7bf;margin:10px 0 0;font-size:.95rem;} .passos p b{color:var(--paper);} .passos h3{margin-top:12px;} .passos .n,.cadeia .n{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;}
+  .passos .n{color:#b5b5ab;} .btn.claro{background:var(--paper);color:var(--ink);} .btn.contorno{color:var(--paper);border:1px solid rgba(255,255,255,.4);}
+  .cadeia{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-bottom:26px;} .cadeia>div{border:1px solid var(--ink);background:var(--paper-2);padding:20px 22px;position:relative;} .cadeia b{display:block;margin-top:8px;font-size:1.08rem;} .cadeia p{margin:6px 0 0;color:var(--ink-2);font-size:.93rem;line-height:1.5;}
+  .cadeia>div:not(:last-child)::after{content:"\2192";position:absolute;right:-26px;top:50%;transform:translateY(-50%);font-size:1.2rem;}
+  .dobra{grid-column:1/-1;background:var(--paper-2);} .dobra summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:230px 1fr 24px;gap:18px;align-items:center;padding:20px 28px;} .dobra summary::-webkit-details-marker{display:none;}
+  .dobra summary:hover{background:#fff;} .dobra summary::after{content:"+";font-family:"JetBrains Mono",monospace;font-size:1.3rem;text-align:right;} .dobra[open] summary::after{content:"\2212";}
+  .dobra .code{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.1em;} .dobra .tit{font-family:"Archivo",sans-serif;font-weight:700;font-size:1.08rem;line-height:1.25;}
+  .dobra .band{border:none;border-top:1px solid var(--line);padding:30px 28px;} #custos .dobra,.dobra.solta{border:1px solid var(--line);margin-top:22px;} .dobra .quando{border:none;border-top:1px solid var(--line);}
+  .dobra .vlog{border:none;border-top:1px solid var(--line);}
+  .seguir{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:var(--paper);} .seguir>div{padding:30px 28px;} .seguir>div+div{border-left:1px solid rgba(255,255,255,.2);} .seguir .code{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;color:#b5b5ab;} .seguir h3{margin:12px 0 10px;} .seguir p{color:#c7c7bf;font-size:.94rem;} .seguir .pill{font-family:"JetBrains Mono",monospace;font-size:.68rem;border:1px solid rgba(255,255,255,.34);padding:6px 12px;display:inline-block;}
+  .caixa{border:1px solid var(--ink);background:var(--paper-2);padding:18px 26px;font-family:"JetBrains Mono",monospace;font-size:.84rem;} .caixa div{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-top:1px solid var(--line-2);} .caixa div:first-child{border-top:none;}
+  .tabela{overflow-x:auto;border:1px solid var(--ink);background:var(--paper-2);} .tabela table{border-collapse:collapse;width:100%;min-width:860px;font-size:.92rem;line-height:1.4;} .tabela th,.tabela td{padding:14px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--line-2);border-left:1px solid var(--line-2);} .tabela tr>:first-child{border-left:none;} .tabela thead th{border-top:none;font-family:"Archivo",sans-serif;} .tabela tbody th{width:170px;} .tabela td{color:var(--ink-2);} .tabela .nos{background:var(--ink);color:var(--paper);border-color:rgba(255,255,255,.18);}
+  .em-obra{display:inline-block;margin-top:14px;font-size:.9rem;color:var(--ink-2);}
+  @media (max-width:640px){.tabela table{min-width:0;} .tabela table,.tabela tbody,.tabela tr,.tabela th,.tabela td{display:block;width:auto!important;border-left:none;} .tabela thead{display:none;} .tabela tbody th{font-size:1.08rem;border-top:1px solid var(--ink);padding:18px 16px 8px;} .tabela tr:first-child th{border-top:none;} .tabela td{padding:9px 16px;} .tabela td::before{content:attr(data-l);display:block;font-family:"JetBrains Mono",monospace;font-size:.68rem;opacity:.75;}}
+  @media (max-width:1080px){.nav-links a:not(.cta-nav){display:none;}}
+  @media (max-width:960px){.passos,.passos.quatro{grid-template-columns:1fr 1fr;}.cadeia,.tempo-g{grid-template-columns:1fr;}.cadeia>div:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:auto;bottom:-30px;transform:none;}.dobra summary{grid-template-columns:1fr 24px;gap:6px 14px;}.dobra .code{grid-column:1;}.dobra .tit{grid-column:1;}.dobra summary::after{grid-column:2;grid-row:1/3;}section{padding:56px 0;}}
+  @media (max-width:560px){.duas,.passos,.passos.quatro,.seguir{grid-template-columns:1fr;}.seguir>div+div{border-left:none;border-top:1px solid rgba(255,255,255,.2);}.vlog .row{grid-template-columns:50px 1fr;}.vlog .row .dt{grid-column:2;}}
 </style>
 </head>
 <body>
@@ -309,20 +340,16 @@
 
 <nav>
   <div class="wrap nav-in">
-    <img class="logo" src="data:image/png;base64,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" alt="OREX" />
+    <span class="wm" role="img" aria-label="orex.ia">orex<i>.ia</i></span>
     <div class="nav-links">
-      <a href="#problema">O problema</a>
+      <a href="#ganhas">O que ganhas</a>
+      <a href="#amanha">Começar amanhã</a>
+      <a href="#custos">Custos</a>
       <a href="#modulos">O que faz</a>
-      <a href="#porque">Porquê</a>
-      <a href="#paraquem">Para quem</a>
-      <a href="#evolucao">Evolução</a>
-      <!-- A app de obra e' publica de proposito: sem o QR de emparelhamento nao
-           alcanca nada, e quem a instala antes de ter o codigo ja a tem pronta
-           quando o receber. -->
-      <a href="/app/">App de obra</a>
-      <a href="/agenda/">Agenda</a>
+      <a href="#comparar">Comparar</a>
+      <a href="#telemovel">Telemóvel</a>
       <a href="/orexia/">Serviços</a>
-      <a class="cta-nav btn btn-primary" href="#beta">Descarregar</a>
+      <a class="cta-nav btn btn-primary" href="#beta">Testar</a>
     </div>
   </div>
 </nav>
@@ -330,14 +357,15 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">Futuro · IA · mais produção</span>
+      <span class="eyebrow">Plataforma Inteligente da Construção · PIC</span>
       <h1>As ferramentas das grandes,<br><span class="u">na tua equipa.</span></h1>
-      <p class="lead">Junta tudo o que uma obra precisa num só lugar e põe a IA a trabalhar por ti — para uma equipa pequena produzir como as grandes, sem contratar mais gente.</p>
+      <p class="lead">A <strong>orex.ia</strong> liga o concurso, o orçamento, as compras, a obra e as faturas. O que se escreve uma vez serve até à conta final, e uma equipa pequena produz mais sem contratar mais gente.</p>
       <div class="hero-cta">
-        <a href="#beta" class="btn btn-primary">Ser dos primeiros — 6 meses grátis <span class="arrow">&rarr;</span></a>
-        <a href="#modulos" class="btn btn-ghost">Ver o que faz</a>
+        <a href="#beta" class="btn btn-primary">Testar na tua empresa — 6 meses grátis <span class="arrow">&rarr;</span></a>
+        <a href="#ganhas" class="btn btn-ghost">Ver o que ganhas</a>
       </div>
-      <div class="hero-note"><span class="dot"></span> Feito para empresas de construção de 1 a 8 milhões.</div>
+      <div class="hero-note"><span class="dot"></span> Protótipo a funcionar. Procuramos empresas de 1 a 8 milhões para o testar em obra.</div>
+      <a class="em-obra" href="/app/">Estás em obra? <b>Ligar o telemóvel &rarr;</b></a>
     </div>
 
     <div class="plate">
@@ -437,7 +465,7 @@
         </g>
       </svg>
       <div class="mini" aria-hidden="true">
-        <div class="t">Obra · margem</div>
+        <div class="t">Exemplo · margem</div>
         <div class="n">+12,4%</div>
         <div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:80%"></i><i style="height:66%"></i><i style="height:100%"></i></div>
       </div>
@@ -489,12 +517,12 @@
         </div>
       </div>
       <div class="resposta">
-        <h3>O OREX resolve isto de uma maneira simples.</h3>
+        <h3>A orex.ia resolve isto de uma maneira simples.</h3>
         <p>Não é falta de método — é o método estar repartido por sete ficheiros que não falam uns
         com os outros. Aqui a informação entra <b>uma vez</b> e acompanha a obra do concurso à
-        factura, e cada decisão fica escrita <b>ao lado do número</b>.</p>
+        fatura, e cada decisão fica escrita <b>ao lado do número</b>.</p>
         <div class="hero-cta">
-          <a href="#modulos" class="btn btn-primary">Ver como <span class="arrow">&rarr;</span></a>
+          <a href="#ganhas" class="btn btn-primary">Ver como <span class="arrow">&rarr;</span></a>
           <a href="#beta" class="btn btn-ghost">6 meses grátis</a>
         </div>
       </div>
@@ -502,59 +530,105 @@
   </div>
 </section>
 
-<section class="obra-entrada" style="background:var(--ink,#0F0F0D);color:#fff;padding:18px 0">
-  <div class="wrap" style="display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-    <div style="min-width:min(420px,100%)">
-      <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:4px">Estás em obra?</div>
-      <div style="font-size:19px;font-weight:700;line-height:1.3">Regista o teu telemóvel e manda fotografias da obra</div>
-      <div style="font-size:13.5px;opacity:.72;margin-top:6px;line-height:1.55">
-        A fotografia que tiras fica <b>de imediato arrumada na pasta da obra</b>, dentro da
-        aplicação — com a data e o sítio onde foi tirada. Sem rede também funciona: fica no
-        telemóvel e sobe quando houver.
+<section id="ganhas">
+  <div class="wrap">
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">01</span><span class="ttl">O que ganhas</span></div><div class="r">Produção e tempo</div></div>
+    <div class="sec-head reveal">
+      <h2>Menos horas a copiar. Mais horas a decidir.</h2>
+      <p>Orçamentação, BIM, obra e financeiro no mesmo sítio: o que as grandes construtoras têm, sem a estrutura delas.</p>
+    </div>
+    <div class="duas reveal">
+      <div class="value"><div class="vn">PARA A EMPRESA</div>
+        <ul class="ganhos">
+          <li><b>Responde a mais concursos</b> com a mesma equipa.</li>
+          <li><b>Vê o custo da obra enquanto ainda dá para corrigir</b>, e não no fecho.</li>
+          <li><b>Confere cada fatura com a encomenda</b> antes de a pagar.</li>
+          <li><b>O que se aprende numa obra fica</b> na empresa, e não na folha de alguém.</li>
+        </ul></div>
+      <div class="value"><div class="vn">PARA QUEM TRABALHA NELA</div>
+        <ul class="ganhos">
+          <li><b>Não volta a escrever</b> o mapa, os preços nem a obra ganha.</li>
+          <li><b>Encontra o documento</b> no sítio dele, sem abrir vinte pastas.</li>
+          <li><b>Trata da obra na obra:</b> fotografa, e está entregue.</li>
+          <li><b>A última palavra é sua:</b> a orex.ia propõe e avisa, a pessoa decide.</li>
+        </ul></div>
+    </div>
+    <div class="tempo reveal">
+      <div class="lbl">O tempo, com a conta à vista</div>
+      <div class="tempo-g">
+        <div><b class="exp">≈ 24 h</b><span>de digitação que não se faz: <strong>2 860 linhas</strong> de mapas de quantidades importadas, a 30 segundos por linha.</span></div>
+        <div><b class="exp">≈ 21 h</b><span>de abrir e arrumar ficheiros: <strong>1 272 documentos</strong> de concurso reconhecidos por regra, a 1 minuto cada.</span></div>
+        <div><b class="exp">1 vez</b><span>é quantas se escreve um artigo: do <strong>estudo</strong> passa à <strong>obra</strong>, à <strong>encomenda</strong> e à <strong>fatura</strong>.</span></div>
       </div>
-    </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a href="/app/" style="background:#fff;color:#0F0F0D;font-weight:700;font-size:15px;
-         padding:13px 26px;border-radius:8px;text-decoration:none;white-space:nowrap">
-        📱 Ligar o telemóvel
-      </a>
-      <a href="/agenda/" style="background:transparent;color:#fff;font-weight:700;font-size:15px;
-         padding:13px 22px;border-radius:8px;text-decoration:none;white-space:nowrap;
-         border:1px solid rgba(255,255,255,.35)">
-        🗓 Agenda
-      </a>
+      <p class="note">As quantidades são medidas em concursos reais. O tempo por linha e por ficheiro é um pressuposto nosso: troca-o pelo teu. O ganho na tua empresa mede-se contigo, no teste.</p>
     </div>
   </div>
 </section>
 
-<section class="metricsec">
+<section id="amanha" class="escura">
   <div class="wrap">
-    <div class="metrics reveal">
-      <div class="metric"><div class="val exp">1</div><div class="dim"><span class="tk"></span><span class="ln"></span><span class="tk"></span></div><div class="cap">Uma só plataforma</div></div>
-      <div class="metric"><div class="val exp">IA</div><div class="dim"><span class="tk"></span><span class="ln"></span><span class="tk"></span></div><div class="cap">Em cada passo</div></div>
-      <div class="metric"><div class="val exp">3<span class="u"> SO</span></div><div class="dim"><span class="tk"></span><span class="ln"></span><span class="tk"></span></div><div class="cap">Windows · Linux · macOS</div></div>
-      <div class="metric"><div class="val exp">6<span class="u"> meses</span></div><div class="dim"><span class="tk"></span><span class="ln"></span><span class="tk"></span></div><div class="cap">Grátis para os primeiros</div></div>
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">02</span><span class="ttl">Começar amanhã</span></div><div class="r">Ao teu ritmo</div></div>
+    <div class="sec-head reveal">
+      <h2>Começa amanhã, a trabalhar como sempre fizeste.</h2>
+      <p>A orex.ia tem lugar para todos os modelos da construção, do concurso à conta final. Mas não tens de os usar todos: usas o que já conheces e avanças quando fizer falta ou te interessar.</p>
     </div>
+    <div class="passos reveal">
+      <div><span class="n">AMANHÃ</span><h3>Trazes o que tens</h3><p>O mapa em Excel ou PDF, ou o modelo IFC. Orçamentas e tiras a proposta em PDF.</p></div>
+      <div><span class="n">QUANDO PRECISARES</span><h3>Ligas mais um passo</h3><p>As consultas aos fornecedores, a obra e os autos, o telemóvel. O que já lá está serve.</p></div>
+      <div><span class="n">QUANDO TE INTERESSAR</span><h3>Vais mais longe</h3><p>O controlo de custos por atividade, o BIM 4D/5D, a revisão de preços, a IA.</p></div>
+    </div>
+    <p class="note reveal">A contabilidade fica onde está. A orex.ia não a substitui: controla o custo da obra e entrega os dados em CSV.</p>
   </div>
 </section>
 
-<section id="porque">
+<section id="custos">
   <div class="wrap">
-    <div class="tab reveal"><div class="l"><span class="sheet-no exp">01</span><span class="ttl">Porquê o OREX</span></div><div class="r">A ideia</div></div>
-    <div class="values reveal">
-      <div class="value"><div class="vn">01</div><h3>Ferramentas de grande</h3><p>Orçamentação, BIM, obra e financeiro — o que as grandes construtoras têm, sem a estrutura delas.</p></div>
-      <div class="value"><div class="vn">02</div><h3>IA a trabalhar por ti</h3><p>Lê, sugere, calcula e prepara documentos. A regra decide primeiro; a IA fica com o que sobra — e o custo diz-se antes de correr.</p></div>
-      <div class="value"><div class="vn">03</div><h3>Mais produção</h3><p>O que demorava dias resolve-se no mesmo sítio, com tudo ligado de ponta a ponta.</p></div>
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">03</span><span class="ttl">Financeiro e custos</span></div><div class="r">Onde está o dinheiro</div></div>
+    <div class="sec-head reveal">
+      <h2>Saber o custo da obra hoje, e não no fim.</h2>
+      <p>Cada documento prova uma coisa diferente. É isso que impede que o mesmo euro conte duas vezes.</p>
     </div>
+    <div class="cadeia reveal">
+      <div><span class="n">ENCOMENDA</span><b>O que se combinou</b><p>Quantidade, preço e desconto, por obra e por artigo.</p></div>
+      <div><span class="n">GUIA OU AUTO</span><b>O que chegou ou se mediu</b><p>A guia dá quantidades e não é custo. O auto reconhece o trabalho.</p></div>
+      <div><span class="n">FATURA</span><b>O valor definitivo</b><p>Confere com a encomenda e vai ao custo da obra, sem IVA.</p></div>
+    </div>
+    <div class="modules reveal">
+      <div class="mod"><div class="top"><span class="code">ATIVIDADES</span></div><h3>Previsto e real, artigo a artigo</h3><p>Cada atividade do mapa mostra o que se previu e o que já custou, com os documentos de onde saiu cada valor. O que não tem atividade aparece «por classificar»: nada se esconde.</p></div>
+      <div class="mod"><div class="top"><span class="code">RECURSOS</span></div><h3>Quantidade, preço e custo</h3><p>Três pares por recurso, previsto e real. Vê-se se o desvio veio de se gastar mais ou de se pagar mais caro. A mão de obra entra ao lado dos materiais.</p></div>
+      <div class="mod"><div class="top"><span class="code">ENCOMENDAS</span></div><h3>Contratado, recebido, por executar</h3><p>A fatura liga-se à linha da encomenda. O preço valida-se até 3% de diferença; acima disso, pede uma pessoa. A quantidade confirma-a sempre alguém.</p></div>
+    </div>
+    <details class="dobra" id="financeiro"><summary><span class="code">FINANCEIRO</span><span class="tit">O dinheiro da obra, nos dois sentidos: ver em pormenor</span></summary>
+      <div class="band">
+        <div>
+          <p><strong>O que entra:</strong> a fatura do fornecedor chega por email ou por fotografia e é lida — pelo <strong>QR</strong> quando o tem, pela regra a seguir, e só o que sobra vai à IA. Fica numa folha de conferência onde se confirma o emitente, as linhas e o imposto, imputa-se <strong>à obra e ao artigo</strong>, e passa a contar no custo.</p>
+          <p><strong>O que sai:</strong> a fatura ao dono de obra <strong>nasce dos autos</strong>, com o cliente e a conta certos e as duas retenções pelo nome que têm. Sai em PDF — ou em CSV para a contabilidade.</p>
+          <p>Contas correntes de cliente e de fornecedor, pagamentos e tesouraria, ligados às obras e às encomendas. E o que tens na contabilidade não se perde: a orex.ia <strong>produz os documentos ou integra-se com os programas do mercado</strong>.</p>
+          <p class="note">A integração com cada programa de contabilidade é configurada caso a caso.</p>
+        </div>
+        <div class="diag">
+          <div class="ledger">
+            <div><span>Faturas que entram</span><b>&#10003;</b></div>
+            <div><span>Leitura do QR</span><b>&#10003;</b></div>
+            <div><span>Conferência linha a linha</span><b>&#10003;</b></div>
+            <div><span>Imputação à obra e ao artigo</span><b>&#10003;</b></div>
+            <div><span>Faturas ao dono de obra</span><b>&#10003;</b></div>
+            <div><span>Contas correntes e tesouraria</span><b>&#10003;</b></div>
+            <div><span>CSV para a contabilidade</span><b>&#10003;</b></div>
+            <div><span>Integração contabilidade</span><b>&#8646;</b></div>
+          </div>
+        </div>
+      </div>
+      </details>
   </div>
 </section>
 
 <section id="modulos">
   <div class="wrap">
-    <div class="tab reveal"><div class="l"><span class="sheet-no exp">02</span><span class="ttl">O que faz</span></div><div class="r">Capacidades</div></div>
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">04</span><span class="ttl">O que faz</span></div><div class="r">Capacidades</div></div>
     <div class="sec-head reveal">
       <h2>Do concurso à conta final.</h2>
-      <p>Cada peça alimenta a seguinte: o concurso vira proposta, a proposta vira obra, a obra vira custos — e o dinheiro fecha o círculo, das facturas que entram à revisão de preços e à conta final.</p>
+      <p>Cada passo alimenta o seguinte: o concurso vira proposta, a proposta vira obra, a obra vira custos. Abre só o que te interessa.</p>
     </div>
     <div class="modules reveal">
       <div class="mod"><div class="top"><span class="code">ORÇAMENTOS</span><span class="idx">01</span></div><h3>Orçamentação</h3><p>Composições, valores, KPIs e proposta em PDF. Importa de Excel, PDF e BIM.</p></div>
@@ -563,17 +637,16 @@
       <div class="mod"><div class="top"><span class="code">FORNECEDORES</span><span class="idx">04</span></div><h3>Fornecedores</h3><p>Cadastro e classificação por categoria, com consultas, cotações e encomendas.</p></div>
       <div class="mod"><div class="top"><span class="code">SEGURANÇA</span><span class="idx">05</span></div><h3>Segurança</h3><p>Planos e documentos de segurança e saúde a partir dos dados da obra.</p></div>
       <div class="mod"><div class="top"><span class="code">FISCALIZAÇÃO</span><span class="idx">06</span></div><h3>Fiscalização</h3><p>Autos, reuniões, mapas e rastreabilidade no formato que a fiscalização espera.</p></div>
-      <div class="mod"><div class="top"><span class="code">FINANCEIRO</span><span class="idx">07</span></div><h3>Financeiro</h3><p>As facturas que entram e as que saem, conferência, contas correntes e tesouraria.</p></div>
+      <div class="mod"><div class="top"><span class="code">FINANCEIRO</span><span class="idx">07</span></div><h3>Financeiro</h3><p>As faturas que entram e as que saem, conferência, contas correntes e tesouraria.</p></div>
       <div class="mod"><div class="top"><span class="code">REVISÃO</span><span class="idx">08</span></div><h3>Revisão de preços</h3><p>Índices do IMPIC, fórmulas-tipo e a conta da revisão, obra a obra.</p></div>
-      <div class="mod"><div class="top"><span class="code">DOCUMENTOS</span><span class="idx">09</span></div><h3>Dossier da obra</h3><p>Peças, revisões e emissões num sítio só, com códigos ISO 19650.</p></div>
+      <div class="mod"><div class="top"><span class="code">DOCUMENTOS</span><span class="idx">09</span></div><h3>Dossier da obra</h3><p>Documentos, revisões e emissões num sítio só, com códigos ISO 19650.</p></div>
 
-      <div class="band reveal" id="concursos">
+      <details class="dobra" id="concursos"><summary><span class="code">CONCURSOS / PORTAL BASE</span><span class="tit">Os concursos de empreitada, dentro da orex.ia.</span></summary>
+      <div class="band">
         <div>
-          <div class="code">CONCURSOS / PORTAL BASE</div>
-          <h3>Os concursos de empreitada, dentro do OREX.</h3>
           <p>Dois ecrãs ligados ao <strong>Portal BASE do IMPIC</strong>, a fonte oficial da contratação pública portuguesa. <strong>Processos em Curso</strong>: os anúncios com prazo de propostas ainda aberto, ordenados pelo que fecha primeiro — e com aviso de quando faltam sete dias ou menos. <strong>Processos Adjudicados</strong>: os contratos já celebrados, com preço base, preço contratual e a diferença entre os dois.</p>
           <p>Filtra por distrito, por ano, por adjudicatário e por faixa de valor. <strong>Só empreitadas</strong> — o que decide é o tipo de contrato, não o código CPV.</p>
-          <p class="note">Um contrato celebrado hoje só é comunicado ao portal dentro de 20 dias úteis. Por isso a data da última actualização está sempre à vista: o que o ecrã mostra é o que a fonte já publicou, e diz-se quando foi.</p>
+          <p class="note">Um contrato celebrado hoje só é comunicado ao portal dentro de 20 dias úteis. Por isso a data da última atualização está sempre à vista: o que o ecrã mostra é o que a fonte já publicou, e diz-se quando foi.</p>
         </div>
         <div class="diag">
           <div class="ledger">
@@ -586,21 +659,21 @@
           </div>
         </div>
       </div>
+      </details>
 
-      <div class="band reveal" id="estudo">
+      <details class="dobra" id="estudo"><summary><span class="code">CONCURSO &rarr; ESTUDO</span><span class="tit">Do anúncio ao estudo em desenvolvimento, num clique.</span></summary>
+      <div class="band">
         <div>
-          <div class="code">CONCURSO &rarr; ESTUDO</div>
-          <h3>Do anúncio ao estudo em desenvolvimento, num clique.</h3>
-          <p>Encontras o concurso no portal e carregas em <strong>trazer as peças</strong>. A aplicação descarrega o processo, confere se veio inteiro e <strong>abre o estudo já ligado ao concurso</strong>, com as peças lá dentro — como remessa selada, do mesmo modo que a entrega de um projectista.</p>
-          <p>Depois <strong>lê e arruma</strong>: cada peça é reconhecida e vai para o sítio dela — caderno de encargos, mapa de quantidades, peças desenhadas, fotografias. A especialidade e a fase saem do próprio nome do ficheiro. Ninguém arrasta pastas.</p>
-          <p>O <strong>mapa de quantidades de trabalho</strong> entra inteiro — trabalhos, capítulos e as linhas de texto que os separam. Apontas as colunas uma vez, e o mapeamento fica guardado para o mapa seguinte do mesmo projectista. <strong>O código do concurso não se altera</strong>: respondes artigo a artigo pelo número que a entidade escreveu, e um código teu só existe com a razão escrita ao lado.</p>
+          <p>Encontras o concurso no portal e carregas em <strong>trazer as peças</strong>. A aplicação descarrega o processo, confere se veio inteiro e <strong>abre o estudo já ligado ao concurso</strong>, com as peças lá dentro — como remessa selada, do mesmo modo que a entrega de um projetista.</p>
+          <p>Depois <strong>lê e arruma</strong>: cada documento é reconhecido e vai para o sítio dele — caderno de encargos, mapa de quantidades, peças desenhadas, fotografias. A especialidade e a fase saem do próprio nome do ficheiro. Ninguém arrasta pastas.</p>
+          <p>O <strong>mapa de quantidades de trabalho</strong> entra inteiro — trabalhos, capítulos e as linhas de texto que os separam. Apontas as colunas uma vez, e o mapeamento fica guardado para o mapa seguinte do mesmo projetista. <strong>O código do concurso não se altera</strong>: respondes artigo a artigo pelo número que a entidade escreveu, e um código teu só existe com a razão escrita ao lado.</p>
           <p>E o que o mapa traz por baixo dos números não se perde. As notas e os títulos com âmbito viram <strong>requisitos do concurso</strong> — obrigações de execução e critérios de medição, ligados aos artigos a que se aplicam, em fila para quem confirma. As <strong>divergências</strong> entre o contratual e o medido aparecem com a diferença e a percentagem, na precisão que o próprio mapa declarou. E a lista das <strong>peças que constituem a proposta</strong> monta-se a partir do que o concurso pede.</p>
           <p class="note">Medido em concursos reais. O mesmo concurso trazido pelas duas portas — pelo portal e pela via tradicional — deu 451 ficheiros iguais bit a bit, nenhum corrompido, e 68 que nunca estiveram na plataforma. Quando falta alguma coisa, o que se diz é que falta.</p>
         </div>
         <div class="diag">
           <div class="ledger">
-            <div><span>Peças reconhecidas por regra</span><b>1 272</b></div>
-            <div><span>… e as que foram à IA</span><b>112</b></div>
+            <div><span>Documentos reconhecidos por regra</span><b>1 272</b></div>
+            <div><span>… e os que foram à IA</span><b>112</b></div>
             <div><span>Linhas de mapa importadas</span><b>2 860</b></div>
             <div><span>Requisitos propostos</span><b>514</b></div>
             <div><span>Divergências contratual <i>vs</i> medido</span><b>&#10003;</b></div>
@@ -608,19 +681,19 @@
           </div>
         </div>
       </div>
+      </details>
 
-      <div class="band reveal" id="documentos">
+      <details class="dobra" id="documentos"><summary><span class="code">DOCUMENTOS / DOSSIER</span><span class="tit">Os documentos do processo num sítio só — e arrumados sozinhos.</span></summary>
+      <div class="band">
         <div>
-          <div class="code">DOCUMENTOS / DOSSIER</div>
-          <h3>As peças do processo num sítio só — e arrumadas sozinhas.</h3>
-          <p>Cada documento entra uma vez e fica ligado ao estudo, à obra, à consulta ou à encomenda. Ao selar a <strong>remessa</strong> do projectista, a aplicação arruma o que ela trouxe: <strong>um projecto por especialidade e fase</strong>, tirado do que a própria peça declara — sem ninguém andar a arrastar ficheiros entre pastas.</p>
-          <p>Os códigos seguem a <strong>ISO 19650</strong>. O <strong>modelo BIM</strong> é mais uma emissão da camada documental, com uma revisão por versão carregada — recarregar a arquitectura não cria um modelo novo, cria uma emissão nova do mesmo. E a correspondência e as submissões ao Dono de Obra ficam com histórico que não se reescreve.</p>
-          <p class="note">Reclassificar uma peça muda o projecto onde ela aparece. Não há «mover para» — há «classificar como».</p>
+          <p>Cada documento entra uma vez e fica ligado ao estudo, à obra, à consulta ou à encomenda. Ao selar a <strong>remessa</strong> do projetista, a aplicação arruma o que ela trouxe: <strong>um projeto por especialidade e fase</strong>, tirado do que o próprio documento declara — sem ninguém andar a arrastar ficheiros entre pastas.</p>
+          <p>Os códigos seguem a <strong>ISO 19650</strong>. O <strong>modelo BIM</strong> é mais uma emissão da camada documental, com uma revisão por versão carregada — recarregar a arquitetura não cria um modelo novo, cria uma emissão nova do mesmo. E a correspondência e as submissões ao Dono de Obra ficam com histórico que não se reescreve.</p>
+          <p class="note">Reclassificar um documento muda o projeto onde ele aparece. Não há «mover para» — há «classificar como».</p>
         </div>
         <div class="diag">
           <div class="ledger">
-            <div><span>Peças, revisões e emissões</span><b>&#10003;</b></div>
-            <div><span>Projectos por especialidade × fase</span><b>&#10003;</b></div>
+            <div><span>Documentos, revisões e emissões</span><b>&#10003;</b></div>
+            <div><span>Projetos por especialidade × fase</span><b>&#10003;</b></div>
             <div><span>Códigos ISO 19650</span><b>&#10003;</b></div>
             <div><span>Correspondência e submissões</span><b>&#10003;</b></div>
             <div><span>Fotografias com data e local</span><b>&#10003;</b></div>
@@ -628,36 +701,14 @@
           </div>
         </div>
       </div>
+      </details>
 
-      <div class="band reveal" id="financeiro">
-        <div>
-          <div class="code">FINANCEIRO</div>
-          <h3>O dinheiro da obra, nos dois sentidos.</h3>
-          <p><strong>O que entra:</strong> a factura do fornecedor chega por email ou por fotografia e é lida — pelo <strong>QR</strong> quando o tem, pela regra a seguir, e só o que sobra vai à IA. Fica numa folha de conferência onde se confirma o emitente, as linhas e o imposto, imputa-se <strong>à obra e ao artigo</strong>, e passa a contar no custo.</p>
-          <p><strong>O que sai:</strong> a factura ao dono de obra <strong>nasce dos autos</strong>, com o cliente e a conta certos e as duas retenções pelo nome que têm. Sai em PDF — ou em CSV para a contabilidade.</p>
-          <p>Contas correntes de cliente e de fornecedor, pagamentos e tesouraria, ligados às obras e às encomendas. E o que tens na contabilidade não se perde: o OREX <strong>produz os documentos ou integra-se com os programas do mercado</strong>.</p>
-          <p class="note">A integração com cada programa de contabilidade é configurada caso a caso.</p>
-        </div>
-        <div class="diag">
-          <div class="ledger">
-            <div><span>Facturas que entram</span><b>&#10003;</b></div>
-            <div><span>Leitura do QR</span><b>&#10003;</b></div>
-            <div><span>Conferência linha a linha</span><b>&#10003;</b></div>
-            <div><span>Imputação à obra e ao artigo</span><b>&#10003;</b></div>
-            <div><span>Facturas ao dono de obra</span><b>&#10003;</b></div>
-            <div><span>Contas correntes e tesouraria</span><b>&#10003;</b></div>
-            <div><span>CSV para a contabilidade</span><b>&#10003;</b></div>
-            <div><span>Integração contabilidade</span><b>&#8646;</b></div>
-          </div>
-        </div>
-      </div>
 
-      <div class="band reveal" id="revisao">
+      <details class="dobra" id="revisao"><summary><span class="code">REVISÃO DE PREÇOS</span><span class="tit">A revisão de preços deixa de ser uma folha à parte.</span></summary>
+      <div class="band">
         <div>
-          <div class="code">REVISÃO DE PREÇOS</div>
-          <h3>A revisão de preços deixa de ser uma folha à parte.</h3>
-          <p>Os <strong>índices do IMPIC</strong> estão lá dentro e actualizam-se sozinhos: <strong>96 séries</strong> e <strong>17 878 valores, de 2010 a 2026</strong>. As <strong>23 fórmulas-tipo</strong>, com as suas <strong>305 parcelas</strong>, vêm feitas.</p>
-          <p>A conta faz-se <strong>por obra</strong>: o coeficiente de cada mês, os acertos, a conta final — e um <strong>rascunho de factura com o cálculo justificativo</strong>, para se ver de onde saiu cada número.</p>
+          <p>Os <strong>índices do IMPIC</strong> estão lá dentro e atualizam-se sozinhos: <strong>96 séries</strong> e <strong>17 878 valores, de 2010 a 2026</strong>. As <strong>23 fórmulas-tipo</strong>, com as suas <strong>305 parcelas</strong>, vêm feitas.</p>
+          <p>A conta faz-se <strong>por obra</strong>: o coeficiente de cada mês, os acertos, a conta final — e um <strong>rascunho de fatura com o cálculo justificativo</strong>, para se ver de onde saiu cada número.</p>
           <p>E a lei não se perde de vista. O <strong>registo da legislação</strong> guarda os diplomas, as alterações que lhes foram feitas e as regras que deles saem; confere-os sozinho todas as semanas e <strong>avisa quando alguma coisa muda</strong>. A referência legal fica congelada na revisão que seguiu.</p>
           <p class="note">Os índices são os publicados pelo IMPIC. O que o ecrã mostra é o que a fonte já publicou — e o mês que ainda não saiu diz que ainda não saiu, em vez de dar erro.</p>
         </div>
@@ -668,16 +719,16 @@
             <div><span>Fórmulas-tipo</span><b>23</b></div>
             <div><span>Parcelas das fórmulas</span><b>305</b></div>
             <div><span>Cálculo por obra</span><b>&#10003;</b></div>
-            <div><span>Factura de revisão</span><b>&#10003;</b></div>
+            <div><span>Fatura de revisão</span><b>&#10003;</b></div>
             <div><span>Aviso quando a lei muda</span><b>&#10003;</b></div>
           </div>
         </div>
       </div>
+      </details>
 
-      <div class="band reveal" id="localizacao">
+      <details class="dobra" id="localizacao"><summary><span class="code">LOCALIZAÇÃO / RTLS</span><span class="tit">Onde está cada pessoa, em tempo real.</span></summary>
+      <div class="band">
         <div>
-          <div class="code">LOCALIZAÇÃO / RTLS</div>
-          <h3>Onde está cada pessoa, em tempo real.</h3>
           <p><strong>RTLS</strong> (Real-Time Locating System) mostra, a cada momento, a posição de pessoas, equipamentos e materiais na obra — para segurança (zonas de risco, evacuações), proteger equipamento e medir deslocações.</p>
           <p class="note">Há localização de pessoas integrada nas obras (por GPS) num mapa; a seguir, equipamentos e materiais e o RTLS interior (antenas).</p>
         </div>
@@ -695,33 +746,83 @@
           <div class="lg"><span><b>&#9632;</b> Antena</span><span><b>&#9679;</b> Etiqueta</span></div>
         </div>
       </div>
+      </details>
 
-      <div class="mod feature">
-        <div>
-          <div class="top"><span class="code">PROCUREMENT AUTÓNOMO</span></div>
-          <h3 style="font-size:1.6rem;margin-bottom:13px;">A seguir: as compras tratam-se sozinhas.</h3>
-          <p>Agentes que enriquecem fornecedores, lançam cotações, vigiam as respostas e devolvem o mapa comparativo — fora de horas. De manhã, tens as propostas em cima da mesa.</p>
-          <span class="pill"><span class="dot"></span> Em desenvolvimento</span>
-        </div>
-        <div class="feat">enriquecer &rarr; classificar &rarr; cotar &rarr; comparar</div>
-      </div>
-
-      <div class="mod feature">
-        <div>
-          <div class="top"><span class="code">PASSAPORTE DO PRODUTO</span></div>
-          <h3 style="font-size:1.6rem;margin-bottom:13px;">Preparado para o passaporte do produto.</h3>
-          <p>O recurso da obra j&aacute; se liga ao <strong>produto</strong> e &agrave; ficha t&eacute;cnica dele, e o boletim de materiais enche-se a partir da lista da obra. Quando o passaporte digital do produto for exigido, <strong>entra por aqui</strong> &mdash; o modelo j&aacute; tem o lugar dele.</p>
-          <span class="pill"><span class="dot"></span> Preparado para incluir</span>
-        </div>
-        <div class="feat">recurso &rarr; produto &rarr; ficha &rarr; passaporte</div>
+      <div class="seguir">
+        <div><span class="code">PROCUREMENT AUTÓNOMO</span><h3>A seguir: as compras tratam-se sozinhas.</h3><p>Agentes que enriquecem fornecedores, lançam cotações, vigiam as respostas e devolvem o mapa comparativo, fora de horas.</p><span class="pill">Em desenvolvimento</span></div>
+        <div><span class="code">PASSAPORTE DO PRODUTO</span><h3>Preparado para o passaporte do produto.</h3><p>O recurso da obra já se liga ao <strong>produto</strong> e à ficha técnica dele, e o boletim de materiais enche-se a partir da lista da obra. Quando o passaporte digital for exigido, entra por aqui.</p><span class="pill">Preparado para incluir</span></div>
       </div>
     </div>
   </div>
 </section>
 
+<section id="precos">
+  <div class="wrap">
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">05</span><span class="ttl">Preços padrão</span></div><div class="r">Biblioteca comum</div></div>
+    <div class="target reveal">
+      <div>
+        <h2>Orçamentar sem partir da folha em branco.</h2>
+        <p class="txt">Uma biblioteca de atividades de construção já decompostas em mão de obra, materiais e equipamento, com os rendimentos. Escolhes a atividade, a composição <strong>copia-se para o teu estudo</strong> com os preços do dia, e acertas o que for diferente na tua empresa.</p>
+        <p class="txt">O que já foi a uma proposta não muda quando a biblioteca muda. E cada cotação guarda o fornecedor e a data, para se saber de onde veio o preço.</p>
+        <p class="note">Os preços dos recursos estão a ser completados. A seguir: aviso quando um preço envelhece, pedido de cotação a partir do aviso e estimativa pelos índices do IMPIC. <strong>Em desenvolvimento.</strong></p>
+      </div>
+      <div class="ledger caixa">
+        <div><span>Atividades padrão</span><b>1 139</b></div>
+        <div><span>Linhas de composição</span><b>2 830</b></div>
+        <div><span>Recursos</span><b>1 039</b></div>
+        <div><span>Classificação OREX-WBS, PRONIC e bSPT/LNEC</span><b>&#10003;</b></div>
+        <div><span>Composição proposta por IA, para rever</span><b>&#10003;</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="telemovel" class="escura">
+  <div class="wrap">
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">06</span><span class="ttl">No telemóvel</span></div><div class="r">Em obra</div></div>
+    <div class="sec-head reveal">
+      <h2>A obra regista-se na obra.</h2>
+      <p>Aponta-se o telemóvel a um código QR e fica ligado à empresa. Sem loja de aplicações. Sem rede também funciona: fica guardado e sobe quando houver.</p>
+    </div>
+    <div class="passos quatro reveal">
+      <div><span class="n">FOTOGRAFIAS</span><p>Ficam <b>de imediato na pasta da obra</b>, com a data e o sítio onde foram tiradas.</p></div>
+      <div><span class="n">DOCUMENTOS</span><p>Fotografa-se a <b>fatura ou a guia</b> à chegada do material. Segue para conferência no escritório.</p></div>
+      <div><span class="n">AGENDA</span><p>O que está marcado e o que aconteceu, <b>na mesma linha de tempo</b>.</p></div>
+      <div><span class="n">LOCALIZAÇÃO</span><p>Onde está a equipa, por GPS, <b>no mapa da obra</b>.</p></div>
+    </div>
+    <div class="hero-cta reveal"><a href="/app/" class="btn claro">Ligar o telemóvel</a><a href="/agenda/" class="btn contorno">Abrir a agenda</a></div>
+  </div>
+</section>
+
+<section id="comparar">
+  <div class="wrap">
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">07</span><span class="ttl">Comparar</span></div><div class="r">Em geral, por tipo de produto</div></div>
+    <div class="sec-head reveal">
+      <h2>Onde a orex.ia se encaixa.</h2>
+      <p>Há bons produtos no mercado. Partem é de sítios diferentes: uns da contabilidade, outros da gestão de grandes projetos. A orex.ia parte da obra de uma empresa portuguesa de 1 a 8 milhões.</p>
+    </div>
+    <div class="tabela reveal" tabindex="0" role="region" aria-label="Comparação por tipo de produto">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">Folhas de cálculo e email</th><th scope="col">Programas nacionais</th><th scope="col">Plataformas internacionais</th><th scope="col" class="nos">orex.ia</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Ponto de partida</th><td data-l="Folhas de cálculo e email">O método de cada um</td><td data-l="Programas nacionais">Gestão e contabilidade, ou orçamentação</td><td data-l="Plataformas internacionais">Gestão de projetos e colaboração</td><td data-l="orex.ia" class="nos">A obra, do concurso à conta final</td></tr>
+          <tr><th scope="row">Orçamento, autos e custos</th><td data-l="Folhas de cálculo e email">À mão, em folhas separadas</td><td data-l="Programas nacionais">Sim, muitas vezes por módulos</td><td data-l="Plataformas internacionais">Sim, muitas vezes por módulos</td><td data-l="orex.ia" class="nos">Na mesma base, sem voltar a escrever</td></tr>
+          <tr><th scope="row">Contratação pública portuguesa</th><td data-l="Folhas de cálculo e email">À mão</td><td data-l="Programas nacionais">Autos e retenções, em geral sim; o resto varia</td><td data-l="Plataformas internacionais">Em geral, por adaptar</td><td data-l="orex.ia" class="nos">Portal BASE, autos e índices do IMPIC incluídos</td></tr>
+          <tr><th scope="row">BIM</th><td data-l="Folhas de cálculo e email">Não</td><td data-l="Programas nacionais">Varia</td><td data-l="Plataformas internacionais">Ponto forte de várias</td><td data-l="orex.ia" class="nos">Modelo IFC ligado ao artigo do mapa</td></tr>
+          <tr><th scope="row">IA</th><td data-l="Folhas de cálculo e email">À parte</td><td data-l="Programas nacionais">Varia</td><td data-l="Plataformas internacionais">Varia</td><td data-l="orex.ia" class="nos">Dentro do trabalho, com o custo dito antes</td></tr>
+          <tr><th scope="row">Contabilidade oficial</th><td data-l="Folhas de cálculo e email">À parte</td><td data-l="Programas nacionais">Ponto forte de vários</td><td data-l="Plataformas internacionais">Em geral, à parte</td><td data-l="orex.ia" class="nos">Não faz: entrega os dados ao teu programa</td></tr>
+          <tr><th scope="row">Arranque</th><td data-l="Folhas de cálculo e email">Imediato</td><td data-l="Programas nacionais">Em geral, com implementação</td><td data-l="Plataformas internacionais">Em geral, com implementação</td><td data-l="orex.ia" class="nos">Com o que já tens, por partes</td></tr>
+          <tr><th scope="row">Maturidade</th><td data-l="Folhas de cálculo e email">—</td><td data-l="Programas nacionais">Produtos consolidados</td><td data-l="Plataformas internacionais">Produtos consolidados</td><td data-l="orex.ia" class="nos">Protótipo: moldas o que vem a seguir</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note reveal">Comparação genérica, por tipo de produto e não por marca. Cada produto é um caso: confirma com quem o vende. Dezembro de 2026.</p>
+  </div>
+</section>
+
 <section id="ia">
   <div class="wrap">
-    <div class="tab reveal"><div class="l"><span class="sheet-no exp">03</span><span class="ttl">IA à tua medida</span></div><div class="r">Configurável</div></div>
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">08</span><span class="ttl">IA à tua medida</span></div><div class="r">Configurável</div></div>
     <div class="sec-head reveal">
       <h2>IA onde ela vale a pena — e a regra primeiro.</h2>
       <p>A conta que interessa não é quanta IA se usa. É quanto trabalho se faz sem ter de a chamar — e saber o preço antes de carregar no botão.</p>
@@ -736,7 +837,7 @@
       <div class="ai-card">
         <div class="code">A REGRA PRIMEIRO</div>
         <h3>À IA vai o que sobra</h3>
-        <p>Reconhecer as peças de um concurso: <strong>1&nbsp;272 decisões saíram de regras</strong>, sem uma chamada e sem custo nenhum. Só <strong>112</strong> foram à IA — e vão em texto extraído, não em PDF inteiro.</p>
+        <p>Reconhecer os documentos de um concurso: <strong>1&nbsp;272 decisões saíram de regras</strong>, sem uma chamada e sem custo nenhum. Só <strong>112</strong> foram à IA — e vão em texto extraído, não em PDF inteiro.</p>
         <div class="cost"><span class="big">91%</span><span class="lbl">decidido sem chamar a IA</span></div>
         <div class="cost-bar p91"></div>
       </div>
@@ -748,24 +849,25 @@
       </div>
     </div>
 
-    <div class="quando reveal">
-      <div class="lbl">Onde é que o custo de cada operação aparece</div>
+    <details class="dobra solta"><summary><span class="code">CUSTO DA IA</span><span class="tit">Onde é que o custo de cada operação aparece</span></summary>
+    <div class="quando">
       <div class="lin"><span class="q">Antes de correr</span><span class="o">Quantas operações vão à IA e quanto custam <b>no pior caso</b>, às tarifas do fornecedor que a empresa escolheu. Com o botão de correr <b>só pela regra</b> ao lado, e um tecto por corrida.</span></div>
       <div class="lin"><span class="q">Em cada chamada</span><span class="o">Fica registada a operação, o modelo, os tokens à entrada e à saída, o custo estimado, quem pediu e a que processo pertence. <b>As tentativas falhadas que o fornecedor cobrou contam na conta</b> — tirá-las era maquilhá-la.</span></div>
       <div class="lin"><span class="q">Por processo</span><span class="o">Uma <b>declaração pronta a imprimir</b>, com as operações por tipo, os modelos usados e o custo total — e sai igual na proposta, no dossier e em qualquer sítio que a peça.</span></div>
-      <div class="lin"><span class="q">Por empresa</span><span class="o">O acumulado, o do mês, a plataforma activa e o último uso. Quando faltam créditos ao fornecedor, o cartão diz que faltam e leva ao sítio de recarregar.</span></div>
+      <div class="lin"><span class="q">Por empresa</span><span class="o">O acumulado, o do mês, a plataforma ativa e o último uso. Quando faltam créditos ao fornecedor, o cartão diz que faltam e leva ao sítio de recarregar.</span></div>
       <div class="rodape">Custo estimado às tarifas publicadas do fornecedor, apurado no momento de cada chamada. Não é fatura.</div>
     </div>
+    </details>
   </div>
 </section>
 
 <section id="paraquem">
   <div class="wrap">
-    <div class="tab reveal"><div class="l"><span class="sheet-no exp">04</span><span class="ttl">Para quem</span></div><div class="r">Segmento</div></div>
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">09</span><span class="ttl">Para quem</span></div><div class="r">Segmento</div></div>
     <div class="target reveal">
       <div>
         <div class="band-num exp">1&ndash;8 M&euro;<small>Faturação anual</small></div>
-        <p style="margin-top:24px;color:var(--ink-2);max-width:34ch;">Demasiado grande para o Excel, demasiado prática para os ERP gigantes. Todas as especialidades:</p>
+        <p style="margin-top:24px;color:var(--ink-2);max-width:34ch;">Demasiado grande para o Excel, demasiado prática para os sistemas gigantes. Todas as especialidades:</p>
       </div>
       <div class="sectors">
         <div class="sector"><div class="n">01</div><h3>Empreiteiros gerais</h3></div>
@@ -779,30 +881,30 @@
 
 <section class="platform">
   <div class="wrap platform-in">
-    <div class="left"><img class="logo-w" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAicAAAClCAYAAACHt10nAAAZ6UlEQVR4nO3dd9zVZf3H8RekZJY9cgQaqLj6lYaJZQquHIUiLkQDsUTBFRhJuHLkypErBUcu0AAFNEFxlDjLUUqamppJQ7EcpaZhoRm/Py5O3Nzc44z3da7veD8fDx4m3Of9vRK4z+dc43N1Wbx4MRm0DtATWBdYI/FYOvMe8FKLH/9IOxwzM7N8WyHhswcB+wObAmsDH084llgqBcssYBLwt6SjMTMzy4EuTZw52QAYBuwDbNash2bMIuBqYCZwX9qhZErP1APIsNeA91MPIof8Zyr7Xq7zdYrf23qfbctbC+gqyFnm9yR2cdIH+CawL7B6zAfl1N2EWZWJiceR2j3ADqkHkQOLCH+BXwIWtPhxDfBuwnFl0Wj89yrL1ib82a2H4k3rJ4QPytaYHsArgpyxwMUtf0JR7bRlK+A24EngcFyYtGcnYALhTed7wIpph2MZ92FgfWB7YDhwLOHPz0LgDeB84IvJRmeWH4OBbVMPogBujRWsLk6+TFiueBgYKM4usm7AKYTNtRcTqlGzWqwKjAMeJXyyvAU4GFg55aDMMuyW1APIua8DW8QKVxUnA4FfAfcSPtVZ/Y4kTJNNAzZOPBbLr90J+5sWEmZXsn7qzazZPgGclnoQOXZdzHBFcXIuYQknWgVVUsOA3wLfTjwOy78xwOuEvSnrJB6LWZachAv3elwb+wGNFid3AeMVA7F2XQjclHoQVggHAX8mzMp9JvFYzLLCyzu1+QLwjdgPqbc46UVY195ZOBZr32DcI8V0hgHPEmY9zcquH6HnllWnKcVcPcXJYYSjjNZcqxMKwu1SD8QKYzxhr5hZnhwVIXNqhMwiOg74lDjzdVodI4bai5O7gMslw7F63Q8MTT0IK4wtCEVvv9QDMavSDwknQtWuiZBZJCsBZ0XIHdXWT9ZSnFyBl3Gy4npgldSDsEJ5iPCpyCwPDo6QeRDw+Qi5RTEnQuYU2lkmqrY4ORE4RDYcU3g79QCscM4inLwzi+l5Gm8f/xyhN5RatKZiObcHoWmo0iI6KDKrKU6GAqfLhmNK81IPwApnIHBm6kFYYT1POCmmaEF/KqFIUVob+I44swhmR8gcSQf3hnV2t04fQgv6ZloI/B54AZhP/fcvNMtHCZcabghsRDjJ1EwTCY3b8sx362TPV4C5qQfRAN+tkz3KwqRiK+LsP/kI8O8IuXl0Mfr3mNnAXh19wQod/NqHCBfTxfZPwkCnAnc04XnNsArhaNoBwDaRnzUGeBEfCzWtu4DNgcdTD8QKIUZhAvAIcBHh4jil2cAAcWYebUScD7+d7hnqaOZkAuGNL5bbCReXPR3xGVkxhtAmedWIz/gk+e2Fopg5uVcxkAxai3DZX7dEz2/k9tiUFDMnRf0zlcJO6AuTlv4KrCnO3I3wPlVmz6Jv2Hg48KPOvqi94mQdQifJGB4mnAp4IFJ+lsUsUiYRZwd7MyiKk140vskuD3oSZuSGAps14XmvAOuRvyluRXGy3DXullm7oi8k/ktYQSirGEujd1Plqd/2NsT+QDeWZRwA9KechQmE3+jVgCsjZB8E/F+EXMuWl4FzgL5AF+BrhDuYYlkTmBEx30zhDmCyOLMroadKWcXYs9VmT5O2tFWc9CV8w1PrgbvwVRwKnBch1/tOymcG8DlC4R9r+WV3YOtI2WYqowjHU5XGAr3FmXkQ4z638cCfqv3itooT9azJk4RPeK+Jc/PuaDrZrVwHv4mU11TC/pBYJ7dizaaaqXxAnKXtGM3HsuzLhPvclOYB59fygtbFyVfQdoF9E3fc68hswhFkJb+JlNtE4twY2p/QiMksy6ah78mxCWG2uyxiNKIbUesLWhcn6mZrq4nzimg+oShU6Q9sK8yz/Pkx4RuqmpcNLQ+q3tdQg05PlxTEGcDHxJmnUcep3NbFyZaasQBhicGqMxc4Rpjn67/tGcJyqtKnye+JMCuPvxGnDcbMCJlZ0h04QZz5PPC9el7YsjjZUTMWIKx7l22drlHnAj8RZbk4sQp1gRJjI7eZ2iXoT4UOodiz0jHes0fU+8KWxYlqPflJ3Da6XqrZk48DG4uyLP8+K8xalXCizyzrYszytXmDbgEMB7YQZ15IA1cLtCxOVJvoDhfllNF8dD1QRopyLP+eo4FPMG3YS5hlFst89MsUnyDsoSiaKeK8t4BxjQRUipOV0HQtnUycS5jK5DhRznBRjhXDtcCvRVl7i3LMYjsTeEqceRLFOuwxKULm0EYDKsVJw0FLNFQpGQBvANcJcnoAKwtyrDjq2pjWhj6iHLNmOChCZozjtin0RTurCnA18NNGQyrFiWJJ58+EvibWuNtEOT5ZYS3NQTd7MkiUYxbbPPT9n/qj+1CfUoxNsJKj3JXipLcgq+jHrJpJdZfJuqIcKw7V7EmMKy7MYjkWeEmceb04r9mOBT4lzhyiCqoUJ4o3semCDFvqj4KM3oIMK5Y5wL8EOfsJMsyaKcZM8lURMpthZeBsceZ0hHfydG31z0Y8JsiwpaYJMtYTZFjxKHbmdxNkmDXTXPQ3wo8kn3uw1C3+QVz8KYoSgIWiHFtqniBjHUGGFc8lohx1gzez2A4F/inOzNvm2EFo79CDsKn2XWVgV0LL2kb9XpBhy3pBkPFJQYYVz2/QLO14Zs7ySL28sy7wHXFmTOpi6l5CqwKprmg+XSveSG1Z81MPwApNcSLMM3OWRzOBG8WZ55GPpc4JETKHRcikK5pPP34j1VNNkX1IlGPFovg769Ngllf7RsjM+vLOBugvRDwSeFWcCYTipIcgZ4Egw+JYM/UALJOeF2T0FmSYpXKYOO+rwEBxppK6eHqKiPfoqTbEmlm+KJZiewsyzFK5ArhbnJnV2ZMj0F4ACrCPOG8ZLk7MysnLOmb6e6K6AheIMxUuFecdT+SDMC5OzMysrN4BjhFnHkW2ZhVljdGWeBV9A7fluDgxM7MyOxfdnVMVt4jz6rUdMFicuas4r00uTszMrOzUyzt9EF2A1yD1HpgLgMfFmW1ycWJmZmX3IvB9caa6VX6tzgA+Ls5sWrM5FydmZmZwIvqGojPFedXqDpwgztxenNchFydmZmaBen/GEGBrcWY11HtergMeEGd2yMWJmZlZ8BT6Y7fN7n0yHNhSnHmgOK9TLk7MzMyWGg38XZi3KnCqMK8zU8R5u4nzquLixMzMbFlDxHknA6uJM9sySZx3J3C7OLMqLk7MzMyWdR9wvTgz9vJOX2CEOHOQOK9qLk7MzMyWtz/wX2Fef2A/YV5r6k2ww4EPxJlVc3FiZmbWNvXyznRxXsXRQC9h3q+BacK8mrk4MTMza9vNhH0XSleJ81YCfiDO3FGcVzMXJ2ZmZu1T3yUzktDeXmW2MAtgLPAPcWbNXJyYmZl1bKQ4T7U5dhDwVVEWwEvAxcK8urk4MTMz69g1wC+FeeuiuadGfQKovzivbi5OzMzMOqduQ38esGIDr1fPcHwfWCDOrJuLEzMzs859AIwXZ9Z7/Hd94EjhOBYRLj7MDBcnZmZm1TkfeFaYtwv1bbidIxwDwObivIa5ODEzM6veduK8WmdPDgM+K3z+1cAzwjwJFydmZmbV+xthf4bKCoQZmWpdLnw2wChxnoSLE7NyWkmQkay1tVliJwKvCPPGAb2r+LqZwmcCbC/Ok3FxYlZOnxZkvCXIMMurbcR5nTVT2xZtO/1bgQeEeVIuTszKaQNBRvIukmYJzQcuFeZtSsdLLOqL/fYQ50m5ODErpw0FGW8LMszybDThGK7Kle38/BnAJ4TPUV9oKOfixKycNhJkeObETL+8M6PVv3cHThDmPwzcJMyLwsWJWTkNFGS4ODGDx4Dpwrx9WbYb7SxhNmSoRX1HXJyYlY9qrfkJUY5Z3g0V51XuzNkf6CfM/aYwK6oVUg/AzJpO1dfgIVGOWRHsAtwpyloVWCzKqngBuEycGY1nTszKZ3dRznuiHLMi+Cnws9SD6MBmqQdQCxcnZuVylCjHsyZmyxuQegDtOBlYmHoQtXBxYlYuZ4lyXJyYtW1Y6gG08jZweupB1Mp7TszK41Tgw6KsWaKcrBuTegAZMDH1AHLmBuDbwJaJx1HRN/UA6uHixKwcViZM7Sq8CTwoysqyi1IPIAPGph5ATm2FfkNrPSYCf0g9iHp4WcesHKYJsyYJs8yKKgvHdo9MPYB6uTgxK74xwJ7CPBcnZp27jHB8NxVlf5Smc3FiVmz9gAnCvCeAp4V5ZkX2+UTPnQk8kujZEi5OzIprZ/Snak4S55kV2bto78Wp1n4Jninl4sSsmK4B7hJnPgHMEWeaFd2ZwOtNfJ6qyWJSPq1jVjz3ADtEyPWsiVl9+gILmvCc+ynIBwjPnJgVxz7Aa8QpTOZSkG96Zgk816TnbE+41Tj3XJyY5d/6wB3AjcAnIz0j92vYZomcA3ysic+b0cRnRePixCy/dgauAuYTbkSNZQih8ZqZ1WYd4JgEz70/wTOlvOfELPtWBDYgzJCsD+xP83oYXA7c1KRnmRXN84meux1heWdmouc3zMWJFUUzNpuVza3AEakHYZZTF6C7y6oeM4AuCZ/fEC/rmFl79kg9ALOc2gA4KvUgyPHyjosTM2tLbj9xmWXAM6kHsERleSd3vKxjZq2tnXoAGTEW77ex2k0AuqUeRAu5XN5xcWJmFa8TmkW9nHogGeL/FlaLjQkXbWbNz4FtUw+iFl7WMTMIu/rXwm/GZo14PPUA2rENOetV5OLErNz+AwwjfOP6IPFYzPLsR2RrOae16akHUAsXJ2blNQn4KHBD6oGY5dzngUNTD6IKD6YeQLVcnJiVz6PAlsDBwHuJx2JWBI+J8xYQNrGql2L6A0PFmVG4ODErj0XAIcCXgF8lHotZUUxCf7hkwJJ/zgRuE2dfL86LwsWJWfEtJFw+thLhLh4z0/giMEKceR7L9kkZJM6HHCzvuDgxK657gcGEG1GPSzwWsyJ6WJz3OnB0Gz9/gPg5/Ql3dGWWixOzYpkFnAD0AnYEbk46GrPimoJ+OWfXdn5+KjBX/Kyp4jwpN2Ezy7d/AbsAD6QeiFmJ9AOGizMnAPM6+PWB6DewP0SYRckcFydWFPemHkCddmjw9R8B9sTFiVkz/UKc9zbwrU6+5n1gJHC18Ln9CMs704SZEi5OrCi+Tj67m55BWIZpxDjgUmB+48Mxs07MQL8lYpcqv+4a4EDChX4qU8lgceI9J2ZpnSjKmSHKMbP2fRn9Lb9XUtvG2vb2pTTioQiZDXFxYpbeCEHG5sAoQY6ZtU+9fLyI2jvLvov+csHK8k5muDgxS+9a4C+CnCsFGWbWthgn36pdzmntEuCXyoGQsdM7Lk7MsmGIKGeKKMfMlvoKsJc48zrgvgZeP1A0jpYeiZBZFxcnZtnwMHC/IGc4sLUgx8yW+lmEzAMbfP0bwFGKgbSwJfoj0nVxcWKWHYNFOb5l2EwnS8s5rf0QeEKUVTEFWFGcWTMXJ2bZ8QaafSO90J0CMiuzgeiXc6YDPxXmqQqdlpLfvePixCxbat25357Tge6iLLOyUt8IDDBUnPcqcLw4cwtC76hkXJyYZc94UU7mGiuZ5UiM5Zy9ImQCnA08K868jnCTeRIuTsyy53xC/4NG7QTsI8gxK5s90RcSs4DZ4syWYizvqNv0V83FiVk27SfKcedYs9rNipC5d4TMll4EThFnfoHGTxXVxcWJWTbdAvxWkNOVcNupmVVnVoRM1YeNzpwK/FGcORlYRZzZKRcnZtmlasw2BthYlGVWZPsRlnSU7gRmijM7EuPunabf+u7ixCy7nkP3Kc7LO2admx4hM0ax0JHfAWeJM5u+vOPixCzbVI3ZNkF/WZhZkdwSIfMbETKr8V0093W1NBlYVZzZLhcnZtm2GDhHlDWBhEcDzTJsOLC7OPNu4MfizFoMiJB5V4TMNrk4Mcu+44RZKb9ZmmVVjAszm72c09rTwAXizC8Ao8SZbXJxYpYPI0U5Q4CdRVlmRRBjOecQ4P0IubX6DvB3ceaVwBrizOW4ODHLh2sIbaoVfDGgWTAC/XLOL4CrxJmNiNGcTXk3UJtcnJjlx76inNWB00RZZnk2KULmwAiZjXgMmCjO3Bw4TJy5DBcnZvnxc3TtpE8C1hFlmeXRnAiZY4B3IuQ26kjgn+LMy4G1xJn/4+LELF+Ud+VMFWaZ5cnBwG7izEeBS8SZSjGWd26PkAm4ODHLm9fQTUVvQzhCaVY2V0fIjPHmr/QgYTOr0mbAaHEm4OLELI8OFmbFOEJplmUxlnPGA29EyFU7FHhPnDkR6CXOdHFillPK3idXCLPMsizGcs6TwPnizJhi9F+5TR3o4sQsn84B/iPKOgTYSpRlllVdKOdyTmv3ANeJMzcFvqUM7Ar8Q5DTtH77VrO3Ug/AolFew+7OsVZ0t0bIPB74a4Tc2GJc4ncRsL4qrCvwZ0GObEAmtzD1ACyamwk3FytsCBwlyjLLmlHol3OeA84WZzZTjH4sN6uCugIvCnI2FGTYstyDwqqhaswG4R6O7sI8syzohv6UCqS/O6dRdwDTxZmbElrmN0w1c9JbkGHLUhR8/xJkWLY9jXa6Okttt80UZJ/mWzgN+FOE3GYbGiHzPGCjRkO6Eq5kb5T8GJFJlsoUhadln7Ix2+7AnsI8s5RGoV+++CPwPXFmSoMjZN7UaIDytM4qwizTTNcrluws+94nfFpRce8TK4JV8HJONW4GZokz+9Bgu4NKcaK4Unl/QYYt9VVBhmdOyuNoYdbHgHOFeWYpzIiQeQ7wuwi5qe0dIfMs4DP1vrhSnCjexA4QZFiwrSjHMyflorwldDzh049ZHh2Kvv/IK2ibH2bN1yJk1l0gVoqTnwsGsY0gw4I9RDn3inIsH65AMwtaEaNhlVlsqwE/ipCbt2ZrtZoB3CnO7AOcWM8LK8WJqgFTkavKZjpclPOgKMfyY4gwawu0szFmzRDjtu0Lgd9EyM2aGPtpTgc+V+uLKsXJPNEgzgLWEGWV1XcJa/6NmivIsPy5D3hImHc58FFhnllMMZZz3gTGiTOzbESEzBtqfUHL0zqqJYDLRDll1AX4vihLfXeC5Ydy9gRCgWKWdd2Js5yjOJyQJ9cCd4szN6HG49ctixNVp7ghwABRVtn8QJjlu1LK66/AZGHeAcDOwjyzGGJ8z7sUeCxCbtbFaG1/CtC32i9uWZzMEQ7iTqCnMK8MBhBOSCgop/Utnw4S500S55kpHYp+hmMhMFqcmRfvEWe/WdUFZMvi5GXC2pqK4gRQWayBdpf0NGGW5ddJwqxewKnCPDOVHsRZzilas7VaXYH+g+4mhNb/nWrdIfYK4SDWA+4R5hXZ6+I8f8o1gDPEeSfjG8gte2Lsr7saf8CGOMenTwK+1NkXtS5OjgMWCQexAz5e3BnF3UYtHQ+8K860/NpPnBfjE6pZvQ5Dv5zzH8KdPAbvAEdGyJ3c2Re0dbeO5LrjFs4CZoozi2BX9IXJq8DZ4kzLt5nA88K8nYGvC/PM6tWDOCfJyr6c09pEdO1GKj5LJ+9VbRUnl6D9ZgbhBM8fgHXEuXk1Crg9Qq66sLRiUB8tvkqcZ1aPGMs5U3CPqLbEOE59LNCvvV9s71biGG9y6xHu8DkzQnZebEy4SjrGTZmPEqczouXfU2iL4W54ecfSOoI4b5ieFWzbG8AxEXInt/cLXRYvbndl4S7i9jY4hvLcfLoxoYXv4IjP2I78buC6h7A/qRG9CCfOrG0rE45GKvUHHhZnqowmTEc3Yizhw4TFUe/f17WAvygHssRuxJnRLpIn0V8IegFtTIh0VJz0WTKQmBYRpuYmkd1vco0YTrgnJ/aliNcD+0d+RkwuTprjh4Q3XJXfUsedGU2iKE4snrWBBXW+NsYH5xuBfcWZRdST+n/fOrLch+v2lnUgTAV/I8IgWvowcAjhLPW/CTMpexMKo5UjP1utJ+E/8MGEN9vFhPXL2IXJQ+S7MLHm+bY4bxPgaHGmWUeOIM6MvguT6rwMnBAh99rWP9HRzEnFmYTjqZZNXVIPQMAzJ81zBKElt9KahJNiWeKZk2yrZ+Yk1nLOYODmCLlF9jvg0+LMi2jxAaqjmZOK7wKzxYMwjXVTD8By5zLgLXGmN8daM8Q4nXMrLkzqEeO49Vhgx8q/VFOcAOwFvBBhMFa/3YAXUw/Cckk9hb0nYTnWLJbRxFnO2SNCZhn8gXDIQ+1/yzvVFicAG0UYiNVnMt5VbvWbC/xSnBnjeLwZhOWcGEt0wyNklsnJhPYgSr2ACVBbcQJhf0MRT9XkyeXob5y18lG3tV8dOF+caQY13GRbgzvxBakKMe7eGQMMqLU4gdDb4BDxYKw6wwgbGs0a9SL6pn3jCJ98zFRGAztFyHWLeo3ngHMi5E6upziB0L56U+VIrEOvEr7p35B6IFYoB6QegFkCI1IPoGCOA14RZ65Zb3ECoQ9KN0KfDYvnRsJRTR+TtRhOST0Asya6nzZ6aljDBqoDGylOAN4HtgYuFIzFlvUm4apqNweymE5NPQCzJopxH4/B44jrgEaLk4pxwGrEub66bCpFyWq4iZQ1x7DUAzBrgsOB91IPosDGIeyhpCpOILypHkHYGxGjWU7RuSixVG4g9C0wK6qHcLPAZpBtNFYWJxUvAwcCGxL2S1jHXJRYFqiPFptlSYwjr7a8RxBdj7GCIqQd8wn7JT4EDAJ2X/LPHhGfmRc/I7RNvoPw36nsfrLkh6Uzj1AkN6rTy7qaSPH/x+Ko5c+J4vfxHUGGVWc08AwN3vtWzcV/at0IFy0NJrS8jlkgZcUThKnzG3ExYmZm1qEUxUl71gJ6Ei6z60m4tXJtoHvKQVVhEfBSix8LWvzvdxOOy8zMLJf+H8xE5KOGtrkAAAAAAElFTkSuQmCC" alt="OREX" /><h2>A mesma app, em Windows, Linux e Mac.</h2></div>
+    <div class="left"><span class="wm" role="img" aria-label="orex.ia">orex<i>.ia</i></span><h2>Em Windows, hoje. Linux e Mac a caminho.</h2></div>
     <div class="os"><div><b>Win</b>Windows</div><div><b>Lx</b>Linux</div><div><b>Mac</b>macOS</div></div>
   </div>
 </section>
 
 <section id="evolucao">
   <div class="wrap">
-    <div class="tab reveal"><div class="l"><span class="sheet-no exp">05</span><span class="ttl">Evolução</span></div><div class="r">Produto vivo</div></div>
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">10</span><span class="ttl">Evolução</span></div><div class="r">Produto vivo</div></div>
     <div class="sec-head reveal">
-      <h2>Não é uma promessa. Já está a funcionar — e cresce todas as semanas.</h2>
-      <p>O OREX está em uso real e ganha capacidades novas quase todos os dias. Os nove módulos lá em cima são só o cabeçalho: por baixo há muito mais, já instalado e a ser afinado com quem o usa.</p>
+      <h2>É um protótipo, e já funciona.</h2>
+      <p>Ganha capacidades novas todas as semanas. Os nove módulos são só o cabeçalho: por baixo há muito mais, já instalado e a ser afinado.</p>
     </div>
 
     <div class="evo reveal">
       <div>
         <div class="now">
           <div class="rel">Versão distribuída</div>
-          <div class="big" id="verBig">1.262<span class="u"> .0</span></div>
-          <div class="sub">a correr em obra, hoje</div>
+          <div class="big" id="verBig">1.266<span class="u"> .0</span></div>
+          <div class="sub">protótipo funcional</div>
           <div class="split">
             <div><div class="k">Arranque</div><div class="n">6 jun</div></div>
-            <div><div class="k">Semanas</div><div class="n">24</div></div>
+            <div><div class="k">Semanas</div><div class="n">29</div></div>
             <div><div class="k">Versões</div><div class="n">260+</div></div>
-            <div><div class="k">Plataformas</div><div class="n">3</div></div>
+            <div><div class="k">Sistema</div><div class="n">Win</div></div>
           </div>
         </div>
 
@@ -816,11 +918,11 @@
             <span class="chip">Sustentabilidade</span><span class="chip">RTLS</span><span class="chip">Gestão documental</span>
             <span class="chip">Multi-empresa</span><span class="chip">Pedido rápido com IA</span><span class="chip">App de obra (telemóvel)</span>
             <span class="chip">Dossier da obra</span><span class="chip">Correspondência</span><span class="chip">Submissões ao Dono de Obra</span>
-            <span class="chip">Concursos públicos (BASE)</span><span class="chip">Remessas de projecto</span><span class="chip">ISO 19650</span>
+            <span class="chip">Concursos públicos (BASE)</span><span class="chip">Remessas de projeto</span><span class="chip">ISO 19650</span>
             <span class="chip">Autos por email</span><span class="chip">Agenda</span>
             <span class="chip">Leitura das peças</span><span class="chip">Mapeamento de mapas</span><span class="chip">Requisitos do concurso</span>
             <span class="chip">Divergências de medição</span><span class="chip">Medições por artigo</span><span class="chip">Peças da proposta</span>
-            <span class="chip">Facturas que entram e que saem</span><span class="chip">Conferência de facturas</span><span class="chip">Leitura do QR</span>
+            <span class="chip">Faturas que entram e que saem</span><span class="chip">Conferência de faturas</span><span class="chip">Leitura do QR</span>
             <span class="chip">Contas correntes</span><span class="chip">Tesouraria</span><span class="chip">CSV para a contabilidade</span>
             <span class="chip">Revisão de preços</span><span class="chip">Índices do IMPIC</span><span class="chip">Registo da legislação</span>
             <span class="chip">Painel da obra</span><span class="chip">Encargos contratuais</span><span class="chip">OREX-WBS</span>
@@ -831,17 +933,20 @@
       </div>
 
       <div>
-        <div class="vlog">
-          <div class="row cur"><span class="v">1.262</span><span class="d">O registo da legislação: a aplicação confere sozinha se a lei da revisão mudou — e avisa</span><span class="dt">23 nov · agora</span></div>
+        <div class="vlog"><div class="row cur"><span class="v">1.266</span><span class="d">A fatura e o auto ligam-se, e fica escrito quem ligou e quando</span><span class="dt">26 dez · agora</span></div>
+          <div class="row"><span class="v">1.265</span><span class="d">Uma leitura grande de PDF já não para o programa</span><span class="dt">26 dez</span></div>
+          <div class="row"><span class="v">1.264</span><span class="d">A conferência da fatura mostra o auto e a encomenda, e abre-os</span><span class="dt">25 dez</span></div>
+          <div class="row"><span class="v">1.262</span><span class="d">O registo da legislação: a aplicação confere sozinha se a lei da revisão mudou — e avisa</span><span class="dt">23 nov</span></div>
           <div class="row"><span class="v">1.261</span><span class="d">Revisão de preços em Tabelas: os índices, as fórmulas-tipo e as simulações</span><span class="dt">22 nov</span></div>
-          <div class="row"><span class="v">1.260</span><span class="d">A revisão de preços da obra: o cálculo, os acertos e o rascunho de factura</span><span class="dt">21 nov</span></div>
+          <div class="row"><span class="v">1.260</span><span class="d">A revisão de preços da obra: o cálculo, os acertos e o rascunho de fatura</span><span class="dt">21 nov</span></div></div>
+        <details class="dobra solta"><summary><span class="code">DESDE JUNHO</span><span class="tit">Ver todos os marcos</span></summary><div class="vlog">
           <div class="row"><span class="v">1.259</span><span class="d">O boletim de materiais enche-se a partir da lista da obra</span><span class="dt">19 nov</span></div>
-          <div class="row"><span class="v">1.256</span><span class="d">A factura reconhece a encomenda, e o recurso liga-se ao produto</span><span class="dt">19 nov</span></div>
+          <div class="row"><span class="v">1.256</span><span class="d">A fatura reconhece a encomenda, e o recurso liga-se ao produto</span><span class="dt">19 nov</span></div>
           <div class="row"><span class="v">1.255</span><span class="d">O painel da obra em seis blocos — e nenhum zero a fingir de resposta</span><span class="dt">17 nov</span></div>
           <div class="row"><span class="v">1.254</span><span class="d">As portas fechadas: o que se alcançava por fora da aplicação deixa de se alcançar</span><span class="dt">17 nov</span></div>
-          <div class="row"><span class="v">1.253</span><span class="d">A factura ao dono de obra nasce dos autos, e abre na lista geral</span><span class="dt">16 nov</span></div>
+          <div class="row"><span class="v">1.253</span><span class="d">A fatura ao dono de obra nasce dos autos, e abre na lista geral</span><span class="dt">16 nov</span></div>
           <div class="row"><span class="v">1.252</span><span class="d">A fase é a única verdade da obra, e «comprometido» é o que está encomendado</span><span class="dt">16 nov</span></div>
-          <div class="row"><span class="v">1.251</span><span class="d">A conferência das facturas que entram: ler, imputar à obra e validar</span><span class="dt">12 nov</span></div>
+          <div class="row"><span class="v">1.251</span><span class="d">A conferência das faturas que entram: ler, imputar à obra e validar</span><span class="dt">12 nov</span></div>
           <div class="row"><span class="v">1.250</span><span class="d">A leitura das peças arruma pela sigla, e o cartão manda no lote</span><span class="dt">3 nov</span></div>
           <div class="row"><span class="v">1.246</span><span class="d">As impressões do estudo — MQT, medições, composição e recursos</span><span class="dt">2 nov</span></div>
           <div class="row"><span class="v">1.230</span><span class="d">A base de dados reconstrói-se do git, com diferença zero</span><span class="dt">11 out</span></div>
@@ -849,7 +954,7 @@
           <div class="row"><span class="v">1.213</span><span class="d">Encargos Contratuais — um coeficiente próprio, aplicado uma vez só</span><span class="dt">30 set</span></div>
           <div class="row"><span class="v">1.211</span><span class="d">O estaleiro e a SST passam a ser a lista de cada empresa, e imputam-se por tipo</span><span class="dt">29 set</span></div>
           <div class="row"><span class="v">1.210</span><span class="d">A passagem do estudo para a obra, elemento a elemento — e a obra em paridade com a orçamentação</span><span class="dt">28 set</span></div>
-          <div class="row"><span class="v">1.194</span><span class="d">A árvore do projectista também se lê: 94% de um concurso arrumado sozinho</span><span class="dt">4 set</span></div>
+          <div class="row"><span class="v">1.194</span><span class="d">A árvore do projetista também se lê: 94% de um concurso arrumado sozinho</span><span class="dt">4 set</span></div>
           <div class="row"><span class="v">1.157</span><span class="d">A leitura das peças propõe o papel de cada uma — e o papel arruma o dossier</span><span class="dt">27 ago</span></div>
           <div class="row"><span class="v">1.156</span><span class="d">O código do concurso fica escrito, e um código nosso tem de se justificar</span><span class="dt">27 ago</span></div>
           <div class="row"><span class="v">1.154</span><span class="d">Leitura das peças — o aviso com o custo, antes de a corrida começar</span><span class="dt">26 ago</span></div>
@@ -857,7 +962,7 @@
           <div class="row"><span class="v">1.149</span><span class="d">Trazer um concurso do Portal BASE para dentro de um estudo, com as peças</span><span class="dt">25 ago</span></div>
           <div class="row"><span class="v">1.145</span><span class="d">Agenda — o assunto com gente dentro, o fio e o âmbito pessoal</span><span class="dt">24 ago</span></div>
           <div class="row"><span class="v">1.143</span><span class="d">Concursos públicos do Portal BASE — anúncios abertos e contratos adjudicados</span><span class="dt">24 ago</span></div>
-          <div class="row"><span class="v">1.142</span><span class="d">A remessa arruma-se sozinha — os projectos saem da especialidade e da fase</span><span class="dt">23 ago</span></div>
+          <div class="row"><span class="v">1.142</span><span class="d">A remessa arruma-se sozinha — os projetos saem da especialidade e da fase</span><span class="dt">23 ago</span></div>
           <div class="row"><span class="v">1.135</span><span class="d">O auto do subempreiteiro chega e volta por email</span><span class="dt">14 ago</span></div>
           <div class="row"><span class="v">1.127</span><span class="d">O modelo BIM passa a ser uma emissão na camada documental</span><span class="dt">13 ago</span></div>
           <div class="row"><span class="v">1.123</span><span class="d">Agenda — o que aconteceu e o que está marcado, na mesma linha de tempo</span><span class="dt">10 ago</span></div>
@@ -876,8 +981,8 @@
           <div class="row"><span class="v">1.10</span><span class="d">Módulo de Obra (paridade com a orçamentação)</span><span class="dt">16 jun</span></div>
           <div class="row"><span class="v">1.07</span><span class="d">Consultas (RFQ) e fornecedores multi-empresa</span><span class="dt">15 jun</span></div>
           <div class="row"><span class="v">1.01</span><span class="d">Primeira versão em obra: presença, versões, sessões</span><span class="dt">7 jun</span></div>
-        </div>
-        <div class="vlog-note">Os marcos. Entre eles vão mais de duzentas versões — correcções e afinações a pedido de quem usa.</div>
+        </div></details>
+        <div class="vlog-note">Os marcos. Entre eles vão mais de duzentas versões — correções e afinações a pedido de quem usa.</div>
       </div>
     </div>
   </div>
@@ -885,16 +990,16 @@
 
 <section id="beta">
   <div class="wrap">
-    <div class="tab reveal"><div class="l"><span class="sheet-no exp">06</span><span class="ttl">Programa-piloto</span></div><div class="r">Descarrega e experimenta</div></div>
+    <div class="tab reveal"><div class="l"><span class="sheet-no exp">11</span><span class="ttl">Testar</span></div><div class="r">Em situação real, com a nossa equipa</div></div>
     <div class="offer-card reveal">
       <div class="offer-left">
         <span class="eyebrow">Convite a empresas de construção</span>
-        <h2>Pede o OREX e experimenta. 6 meses grátis.</h2>
-        <p>Procuramos empresas de 1 a 8 milhões para serem das primeiras a usar o OREX em obra e ajudar a afiná-lo. Preenche aqui ao lado e <strong>enviamos-te o link de descarga por email</strong>, após uma validação rápida.</p>
+        <h2>Procuramos empresas para testar em obra. 6 meses grátis.</h2>
+        <p>A orex.ia é um protótipo a funcionar. Precisamos de empresas de 1 a 8 milhões que a usem <strong>numa obra ou num concurso a sério</strong>, com a equipa da orex.ia ao lado. Preenche o pedido e <strong>enviamos-te o link de descarga por email</strong>, após uma validação rápida.</p>
         <ul class="offer-perks">
           <li><span class="chk"></span><span><strong>Recebes o link da última versão</strong> (Windows) por email, após validação.</span></li>
           <li><span class="chk"></span><span><strong>6 meses de utilização gratuita.</strong></span></li>
-          <li><span class="chk"></span><span>Apoio direto da equipa e <strong>linha aberta às vossas sugestões</strong>.</span></li>
+          <li><span class="chk"></span><span><strong>A equipa da orex.ia acompanha-te:</strong> no arranque, com os teus dados, e durante o teste.</span></li>
           <li><span class="chk"></span><span>Decidem connosco o que entra primeiro.</span></li>
           <li><span class="chk"></span><span><strong>Países de expressão portuguesa:</strong> a testers credíveis, distribuímos versão na moeda local.</span></li>
           <li><span class="chk"></span><span>Sem compromisso de continuidade no fim do período.</span></li>
@@ -909,9 +1014,9 @@
           <div class="field"><label for="perfil">Especialidade</label>
             <select id="perfil" name="Especialidade" required><option value="" disabled selected>Seleciona uma opção</option><option>Empreiteiro geral</option><option>Estruturas</option><option>Instalações hidráulicas</option><option>Instalações elétricas</option><option>Outra</option></select>
           </div>
-          <button type="submit" class="btn btn-primary">Pedir acesso ao OREX <span class="arrow">&rarr;</span></button>
+          <button type="submit" class="btn btn-primary">Pedir acesso à orex.ia <span class="arrow">&rarr;</span></button>
           <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
-          <p class="fineprint"><span id="verFine">OREX v1.262 · Windows 64-bit · ~93 MB</span> · Linux e macOS a caminho.<br /><strong>Validamos cada pedido</strong> e enviamos o link de descarga por email — assim controlamos quem testa o OREX.</p>
+          <p class="fineprint"><span id="verFine">orex.ia v1.266 · Windows 64-bit · ~115 MB</span> · Linux e macOS a caminho.<br /><strong>Validamos cada pedido</strong> e enviamos o link de descarga por email — assim controlamos quem testa a orex.ia.</p>
         </form>
       </div>
     </div>
@@ -921,10 +1026,10 @@
 <footer>
   <div class="wrap">
     <div class="titleblock">
-      <div class="cell brandcell"><img class="logo" src="data:image/png;base64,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" alt="OREX" /><div class="k">Next-Gen Construction</div><div class="v mono">Portugal · 2026</div></div>
-      <div class="cell"><div class="k">Estado</div><div class="v" id="verFoot">Beta · v1.262</div></div>
+      <div class="cell brandcell"><span class="wm" role="img" aria-label="orex.ia">orex<i>.ia</i></span><div class="k">Plataforma Inteligente da Construção</div><div class="v mono">Portugal · 2026</div></div>
+      <div class="cell"><div class="k">Estado</div><div class="v" id="verFoot">Protótipo · v1.266</div></div>
       <div class="cell"><div class="k">Escala</div><div class="v">1:1</div></div>
-      <div class="cell"><div class="k">Folha</div><div class="v">01 / 06</div></div>
+      <div class="cell"><div class="k">Folha</div><div class="v">01 / 11</div></div>
       <div class="cell"><div class="k">Contacto</div><div class="v mono">beta@orexerp.pt</div></div>
     </div>
   </div>
@@ -949,11 +1054,15 @@
       const big = document.getElementById('verBig');
       if (big) big.innerHTML = curto + '<span class="u"> .' + p[2] + '</span>';
       const fine = document.getElementById('verFine');
-      if (fine) fine.textContent = 'OREX v' + curto + ' · Windows 64-bit' + (mb ? ' · ~' + mb + ' MB' : '');
+      if (fine) fine.textContent = 'orex.ia v' + curto + ' · Windows 64-bit' + (mb ? ' · ~' + mb + ' MB' : '');
       const foot = document.getElementById('verFoot');
-      if (foot) foot.textContent = 'Beta · v' + curto;
+      if (foot) foot.textContent = 'Protótipo · v' + curto;
     } catch (e) { /* sem rede: fica o que está escrito */ }
   })();
+
+  // uma ligação para uma secção dobrada abre-a
+  const abrir=()=>{const d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true;};
+  addEventListener('hashchange',abrir);abrir();
 
   const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
