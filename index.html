@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+<!-- orex.ia · site · v16 · 2026-12-29 -->
 <html lang="pt-PT">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>orex.ia — Plataforma Inteligente da Construção</title>
-<meta name="description" content="orex.ia é a Plataforma Inteligente da Construção: concurso, orçamento, compras, obra, custos e faturas ligados, com IA e telemóvel. Protótipo à procura de empresas para testar em situação real, com o compromisso da nossa equipa." />
+<meta name="description" content="orex.ia é a Plataforma Inteligente da Construção: concurso, orçamento, compras, obra, custos e faturas ligados, com IA e telemóvel. Em teste, à procura de empresas para usar em situação real, com o compromisso da nossa equipa." />
 <!-- Formulario (Nome/Empresa/Email/Especialidade) faz POST no-cors para um Apps Script (/exec) que envia email a beta@orexerp.pt; a seguir arranca a descarga do bucket publico Supabase (chave fixa OREX-ERP-Setup-latest.exe). Figura = ilustracao SVG. -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -302,7 +303,7 @@
   @media (max-width:560px){ .percurso{grid-template-columns:1fr;gap:10px;} }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.reveal{opacity:1;transform:none;}.draw{stroke-dashoffset:0;}}
 
-  /* -- orex.ia · PIC -- */
+  /* -- orex.ia -- */
   .wm{font-family:"Archivo Expanded","Archivo",sans-serif;font-weight:900;font-size:1.35rem;letter-spacing:-.02em;line-height:1;display:inline-block;}
   .wm i{font-style:normal;opacity:.55;} nav .wm{color:var(--paper);} .platform .wm{margin-bottom:18px;} .brandcell .wm{margin-bottom:12px;}
   .nav-links{gap:22px;} section{padding:72px 0;} [id]{scroll-margin-top:58px;}
@@ -354,6 +355,12 @@
     #beta .field{margin-bottom:12px;min-width:0;} #beta .field label{margin-bottom:3px;} #beta .field input,#beta .field select{padding:7px 11px;font-size:.9rem;} #beta .offer-right .btn-primary{padding:10px 16px;} #beta .fineprint{font-size:.72rem;line-height:1.4;margin:8px 0 0;}
   }
   .escura .note strong{color:var(--paper);}
+  .funciona{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;} .vlog.funciona .row{grid-template-columns:1fr auto;} .funciona .row:nth-child(7){border-top:none;} .funciona .row:nth-child(n+7){border-left:1px solid var(--line-2);} .funciona .d{color:var(--ink);}
+  .hist{margin:10px 0 0;font-size:.88rem;color:var(--ink-2);}
+  .field textarea{width:100%;padding:13px 14px;border:1px solid var(--line);background:#fff;font-family:"Inter",sans-serif;font-size:.96rem;color:var(--ink);resize:vertical;display:block;} .field textarea:focus{outline:none;border-color:var(--ink);}
+  @media (max-width:800px){.funciona{display:block;} .funciona .row:nth-child(7){border-top:1px solid var(--line-2);} .funciona .row:nth-child(n+7){border-left:none;} .vlog.funciona .row .dt{grid-column:auto;}}
+  @media (min-width:961px){#beta #betaForm .larga{grid-column:1/-1;} #beta .field textarea{padding:7px 11px;font-size:.9rem;line-height:1.35;} #beta .offer-top{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:22px;padding:14px 26px 10px;} #beta .offer-top .piloto{color:var(--ink);margin:0;} #beta .offer-top p:last-child{flex-basis:100%;} #beta .field{margin-bottom:8px;} #beta .field textarea{padding:5px 11px;font-size:.85rem;line-height:1.3;} #beta .offer-left,#beta .offer-mid,#beta .offer-right{padding-top:14px;padding-bottom:12px;}}
+  .offer-top .piloto{color:var(--ink);}
   .em-obra{display:inline-block;margin-top:14px;font-size:.9rem;color:var(--ink-2);}
   @media (max-width:640px){.tabela table{min-width:0;} .tabela table,.tabela tbody,.tabela tr,.tabela th,.tabela td{display:block;width:auto!important;border-left:none;} .tabela thead{display:none;} .tabela tbody th{font-size:1.08rem;border-top:1px solid var(--ink);padding:18px 16px 8px;} .tabela tr:first-child th{border-top:none;} .tabela td{padding:9px 16px;} .tabela td::before{content:attr(data-l);display:block;font-family:"JetBrains Mono",monospace;font-size:.68rem;opacity:.75;}}
   @media (max-width:1080px){.nav-links a:not(.cta-nav){display:none;}}
@@ -384,14 +391,14 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">Plataforma Inteligente da Construção · PIC</span>
+      <span class="eyebrow">Plataforma inteligente da construção</span>
       <h1>As ferramentas das grandes,<br><span class="u">na tua equipa.</span></h1>
       <p class="lead">A <strong>orex.ia</strong> liga o concurso, o orçamento, as compras, a obra e as faturas. O que se escreve uma vez serve até à conta final, e uma equipa pequena produz mais sem contratar mais gente.</p>
       <div class="hero-cta">
         <a href="#beta" class="btn btn-primary">Testar connosco, em obra <span class="arrow">&rarr;</span></a>
         <a href="#ganhas" class="btn btn-ghost">Ver o que ganhas</a>
       </div>
-      <div class="hero-note"><span class="dot"></span> Protótipo a funcionar. Procuramos empresas de 1 a 8 milhões para o testar em obra.</div>
+      <div class="hero-note"><span class="dot"></span> Em teste. Procuramos empresas de 1 a 10 milhões para a testar em obra.</div>
       <a class="em-obra" href="/app/">Estás em obra? <b>Ligar o telemóvel &rarr;</b></a>
     </div>
 
@@ -518,7 +525,7 @@
   <div class="wrap folha-00">
     <div class="tab reveal"><div class="l"><span class="sheet-no exp">00</span><span class="ttl">O problema</span></div><div class="r">Porque é que isto existe</div></div>
 
-    <h2 class="p-tit reveal">A mesma informação, escrita quatro vezes.</h2>
+    <h2 class="p-tit reveal">A mesma informação, escrita cinco vezes.</h2>
 
     <!-- O PERCURSO DEITADO. Em pe eram cinco linhas e meia folha; deitado sao
          cinco colunas e quatro centimetros. O texto e o mesmo. -->
@@ -829,23 +836,8 @@
       <p>Há bons produtos no mercado. O que muda é <strong>de onde partem</strong>. Quem parte da contabilidade organiza a obra à volta da conta. A orex.ia organiza a conta à volta da obra: o artigo, o recurso, a encomenda.</p>
     </div>
     <div class="origens reveal">
-      <div class="grupo">
-        <div class="cab"><span class="n">NACIONAIS</span><b>Partem da contabilidade e da gestão</b></div>
-        <dl>
-          <div><dt>Cegid Primavera</dt><dd>O primeiro produto da Primavera foi o Contalib, um programa de <strong>contabilidade</strong>. Hoje é um ERP com módulo de construção: orçamento, autos, custos e revisão de preços.</dd></div>
-          <div><dt>PHC</dt><dd>Software de <strong>gestão</strong> desde 1989, hoje também do grupo Cegid. Um ERP para muitos setores, com contabilidade; a construção é um deles, com orçamento e autos.</dd></div>
-        </dl>
-      </div>
-      <div class="grupo">
-        <div class="cab"><span class="n">INTERNACIONAIS</span><b>Partem do projeto, da obra ou das finanças</b></div>
-        <dl>
-          <div><dt>Autodesk Forma</dt><dd>Parte do <strong>projeto e do modelo BIM</strong>. Junta desde 2026 o antigo Autodesk Construction Cloud, com gestão de obra e de custos.</dd></div>
-          <div><dt>Procore</dt><dd>Parte da <strong>gestão de obra</strong>. O preço é anual, por orçamento, conforme o volume de obra da empresa. A contabilidade liga-se a outros programas.</dd></div>
-          <div><dt>SAP</dt><dd>O primeiro sistema, nos anos 70, foi de <strong>contabilidade financeira</strong>. É hoje um ERP para todos os setores, com soluções e parceiros para a construção.</dd></div>
-        </dl>
-      </div>
       <div class="grupo nos">
-        <div class="cab"><span class="n">OREX.IA</span><b>Parte da obra de uma empresa portuguesa de 1 a 8 milhões</b></div>
+        <div class="cab"><span class="n">OREX.IA</span><b>Parte da obra de uma empresa portuguesa de 1 a 10 milhões</b></div>
         <p>Do concurso à conta final, com o custo visto por atividade, por recurso e por encomenda. Não faz contabilidade: entrega os dados ao programa que já tens, ou liga-se a ele.</p>
       </div>
     </div>
@@ -859,13 +851,13 @@
           <tr><th scope="row">Contratação pública portuguesa</th><td data-l="Folhas de cálculo e email">À mão</td><td data-l="Programas nacionais">Autos e retenções, em geral sim; revisão de preços, em alguns</td><td data-l="Plataformas internacionais">Em geral, por adaptar</td><td data-l="orex.ia" class="nos">Portal BASE, autos e índices do IMPIC incluídos</td></tr>
           <tr><th scope="row">BIM</th><td data-l="Folhas de cálculo e email">Não</td><td data-l="Programas nacionais">Varia</td><td data-l="Plataformas internacionais">Ponto forte de várias</td><td data-l="orex.ia" class="nos">Modelo IFC ligado ao artigo do mapa</td></tr>
           <tr><th scope="row">IA</th><td data-l="Folhas de cálculo e email">À parte</td><td data-l="Programas nacionais">Varia</td><td data-l="Plataformas internacionais">Varia</td><td data-l="orex.ia" class="nos">Dentro do trabalho, com o custo dito antes</td></tr>
-          <tr><th scope="row">Contabilidade oficial</th><td data-l="Folhas de cálculo e email">À parte</td><td data-l="Programas nacionais">Ponto forte de vários</td><td data-l="Plataformas internacionais">Ponto forte da SAP; nas outras, por ligação</td><td data-l="orex.ia" class="nos">Não faz: entrega os dados na forma do teu programa, ou liga-se por API</td></tr>
+          <tr><th scope="row">Contabilidade oficial</th><td data-l="Folhas de cálculo e email">À parte</td><td data-l="Programas nacionais">Ponto forte de vários</td><td data-l="Plataformas internacionais">Ponto forte de algumas; nas outras, por ligação</td><td data-l="orex.ia" class="nos">Não faz: entrega os dados na forma do teu programa, ou liga-se por API</td></tr>
           <tr><th scope="row">Arranque</th><td data-l="Folhas de cálculo e email">Imediato</td><td data-l="Programas nacionais">Em geral, com implementação</td><td data-l="Plataformas internacionais">Em geral, com implementação</td><td data-l="orex.ia" class="nos">Com o que já tens, por partes</td></tr>
-          <tr><th scope="row">Maturidade</th><td data-l="Folhas de cálculo e email">—</td><td data-l="Programas nacionais">Produtos consolidados</td><td data-l="Plataformas internacionais">Produtos consolidados</td><td data-l="orex.ia" class="nos">Protótipo: moldas o que vem a seguir</td></tr>
+          <tr><th scope="row">Maturidade</th><td data-l="Folhas de cálculo e email">—</td><td data-l="Programas nacionais">Produtos consolidados</td><td data-l="Plataformas internacionais">Produtos consolidados</td><td data-l="orex.ia" class="nos">Em teste: moldas o que vem a seguir</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note reveal">Comparação feita com informação pública, em dezembro de 2026. A tabela é geral: cada produto é um caso, confirma com quem o vende. As marcas pertencem aos seus donos. Fontes: <a href="https://www.cegid.com/ib/pt/solucoes/software-construcao-civil/" target="_blank" rel="noopener">Cegid Construção</a>, <a href="https://rhmagazine.pt/jose-dionisio-co-ceo-da-primavera-software-solutions/" target="_blank" rel="noopener">origem da Primavera</a>, <a href="https://www.cegid.com/ib/pt/produtos/cegid-phc-software-gestao/" target="_blank" rel="noopener">Cegid PHC</a>, <a href="https://phc.ergostek.com/construcao-civil/" target="_blank" rel="noopener">PHC Construção Civil</a>, <a href="https://www.autodesk.com/blogs/construction/autodesk-construction-cloud-is-now-forma/" target="_blank" rel="noopener">Autodesk</a>, <a href="https://www.procore.com/pricing" target="_blank" rel="noopener">Procore</a>, <a href="https://www.sap.com/about/company/history/1972-1980.html" target="_blank" rel="noopener">SAP</a>.</p>
+    <p class="note reveal">Comparação geral, por tipo de produto, feita com informação pública em dezembro de 2026. Cada produto é um caso: confirma com quem o vende.</p>
   </div>
 </section>
 
@@ -915,7 +907,7 @@
     <div class="tab reveal"><div class="l"><span class="sheet-no exp">09</span><span class="ttl">Para quem</span></div><div class="r">Segmento</div></div>
     <div class="target reveal">
       <div>
-        <div class="band-num exp">1&ndash;8 M&euro;<small>Faturação anual</small></div>
+        <div class="band-num exp">1&ndash;10 M&euro;<small>Faturação anual</small></div>
         <p style="margin-top:24px;color:var(--ink-2);max-width:34ch;">Demasiado grande para o Excel, demasiado prática para os sistemas gigantes. Todas as especialidades:</p>
       </div>
       <div class="sectors">
@@ -939,79 +931,27 @@
   <div class="wrap">
     <div class="tab reveal"><div class="l"><span class="sheet-no exp">10</span><span class="ttl">Evolução</span></div><div class="r">Produto vivo</div></div>
     <div class="sec-head reveal">
-      <h2>É um protótipo, e já funciona.</h2>
-      <p>Ganha capacidades novas todas as semanas. Os nove módulos são só o cabeçalho: por baixo há muito mais, já instalado e a ser afinado.</p>
+      <h2>O que já funciona, e desde quando.</h2>
+      <p>A orex.ia é um protótipo em teste. Cada linha diz o mês em que a capacidade ficou disponível na versão distribuída.</p>
     </div>
 
-    <div class="evo reveal">
-      <div>
-        <div class="now">
-          <div class="rel">Versão distribuída</div>
-          <div class="big" id="verBig">1.266<span class="u"> .0</span></div>
-          <div class="sub">protótipo funcional</div>
-          <div class="split">
-            <div><div class="k">Arranque</div><div class="n">6 jun</div></div>
-            <div><div class="k">Semanas</div><div class="n">29</div></div>
-            <div><div class="k">Versões</div><div class="n">260+</div></div>
-            <div><div class="k">Sistema</div><div class="n">Win</div></div>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="vlog"><div class="row cur"><span class="v">1.266</span><span class="d">A fatura e o auto ligam-se, e fica escrito quem ligou e quando</span><span class="dt">26 dez · agora</span></div>
-          <div class="row"><span class="v">1.265</span><span class="d">Uma leitura grande de PDF já não para o programa</span><span class="dt">26 dez</span></div>
-          <div class="row"><span class="v">1.264</span><span class="d">A conferência da fatura mostra o auto e a encomenda, e abre-os</span><span class="dt">25 dez</span></div>
-          <div class="row"><span class="v">1.262</span><span class="d">O registo da legislação: a aplicação confere sozinha se a lei da revisão mudou — e avisa</span><span class="dt">23 nov</span></div>
-          <div class="row"><span class="v">1.261</span><span class="d">Revisão de preços em Tabelas: os índices, as fórmulas-tipo e as simulações</span><span class="dt">22 nov</span></div>
-          <div class="row"><span class="v">1.260</span><span class="d">A revisão de preços da obra: o cálculo, os acertos e o rascunho de fatura</span><span class="dt">21 nov</span></div></div>
-      </div>
+    <div class="vlog funciona reveal">
+      <div class="row"><span class="d">Consultas a fornecedores</span><span class="dt">junho de 2026</span></div>
+      <div class="row"><span class="d">Gestão de obra</span><span class="dt">junho de 2026</span></div>
+      <div class="row"><span class="d">Localização em tempo real, RTLS (demonstrador)</span><span class="dt">junho de 2026</span></div>
+      <div class="row"><span class="d">Modelo BIM (IFC) e COBie</span><span class="dt">junho de 2026</span></div>
+      <div class="row"><span class="d">Preços padrão</span><span class="dt">junho de 2026</span></div>
+      <div class="row"><span class="d">App de obra no telemóvel, por QR e sem rede</span><span class="dt">agosto de 2026</span></div>
+      <div class="row"><span class="d">Dossier da obra</span><span class="dt">agosto de 2026</span></div>
+      <div class="row"><span class="d">Concursos públicos do Portal BASE</span><span class="dt">agosto de 2026</span></div>
+      <div class="row"><span class="d">Mapa de quantidades importado inteiro</span><span class="dt">agosto de 2026</span></div>
+      <div class="row"><span class="d">Conferência das faturas que entram</span><span class="dt">novembro de 2026</span></div>
+      <div class="row"><span class="d">Revisão de preços da obra</span><span class="dt">novembro de 2026</span></div>
+      <div class="row"><span class="d">Captura de faturas e guias pelo telemóvel</span><span class="dt">dezembro de 2026</span></div>
     </div>
+    <p class="note reveal"><strong>Em desenvolvimento:</strong> compras tratadas por agentes; aviso de preço envelhecido e pedido de cotação nos preços padrão.</p>
+    <p class="hist reveal"><a href="/historico/">Ver o histórico completo</a></p>
     <div class="evo-baixo reveal">
-        <details class="dobra solta"><summary><span class="code">DESDE JUNHO</span><span class="tit">Ver todos os marcos</span></summary><div class="vlog">
-          <div class="row"><span class="v">1.259</span><span class="d">O boletim de materiais enche-se a partir da lista da obra</span><span class="dt">19 nov</span></div>
-          <div class="row"><span class="v">1.256</span><span class="d">A fatura reconhece a encomenda, e o recurso liga-se ao produto</span><span class="dt">19 nov</span></div>
-          <div class="row"><span class="v">1.255</span><span class="d">O painel da obra em seis blocos — e nenhum zero a fingir de resposta</span><span class="dt">17 nov</span></div>
-          <div class="row"><span class="v">1.254</span><span class="d">As portas fechadas: o que se alcançava por fora da aplicação deixa de se alcançar</span><span class="dt">17 nov</span></div>
-          <div class="row"><span class="v">1.253</span><span class="d">A fatura ao dono de obra nasce dos autos, e abre na lista geral</span><span class="dt">16 nov</span></div>
-          <div class="row"><span class="v">1.252</span><span class="d">A fase é a única verdade da obra, e «comprometido» é o que está encomendado</span><span class="dt">16 nov</span></div>
-          <div class="row"><span class="v">1.251</span><span class="d">A conferência das faturas que entram: ler, imputar à obra e validar</span><span class="dt">12 nov</span></div>
-          <div class="row"><span class="v">1.250</span><span class="d">A leitura das peças arruma pela sigla, e o cartão manda no lote</span><span class="dt">3 nov</span></div>
-          <div class="row"><span class="v">1.246</span><span class="d">As impressões do estudo — MQT, medições, composição e recursos</span><span class="dt">2 nov</span></div>
-          <div class="row"><span class="v">1.230</span><span class="d">A base de dados reconstrói-se do git, com diferença zero</span><span class="dt">11 out</span></div>
-          <div class="row"><span class="v">1.216</span><span class="d">A decisão da imputação atravessa do estudo para a obra</span><span class="dt">1 out</span></div>
-          <div class="row"><span class="v">1.213</span><span class="d">Encargos Contratuais — um coeficiente próprio, aplicado uma vez só</span><span class="dt">30 set</span></div>
-          <div class="row"><span class="v">1.211</span><span class="d">O estaleiro e a SST passam a ser a lista de cada empresa, e imputam-se por tipo</span><span class="dt">29 set</span></div>
-          <div class="row"><span class="v">1.210</span><span class="d">A passagem do estudo para a obra, elemento a elemento — e a obra em paridade com a orçamentação</span><span class="dt">28 set</span></div>
-          <div class="row"><span class="v">1.194</span><span class="d">A árvore do projetista também se lê: 94% de um concurso arrumado sozinho</span><span class="dt">4 set</span></div>
-          <div class="row"><span class="v">1.157</span><span class="d">A leitura das peças propõe o papel de cada uma — e o papel arruma o dossier</span><span class="dt">27 ago</span></div>
-          <div class="row"><span class="v">1.156</span><span class="d">O código do concurso fica escrito, e um código nosso tem de se justificar</span><span class="dt">27 ago</span></div>
-          <div class="row"><span class="v">1.154</span><span class="d">Leitura das peças — o aviso com o custo, antes de a corrida começar</span><span class="dt">26 ago</span></div>
-          <div class="row"><span class="v">1.150</span><span class="d">O mapa de quantidades entra inteiro: as notas viram requisitos e as divergências ganham percentagem</span><span class="dt">26 ago</span></div>
-          <div class="row"><span class="v">1.149</span><span class="d">Trazer um concurso do Portal BASE para dentro de um estudo, com as peças</span><span class="dt">25 ago</span></div>
-          <div class="row"><span class="v">1.145</span><span class="d">Agenda — o assunto com gente dentro, o fio e o âmbito pessoal</span><span class="dt">24 ago</span></div>
-          <div class="row"><span class="v">1.143</span><span class="d">Concursos públicos do Portal BASE — anúncios abertos e contratos adjudicados</span><span class="dt">24 ago</span></div>
-          <div class="row"><span class="v">1.142</span><span class="d">A remessa arruma-se sozinha — os projetos saem da especialidade e da fase</span><span class="dt">23 ago</span></div>
-          <div class="row"><span class="v">1.135</span><span class="d">O auto do subempreiteiro chega e volta por email</span><span class="dt">14 ago</span></div>
-          <div class="row"><span class="v">1.127</span><span class="d">O modelo BIM passa a ser uma emissão na camada documental</span><span class="dt">13 ago</span></div>
-          <div class="row"><span class="v">1.123</span><span class="d">Agenda — o que aconteceu e o que está marcado, na mesma linha de tempo</span><span class="dt">10 ago</span></div>
-          <div class="row"><span class="v">1.118</span><span class="d">Correspondência e submissões ao Dono de Obra, com histórico imutável</span><span class="dt">9 ago</span></div>
-          <div class="row"><span class="v">1.113</span><span class="d">Modelo documental — Dossier da Obra, tudo num sítio só</span><span class="dt">8 ago</span></div>
-          <div class="row"><span class="v">1.108</span><span class="d">App de obra no telemóvel — emparelha por QR e funciona sem rede</span><span class="dt">7 ago</span></div>
-          <div class="row"><span class="v">1.104</span><span class="d">Consultas — triagem das respostas e comparativo automático</span><span class="dt">4 ago</span></div>
-          <div class="row"><span class="v">1.91</span><span class="d">Obras — preço contratual congelado e mapa de medição completo</span><span class="dt">31 jul</span></div>
-          <div class="row"><span class="v">1.90</span><span class="d">Composição por IA — matriz de ofícios da empresa (fazer ou comprar)</span><span class="dt">29 jul</span></div>
-          <div class="row"><span class="v">1.76</span><span class="d">Gestão Contratual + Análise Preventiva de Riscos (IA)</span><span class="dt">1 jul</span></div>
-          <div class="row"><span class="v">1.74</span><span class="d">Preços Padrão — biblioteca reutilizável entre obras</span><span class="dt">29 jun</span></div>
-          <div class="row"><span class="v">1.35</span><span class="d">Segurança — permit-to-work, painel e relatórios</span><span class="dt">23 jun</span></div>
-          <div class="row"><span class="v">1.24</span><span class="d">BIM 4D no viewer, ligado ao planeamento</span><span class="dt">21 jun</span></div>
-          <div class="row"><span class="v">1.14</span><span class="d">BIM — COBie + viewer IFC no browser</span><span class="dt">19 jun</span></div>
-          <div class="row"><span class="v">1.13</span><span class="d">RTLS — localização de pessoas e equipamentos</span><span class="dt">18 jun</span></div>
-          <div class="row"><span class="v">1.10</span><span class="d">Módulo de Obra (paridade com a orçamentação)</span><span class="dt">16 jun</span></div>
-          <div class="row"><span class="v">1.07</span><span class="d">Consultas (RFQ) e fornecedores multi-empresa</span><span class="dt">15 jun</span></div>
-          <div class="row"><span class="v">1.01</span><span class="d">Primeira versão em obra: presença, versões, sessões</span><span class="dt">7 jun</span></div>
-        </div></details>
-        <div class="vlog-note">Os marcos. Entre eles vão mais de duzentas versões — correções e afinações a pedido de quem usa.</div>
         <div class="caps">
           <div class="lbl">Já instalado, além dos 9 módulos</div>
           <div class="chips">
@@ -1019,7 +959,7 @@
             <span class="chip">Gestão Contratual</span><span class="chip">Análise de Riscos IA</span><span class="chip">Planeamento 4D</span>
             <span class="chip">Curva-S</span><span class="chip">Estaleiro</span><span class="chip">KPIs & Carteira</span>
             <span class="chip">QTO</span><span class="chip">COBie</span><span class="chip">IDS</span>
-            <span class="chip">Sustentabilidade</span><span class="chip">RTLS</span><span class="chip">Gestão documental</span>
+            <span class="chip">Sustentabilidade</span><span class="chip">RTLS (demonstrador)</span><span class="chip">Gestão documental</span>
             <span class="chip">Multi-empresa</span><span class="chip">Pedido rápido com IA</span><span class="chip">App de obra (telemóvel)</span>
             <span class="chip">Dossier da obra</span><span class="chip">Correspondência</span><span class="chip">Submissões ao Dono de Obra</span>
             <span class="chip">Concursos públicos (BASE)</span><span class="chip">Remessas de projeto</span><span class="chip">ISO 19650</span>
@@ -1044,7 +984,8 @@
     <div class="offer-card reveal">
       <div class="offer-top">
         <h2>Tu dás a obra. Nós damos a equipa.</h2>
-        <p>A orex.ia é um protótipo a funcionar. Procuramos empresas de 1 a 8 milhões que se disponham a testá-lo <strong>numa obra ou num concurso a sério</strong>. A quem o fizer, assumimos um compromisso.</p>
+        <p class="piloto"><strong>Programa piloto 2027 — cinco empresas, uma obra cada.</strong></p>
+        <p>A orex.ia está em teste. Procuramos empresas de 1 a 10 milhões que se disponham a testá-la <strong>numa obra ou num concurso a sério</strong>. A quem o fizer, assumimos um compromisso.</p>
       </div>
       <div class="offer-left">
         <h3 class="comp">O nosso compromisso contigo</h3>
@@ -1052,7 +993,6 @@
           <li><span class="chk"></span><span><strong>A equipa da orex.ia acompanha-te:</strong> no arranque, com os teus dados, e durante o teste.</span></li>
           <li><span class="chk"></span><span><strong>Ouvimos quem usa:</strong> linha aberta às tuas sugestões, e decides connosco o que entra primeiro.</span></li>
           <li><span class="chk"></span><span><strong>Tens sempre a última versão</strong> (Windows). O link segue por email, após uma validação rápida.</span></li>
-          <li><span class="chk"></span><span><strong>Países de expressão portuguesa:</strong> a testers credíveis, distribuímos versão na moeda local.</span></li>
         </ul>
       </div>
       <div class="offer-mid">
@@ -1073,6 +1013,7 @@
           <div class="field"><label for="perfil">Especialidade</label>
             <select id="perfil" name="Especialidade" required><option value="" disabled selected>Escolhe</option><option>Empreiteiro geral</option><option>Estruturas</option><option>Instalações hidráulicas</option><option>Instalações elétricas</option><option>Outra</option></select>
           </div>
+          <div class="field larga"><label for="processo">Que processo quer melhorar? (opcional)</label><textarea id="processo" name="Processo" rows="3"></textarea></div>
           <button type="submit" class="btn btn-primary">Pedir acesso à orex.ia <span class="arrow">&rarr;</span></button>
           <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
           <p class="fineprint"><span id="verFine">orex.ia v1.266 · Windows 64-bit · ~115 MB</span> · Linux e macOS a caminho.<br /><strong>Validamos cada pedido</strong> e enviamos o link de descarga por email — assim controlamos quem testa a orex.ia.</p>
@@ -1086,7 +1027,7 @@
   <div class="wrap">
     <div class="titleblock">
       <div class="cell brandcell"><span class="wm" role="img" aria-label="orex.ia">orex<i>.ia</i></span><div class="k">Plataforma Inteligente da Construção</div><div class="v mono">Portugal · 2026</div></div>
-      <div class="cell"><div class="k">Estado</div><div class="v" id="verFoot">Protótipo · v1.266</div></div>
+      <div class="cell"><div class="k">Estado</div><div class="v" >Em teste</div></div>
       <div class="cell"><div class="k">Escala</div><div class="v">1:1</div></div>
       <div class="cell"><div class="k">Folha</div><div class="v">01 / 11</div></div>
       <div class="cell"><div class="k">Contacto</div><div class="v mono">beta@orexerp.pt</div></div>
@@ -1110,12 +1051,8 @@
       const mb = Math.round(+((t.match(/^\s*size:\s*(\d+)/m) || [])[1] || 0) / 1048576);
       const p = v.split('.');
       const curto = p[0] + '.' + p[1];
-      const big = document.getElementById('verBig');
-      if (big) big.innerHTML = curto + '<span class="u"> .' + p[2] + '</span>';
       const fine = document.getElementById('verFine');
       if (fine) fine.textContent = 'orex.ia v' + curto + ' · Windows 64-bit' + (mb ? ' · ~' + mb + ' MB' : '');
-      const foot = document.getElementById('verFoot');
-      if (foot) foot.textContent = 'Protótipo · v' + curto;
     } catch (e) { /* sem rede: fica o que está escrito */ }
   })();
 
@@ -1134,7 +1071,7 @@
     const btn=form.querySelector('button[type=submit]');btn.disabled=true;
     msg.className='form-msg';msg.style.display='block';msg.textContent='A enviar o pedido…';
     try{
-      await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:new URLSearchParams({Nome:nome,Empresa:empresa,Email:email,Especialidade:perfil,_honey:honey}).toString()});
+      await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:new URLSearchParams({Nome:nome,Empresa:empresa,Email:email,Especialidade:perfil,Processo:form.Processo.value.trim(),_honey:honey}).toString()});
     }catch(e){}
     msg.className='form-msg ok';msg.style.display='';
     msg.textContent='Obrigado, '+nome+'! Recebemos o teu pedido — enviamos-te o link de descarga por email, após uma validação rápida.';
