@@ -134,5 +134,6 @@
   /* a versao vem do mesmo sitio de onde a aplicacao se actualiza; se falhar, fica a escrita */
   fetch('https://kmcuqxklcolddfakgzwa.supabase.co/storage/v1/object/public/orex-releases/latest.yml',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const v=(t.match(/^version:\s*([0-9.]+)/m)||[])[1];if(v)document.getElementById('ver').textContent=v;}).catch(()=>{});
 </script>
+<script data-goatcounter="https://mmonteiro.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

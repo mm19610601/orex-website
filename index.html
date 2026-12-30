@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- orex.ia · site · v25 · 2026-12-29 -->
+<!-- orex.ia · site · v26 · 2026-12-30 -->
 <html lang="pt-PT">
 <head>
 <meta charset="UTF-8" />
@@ -1025,11 +1025,11 @@
             <select id="perfil" name="Especialidade" required><option value="" disabled selected>Escolhe</option><option>Empreiteiro geral</option><option>Estruturas</option><option>Instalações hidráulicas</option><option>Instalações elétricas</option><option>Outra</option></select>
           </div>
           <div class="field larga"><label for="processo">Que processo queres melhorar? (opcional)</label><textarea id="processo" name="Processo" rows="3"></textarea></div>
-          <button type="submit" class="btn btn-primary">Candidatar <span class="arrow">&rarr;</span></button>
+          <button type="submit" class="btn btn-primary" data-goatcounter-click="candidatar">Candidatar <span class="arrow">&rarr;</span></button>
           <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
           <p class="fineprint">Cada candidatura é analisada e respondida pessoalmente. A ligação de descarga segue por email depois da validação.</p>
         </form>
-        <button type="button" class="colab-lig" data-colab>Disponível para colaborar</button>
+        <button type="button" class="colab-lig" data-colab data-goatcounter-click="colaborar">Disponível para colaborar</button>
       </div>
     </div>
   </div>
@@ -1044,7 +1044,7 @@
       <div class="cell"><div class="k">Folha</div><div class="v">01 / 12</div></div>
       <div class="cell"><div class="k">Contacto</div><div class="v mono">beta@orexerp.pt</div></div>
     </div>
-    <div class="colab-pe"><button type="button" class="btn btn-ghost" data-colab>Disponível para colaborar</button></div>
+    <div class="colab-pe"><button type="button" class="btn btn-ghost" data-colab data-goatcounter-click="colaborar">Disponível para colaborar</button></div>
   </div>
 </footer>
 
@@ -1100,6 +1100,15 @@
     }catch(e){cmsg.className='form-msg err';cmsg.textContent='Não foi possível enviar. Tenta outra vez.';}
     btn.disabled=false;
   });
+
+  // Estatística sem cookies (GoatCounter): cada secção conta uma vez, quando chega ao meio do ecrã.
+  // São cinco, para caberem com os cliques nas dez linhas do relatório por email.
+  addEventListener('load',()=>{
+    if(!window.goatcounter||!goatcounter.count)return;
+    const vistas=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;vistas.unobserve(e.target);goatcounter.count({path:'seccao-'+e.target.id,title:'Secção '+e.target.id,event:true});}),{rootMargin:'-45% 0px -45% 0px'});
+    ['custos','ligacoes','comparar','evolucao','beta'].forEach(i=>vistas.observe(document.getElementById(i)));
+  });
 </script>
+<script data-goatcounter="https://mmonteiro.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
