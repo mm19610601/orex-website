@@ -8,6 +8,7 @@
 <meta name="description" content="orex.ia é a Plataforma Inteligente da Construção: concurso, orçamento, compras, obra, custos e faturas ligados, com IA e telemóvel. Procuramos empresas para a usar em situação real, com o compromisso da nossa equipa." />
 <!-- Formulario (Nome/Empresa/Email/Especialidade) faz POST no-cors para um Apps Script (/exec) que envia email a beta@orexerp.pt; a seguir arranca a descarga do bucket publico Supabase (chave fixa OREX-ERP-Setup-latest.exe). Figura = ilustracao SVG. -->
 
+<link rel="icon" href="/orex-ia.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Archivo+Expanded:wght@600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -302,8 +303,8 @@
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.reveal{opacity:1;transform:none;}.draw{stroke-dashoffset:0;}}
 
   /* -- orex.ia -- */
-  .wm{font-family:"Archivo Expanded","Archivo",sans-serif;font-weight:900;font-size:1.35rem;letter-spacing:-.02em;line-height:1;display:inline-block;}
-  .wm i{font-style:normal;opacity:.55;} nav .wm{color:var(--paper);} .platform .wm{margin-bottom:18px;} .brandcell .wm{margin-bottom:12px;}
+  .wm{display:block;height:32px;width:auto;flex:none;}
+  .platform .wm{margin-bottom:18px;} .brandcell .wm{margin-bottom:12px;}
   .nav-links{gap:22px;} section{padding:72px 0;} [id]{scroll-margin-top:58px;}
   .note{font-size:.88rem;color:var(--ink-2);line-height:1.55;max-width:75ch;margin:20px 0 0;}
   .txt{color:var(--ink-2);margin-top:18px;}
@@ -376,7 +377,7 @@
 
 <nav>
   <div class="wrap nav-in">
-    <span class="wm" role="img" aria-label="orex.ia">orex<i>.ia</i></span>
+    <img class="wm" src="/orex-ia-fundo-escuro.svg" alt="OREX.IA" width="158" height="32" />
     <div class="nav-links">
       <a href="#ganhas">O que ganhas</a>
       <a href="#amanha">Começar amanhã</a>
@@ -954,7 +955,7 @@
 
 <section class="platform">
   <div class="wrap platform-in">
-    <div class="left"><span class="wm" role="img" aria-label="orex.ia">orex<i>.ia</i></span><h2>Em Windows, hoje. Linux e Mac a caminho.</h2></div>
+    <div class="left"><img class="wm" src="/orex-ia-fundo-escuro.svg" alt="OREX.IA" width="158" height="32" /><h2>Em Windows, hoje. Linux e Mac a caminho.</h2></div>
     <div class="os"><div><b>Win</b>Windows</div><div><b>Lx</b>Linux</div><div><b>Mac</b>macOS</div></div>
   </div>
 </section>
@@ -1038,7 +1039,7 @@
 <footer>
   <div class="wrap">
     <div class="titleblock">
-      <div class="cell brandcell"><span class="wm" role="img" aria-label="orex.ia">orex<i>.ia</i></span><div class="k">Plataforma Inteligente da Construção</div><div class="v mono">Portugal · 2026</div></div>
+      <div class="cell brandcell"><img class="wm" src="/orex-ia-fundo-claro.svg" alt="OREX.IA" width="158" height="32" /><div class="k">Plataforma Inteligente da Construção</div><div class="v mono">Portugal · 2026</div></div>
       <div class="cell"><div class="k">Estado</div><div class="v" >Em teste</div></div>
       <div class="cell"><div class="k">Escala</div><div class="v">1:1</div></div>
       <div class="cell"><div class="k">Folha</div><div class="v">01 / 12</div></div>
